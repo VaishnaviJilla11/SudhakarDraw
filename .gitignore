@@ -1,0 +1,15 @@
+# Design source files — very large, not needed to run the page
+*.pdf
+Unknown-*.jpg
+
+# Room allotment workbook holds phone numbers; roster.js is the committed export
+ROOM ALLOTMENT LIST FINAL REVISIED-2.xlsx
+~$*
+
+# Chat attachments and tooling
+.cloud-attachments/
+.freebuff/
+
+# Local screenshots and OS files
+screenshot-*.png
+.DS_Store

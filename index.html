@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="en" data-state="idle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucky Dip · Sudhakar Parivar Milan 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  /* 1rem = 1% of a 16:9 screen height, so the design holds on any screen shape */
+  html{font-size:min(1vh, 1.78vw)}
+  :root{
+    --gold:#e8c887;
+    --gold-bright:#fbeec4;
+    --line:rgba(232,200,135,.28);
+    --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --display:"Cinzel", Georgia, "Times New Roman", serif;
+    --sans:"Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden}
+  body{
+    background:
+      radial-gradient(120% 85% at 50% -10%, #7c1417 0%, #590c10 32%, #3a0709 62%, #1d0304 100%);
+    color:#f4e6c8;
+    font-family:var(--serif);
+    -webkit-font-smoothing:antialiased;
+    user-select:none;
+  }
+
+  /* ---------- gold line art of the temple arch ---------- */
+  .bg-temple{
+    position:fixed; left:50%; bottom:-6rem; transform:translateX(-50%);
+    height:min(96vh, 108vw); opacity:.12; pointer-events:none;
+    filter:drop-shadow(0 0 40px rgba(255,180,90,.2));
+  }
+  .bg-sheen{
+    position:fixed; inset:0; pointer-events:none; opacity:.5;
+    background:conic-gradient(from 180deg at 50% -20%, rgba(255,190,120,.10), transparent 35%, transparent 65%, rgba(255,190,120,.08));
+  }
+  .bg-vignette{
+    position:fixed; inset:0; pointer-events:none;
+    background:radial-gradient(85% 70% at 50% 42%, transparent 40%, rgba(12,1,2,.78) 100%);
+  }
+
+  .page{position:relative; height:100%; display:flex; flex-direction:column; z-index:2}
+
+  .gold{
+    background-image:linear-gradient(178deg,#fff8e2 0%,#f7e4b2 26%,#e4bf78 54%,#b8873b 74%,#f4dca6 100%);
+    -webkit-background-clip:text; background-clip:text;
+    color:transparent;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between; gap:2.4vw;
+    padding:2rem 3.2vw 1.5rem;
+    border-bottom:1px solid rgba(232,200,135,.12);
+  }
+  .topbar .logos{
+    height:6rem; width:auto; max-width:26vw; object-fit:contain;
+    filter:drop-shadow(0 6px 18px rgba(0,0,0,.55));
+    flex:0 0 auto;
+  }
+  .topbar .meta{
+    flex:1 1 auto; min-width:0; overflow:hidden;
+    font-family:var(--sans); font-size:1.45rem; letter-spacing:.32em; text-transform:uppercase;
+    color:rgba(244,230,200,.6); text-align:center; white-space:nowrap; text-overflow:ellipsis;
+  }
+  .topbar .meta b{color:var(--gold); font-weight:400}
+  .topbar .round{
+    flex:0 0 auto;
+    font-family:var(--sans); font-size:1.4rem; letter-spacing:.28em; text-transform:uppercase;
+    border:1px solid var(--line); border-radius:999px; padding:1rem 1.6vw;
+    color:var(--gold); white-space:nowrap;
+    background:rgba(20,2,3,.35);
+  }
+
+  /* ---------- stage ---------- */
+  .stage{
+    flex:1; display:flex; align-items:center; justify-content:center;
+    padding:0 4vw; min-height:0;
+  }
+
+  .panel{
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+    max-width:88vw; min-width:0;
+  }
+
+  .wordmark{
+    height:19rem; width:auto; max-width:70vw; object-fit:contain;
+    filter:drop-shadow(0 0 38px rgba(255,170,80,.32)) drop-shadow(0 12px 28px rgba(0,0,0,.65));
+    transition:height .6s cubic-bezier(.4,0,.2,1);
+    margin-bottom:1rem;
+  }
+
+  .kicker{
+    font-family:var(--display); text-transform:uppercase;
+    font-size:3.2rem; letter-spacing:.5em; text-indent:.5em; line-height:1.2;
+    transition:font-size .5s ease;
+  }
+
+  .ornament{display:flex; align-items:center; gap:1.1vw; margin:1.8rem 0 1rem; width:min(30vw,420px)}
+  .ornament i{flex:1; height:1px; background:linear-gradient(90deg,transparent,rgba(232,200,135,.65),transparent)}
+  .ornament s{width:.8rem; height:.8rem; background:var(--gold); transform:rotate(45deg); opacity:.9; box-shadow:0 0 14px rgba(255,190,110,.7)}
+
+  .status{
+    font-family:var(--sans); font-size:1.55rem; letter-spacing:.22em; text-transform:uppercase;
+    color:rgba(244,230,200,.7); margin-top:1.2rem; line-height:1.9;
+  }
+  .status b{color:var(--gold); font-weight:400; letter-spacing:.16em}
+
+  /* ---------- the number ---------- */
+  /* ---------- the number on the left, the dealer beside it ---------- */
+  .reveal-row{
+    display:none; align-items:center; justify-content:center; gap:3.4vw;
+    width:100%; max-width:94vw;
+  }
+  html[data-state="rolling"] .reveal-row,
+  html[data-state="result"] .reveal-row{display:flex}
+
+  .who{
+    min-width:0; max-width:80vw; min-height:18rem;
+    display:flex; flex-direction:column; justify-content:center; text-align:center;
+  }
+  .who .pdealer{
+    font-family:var(--display); font-size:2.6rem; letter-spacing:.15em; line-height:1.3;
+    text-transform:uppercase; color:var(--gold);
+  }
+  .who .pname{
+    font-family:var(--serif); font-weight:700; font-size:8rem; line-height:1.06;
+    color:#fff8e6; letter-spacing:.005em;
+    text-shadow:0 0 30px rgba(255,180,90,.35), 0 10px 24px rgba(0,0,0,.8);
+    margin:.5rem 0 0;
+  }
+  html[data-state="result"] .who .pname{
+    background-image:linear-gradient(176deg,#fff3cf 0%,#f3dba4 28%,#e0ba78 58%,#b8873b 84%,#eed4a4 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:none;
+    filter:drop-shadow(0 0 28px rgba(255,180,90,.55));
+    animation:highlight .8s cubic-bezier(.2,1,.3,1) both;
+  }
+  @keyframes highlight{
+    0%{transform:scale(.94); filter:drop-shadow(0 0 60px rgba(255,200,130,.9))}
+    60%{transform:scale(1.015)}
+    100%{transform:scale(1); filter:drop-shadow(0 0 28px rgba(255,180,90,.55))}
+  }
+  .who .pvillage{
+    font-family:var(--sans); font-size:1.7rem; letter-spacing:.26em; text-transform:uppercase;
+    color:rgba(244,230,200,.66); margin-top:.9rem;
+  }
+
+  /* ---------- draw / re-draw / claim ---------- */
+  .draw-area{
+    display:flex; align-items:center; justify-content:center; gap:1.4vw;
+    margin-top:1.6rem; flex-wrap:wrap;
+  }
+  .draw-area [hidden]{display:none !important}
+  .draw-btn.ghost{
+    background:transparent; color:var(--gold-bright);
+    border:1px solid rgba(232,200,135,.55);
+    animation:none; box-shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  .draw-btn.ghost:hover{background:rgba(28,4,6,.55); color:#fff6dc}
+  .draw-btn.ghost small{opacity:.5}
+  .draw-btn{
+    font-family:var(--display); font-size:1.95rem; letter-spacing:.32em; text-indent:.32em;
+    text-transform:uppercase; color:#2a0507;
+    background:linear-gradient(178deg,#fdf3d6,#eccd8c 38%,#d8ad63 62%,#f3dda6);
+    border:none; border-radius:999px;
+    padding:1.8rem 3.6vw; cursor:pointer;
+    transition:transform .16s ease, box-shadow .3s ease, opacity .3s ease;
+    animation:breathe 3.4s ease-in-out infinite;
+  }
+  .draw-btn:hover{transform:translateY(-1px); box-shadow:0 0 0 1px rgba(255,240,205,.85), 0 16px 44px rgba(0,0,0,.6), 0 0 70px rgba(255,176,88,.45)}
+  .draw-btn:active{transform:translateY(1px) scale(.995)}
+  .draw-btn:disabled{opacity:.45; animation:none; cursor:default; transform:none}
+  .draw-btn small{
+    display:block; margin-top:.6rem; font-family:var(--sans); font-size:1rem;
+    letter-spacing:.3em; text-indent:.3em; opacity:.62;
+  }
+  @keyframes breathe{
+    0%,100%{box-shadow:0 0 0 1px rgba(255,232,190,.55), 0 14px 38px rgba(0,0,0,.55), 0 0 40px rgba(255,176,88,.22)}
+    50%    {box-shadow:0 0 0 1px rgba(255,244,214,.9), 0 14px 38px rgba(0,0,0,.55), 0 0 76px rgba(255,176,88,.5)}
+  }
+
+  /* states */
+  html[data-state="rolling"] .wordmark{height:10rem}
+  html[data-state="result"] .wordmark{height:9.5rem; margin-bottom:.6rem}
+  html[data-state="rolling"] .kicker,
+  html[data-state="result"] .kicker{font-size:2.2rem}
+  html[data-state="result"] .kicker{font-size:1.85rem}
+  html[data-state="result"] .ornament{margin:.8rem 0 .3rem}
+  html[data-state="result"] .status,
+  html[data-state="rolling"] .status{margin-top:1.1rem; font-size:1.3rem}
+  html[data-state="result"] .draw-area{margin-top:1.4rem}
+  html[data-state="rolling"] .kicker{color:rgba(244,230,200,.8)}
+  html[data-state="result"] .kicker{color:var(--gold)}
+  html[data-state="rolling"] .draw-btn{pointer-events:none}
+
+  /* ---------- bottom bar ---------- */
+  .bottombar{
+    display:flex; align-items:center; gap:2.4vw;
+    padding:1.3rem 3.2vw 1.7rem;
+    border-top:1px solid rgba(232,200,135,.12);
+    min-height:8.4rem;
+  }
+  .drawn-label{
+    font-family:var(--sans); font-size:1.25rem; letter-spacing:.3em; text-transform:uppercase;
+    color:rgba(244,230,200,.5); white-space:nowrap; flex:0 0 auto;
+  }
+  .drawn-list{
+    display:flex; gap:.6vw; list-style:none; align-items:center;
+    overflow:hidden; flex:1; min-width:0;
+  }
+  .drawn-list li:not(.drawn-empty){
+    font-family:var(--serif); font-size:1.7rem; font-weight:600;
+    height:4.7rem; line-height:4.5rem; padding:0 1.5rem; max-width:24rem;
+    display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    border:1px solid rgba(232,200,135,.26); border-radius:.7rem;
+    color:rgba(244,230,200,.85);
+    background:rgba(20,2,3,.4);
+    flex:0 1 auto; min-width:0;
+    animation:pop .45s cubic-bezier(.2,1.4,.4,1);
+  }
+  .drawn-list li.latest:not(.drawn-empty){
+    color:#2a0507; border-color:transparent;
+    background:linear-gradient(178deg,#fdf3d6,#e9c78a 55%,#d4a75c);
+    box-shadow:0 0 26px rgba(255,176,88,.45);
+  }
+  .drawn-list li.more:not(.drawn-empty){
+    border-style:dashed; color:rgba(244,230,200,.55); font-family:var(--sans);
+    font-size:1.25rem; letter-spacing:.08em; min-width:auto; padding:0 1vw;
+  }
+  .drawn-empty{
+    list-style:none; border:none; background:none; padding:0;
+    font-family:var(--sans); font-size:1.25rem; letter-spacing:.22em; text-transform:uppercase;
+    color:rgba(244,230,200,.34);
+  }
+  @keyframes pop{from{transform:scale(.7); opacity:0} to{transform:scale(1); opacity:1}}
+
+  .remaining{
+    display:flex; align-items:baseline; gap:.5vw; flex:0 0 auto;
+    font-family:var(--sans); letter-spacing:.22em; text-transform:uppercase;
+    color:rgba(244,230,200,.55); font-size:1.25rem; white-space:nowrap;
+  }
+  .remaining b{
+    font-family:var(--serif); font-size:2.8rem; letter-spacing:0; font-weight:600;
+    color:var(--gold); font-variant-numeric:tabular-nums;
+  }
+
+  /* ---------- controls ---------- */
+  .controls{
+    position:fixed; right:1.4vw; bottom:10rem; display:flex; gap:.5vw; z-index:5;
+    opacity:.3; transition:opacity .3s ease;
+  }
+  .controls:hover{opacity:1}
+  .controls button{
+    font-family:var(--sans); font-size:1.05rem; letter-spacing:.2em; text-transform:uppercase;
+    color:rgba(244,230,200,.85); background:rgba(20,2,3,.55);
+    border:1px solid rgba(232,200,135,.28); border-radius:.6rem;
+    padding:.8rem 1vw; cursor:pointer;
+  }
+  .controls button:hover{border-color:rgba(232,200,135,.7); color:var(--gold-bright)}
+  .controls button[aria-pressed="false"]{color:rgba(244,230,200,.45)}
+
+  /* ---------- modal ---------- */
+  .modal{
+    position:fixed; inset:0; z-index:20; display:none;
+    align-items:center; justify-content:center;
+    background:rgba(14,2,3,.82);
+  }
+  .modal.open{display:flex}
+  .modal-card{
+    width:min(46vw,640px); text-align:center;
+    border:1px solid rgba(232,200,135,.35); border-radius:1.2rem;
+    padding:4.4rem 3vw;
+    background:linear-gradient(180deg,rgba(64,10,12,.97),rgba(30,4,6,.99));
+    box-shadow:0 30px 90px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,220,160,.08);
+  }
+  .modal-card h2{
+    font-family:var(--display); font-size:2.3rem; letter-spacing:.2em; text-transform:uppercase;
+    font-weight:400; margin-bottom:1.6rem;
+  }
+  .modal-card p{
+    font-family:var(--sans); font-size:1.35rem; letter-spacing:.1em; line-height:2;
+    color:rgba(244,230,200,.7); margin-bottom:3rem;
+  }
+  .modal-card .row{display:flex; gap:1vw; justify-content:center}
+  .modal-card button{
+    font-family:var(--sans); font-size:1.2rem; letter-spacing:.22em; text-transform:uppercase;
+    padding:1.4rem 2.2vw; border-radius:999px; cursor:pointer;
+    border:1px solid rgba(232,200,135,.45); background:transparent; color:rgba(244,230,200,.85);
+  }
+  .modal-card button.primary{
+    border:none; color:#2a0507;
+    background:linear-gradient(178deg,#fdf3d6,#e9c78a 55%,#d4a75c);
+  }
+
+  #confetti{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:15}
+
+  @media (max-aspect-ratio: 4/3){
+    .panel{max-width:94vw}
+    .topbar .meta{display:none}
+  }
+</style>
+</head>
+<body>
+
+<img class="bg-temple" src="assets/temple-lines.png" alt="">
+<div class="bg-sheen"></div>
+<div class="bg-vignette"></div>
+
+<div class="page">
+
+  <header class="topbar">
+    <img class="logos" src="assets/sudhakar-logos.png" alt="Sudhakar Pipes and Fittings · Wires and Cables">
+    <div class="meta"><b>Sunday, 6 December 2026</b> &nbsp;·&nbsp; Baahubali Set, Ramoji Film City</div>
+    <div class="round" id="roundChip">Lucky Dip · Round 01</div>
+  </header>
+
+  <main class="stage">
+    <section class="panel">
+      <img class="wordmark" src="assets/event-wordmark.png" alt="Sudhakar Parivar Milan 2026">
+      <div class="kicker gold" id="kicker">Lucky Dip</div>
+      <div class="ornament"><i></i><s></s><i></i></div>
+
+      <div class="reveal-row">
+        <div class="who" id="person">
+          <div class="pdealer" id="pdealer"></div>
+          <div class="pname" id="pname"></div>
+          <div class="pvillage" id="pvillage"></div>
+        </div>
+      </div>
+
+      <div class="status" id="status" aria-live="polite">312 dealers in the draw</div>
+
+      <div class="draw-area">
+        <button class="draw-btn" id="drawBtn">Draw a name<small>or press space</small></button>
+        <button class="draw-btn ghost" id="redrawBtn" hidden>Re-draw<small>not on stage · D</small></button>
+        <button class="draw-btn" id="claimBtn" hidden>Claim winner<small>or press space</small></button>
+        <button class="draw-btn" id="nextBtn" hidden>Next draw<small>or press space</small></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottombar">
+    <span class="drawn-label">Drawn</span>
+    <ul class="drawn-list" id="drawnList"><li class="drawn-empty">Nobody drawn yet</li></ul>
+    <div class="remaining"><b id="remainingNum">300</b> left</div>
+  </footer>
+
+</div>
+
+<canvas id="confetti"></canvas>
+
+<div class="controls">
+  <button id="soundBtn" aria-pressed="true" title="Sound (S)">Sound on</button>
+  <button id="fsBtn" title="Full screen (F)">Full screen</button>
+  <button id="resetBtn" title="Reset all draws (R)">Reset</button>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <h2 class="gold">Start over?</h2>
+    <p id="modalText">This clears every drawn number and puts all 300 back in the draw.</p>
+    <div class="row">
+      <button id="cancelBtn">Cancel</button>
+      <button class="primary" id="confirmBtn">Reset all draws</button>
+    </div>
+  </div>
+</div>
+
+<script src="roster.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var ROSTER = window.ROSTER || [];
+  var TOTAL = ROSTER.length || 300;
+  var STORE_KEY = "sudhakar-parivar-milan-2026-lucky-dip-v2";
+  var SOUND_KEY = "sudhakar-parivar-milan-2026-sound";
+  var ROLL_MS = 3600;
+
+  var root = document.documentElement;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var el = {
+    kicker: $("kicker"),
+    status: $("status"),
+    drawBtn: $("drawBtn"),
+    roundChip: $("roundChip"),
+    drawnList: $("drawnList"),
+    remaining: $("remainingNum"),
+    modal: $("modal"),
+    modalText: $("modalText"),
+    person: $("person"),
+    pdealer: $("pdealer"),
+    pname: $("pname"),
+    pvillage: $("pvillage"),
+    redrawBtn: $("redrawBtn"),
+    claimBtn: $("claimBtn"),
+    nextBtn: $("nextBtn"),
+    confirm: $("confirmBtn"),
+    cancel: $("cancelBtn"),
+    soundBtn: $("soundBtn")
+  };
+
+  var drawn = [];        // numbers claimed, in the order they were drawn
+  var pending = null;    // number just drawn, waiting to be claimed or re-drawn
+  var rolling = false;
+  var lockUntil = 0;
+  var rafRoll = null;
+  var landTimer = null;
+
+  /* ================= sound ================= */
+
+  var Sound = (function () {
+    var ctx = null, master = null, noise = null;
+    var on = true;
+
+    try { var saved = localStorage.getItem(SOUND_KEY); if (saved === "off") on = false; } catch (e) {}
+
+    function engine() {
+      if (!on) return null;
+      if (!ctx) {
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        ctx = new Ctx();
+        master = ctx.createGain();
+        master.gain.value = 0.85;
+        master.connect(ctx.destination);
+
+        var len = Math.floor(ctx.sampleRate * 2);
+        noise = ctx.createBuffer(1, len, ctx.sampleRate);
+        var data = noise.getChannelData(0);
+        for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      }
+      if (ctx.state === "suspended" && ctx.resume) ctx.resume();
+      return ctx;
+    }
+
+    /* one tick of the wheel: a sharp click plus a short body blip */
+    function tick(progress) {
+      var ac = engine(); if (!ac) return;
+      var t = ac.currentTime + 0.001;
+      var p = Math.max(0, Math.min(1, progress || 0));
+
+      var src = ac.createBufferSource(); src.buffer = noise;
+      var bp = ac.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.value = 2300 + p * 1900;
+      bp.Q.value = 6;
+      var ng = ac.createGain();
+      ng.gain.setValueAtTime(0.0001, t);
+      ng.gain.exponentialRampToValueAtTime(0.30, t + 0.002);
+      ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+      src.connect(bp); bp.connect(ng); ng.connect(master);
+      src.start(t); src.stop(t + 0.07);
+
+      var o = ac.createOscillator();
+      o.type = "square";
+      o.frequency.setValueAtTime(360 + p * 240, t);
+      var g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.07, t + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.075);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(t + 0.09);
+    }
+
+    /* the landing: a low boom, a bright chime chord and a shimmer */
+    function burst() {
+      var ac = engine(); if (!ac) return;
+      var t0 = ac.currentTime + 0.01;
+
+      var boom = ac.createOscillator(), bg = ac.createGain();
+      boom.type = "sine";
+      boom.frequency.setValueAtTime(150, t0);
+      boom.frequency.exponentialRampToValueAtTime(44, t0 + 0.9);
+      bg.gain.setValueAtTime(0.0001, t0);
+      bg.gain.exponentialRampToValueAtTime(0.55, t0 + 0.02);
+      bg.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.4);
+      boom.connect(bg); bg.connect(master);
+      boom.start(t0); boom.stop(t0 + 1.45);
+
+      [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) {
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = "sine";
+        o.frequency.value = f;
+        var st = t0 + 0.05 + i * 0.05;
+        g.gain.setValueAtTime(0.0001, st);
+        g.gain.exponentialRampToValueAtTime(0.20, st + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, st + 2.3);
+        o.connect(g); g.connect(master);
+        o.start(st); o.stop(st + 2.4);
+      });
+
+      var sh = ac.createBufferSource(); sh.buffer = noise;
+      var hp = ac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 2600;
+      var sg = ac.createGain();
+      sg.gain.setValueAtTime(0.0001, t0);
+      sg.gain.exponentialRampToValueAtTime(0.22, t0 + 0.06);
+      sg.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.7);
+      sh.connect(hp); hp.connect(sg); sg.connect(master);
+      sh.start(t0); sh.stop(t0 + 1.75);
+    }
+
+    return {
+      tick: tick,
+      burst: burst,
+      isOn: function () { return on; },
+      toggle: function () {
+        on = !on;
+        try { localStorage.setItem(SOUND_KEY, on ? "on" : "off"); } catch (e) {}
+        if (on) { syncButton(); tick(0.2); }
+        syncButton();
+        return on;
+      },
+      unlock: function () { engine(); }
+    };
+  })();
+
+  function syncButton() {
+    var on = Sound.isOn();
+    el.soundBtn.textContent = on ? "Sound on" : "Muted";
+    el.soundBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+
+  /* ================= storage ================= */
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var data = JSON.parse(raw);
+      if (!data || !Array.isArray(data.drawn)) return;
+      var seen = {};
+      drawn = data.drawn.filter(function (n) {
+        if (!Number.isInteger(n) || n < 1 || n > TOTAL || seen[n]) return false;
+        seen[n] = true; return true;
+      });
+    } catch (e) { drawn = []; }
+  }
+
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({ drawn: drawn, saved: Date.now() })); } catch (e) {}
+  }
+
+  /* ================= the pool ================= */
+
+  function pool() {
+    var out = [];
+    for (var i = 1; i <= TOTAL; i++) if (drawn.indexOf(i) === -1) out.push(i);
+    return out;
+  }
+
+  // unbiased pick from the browser's cryptographic source
+  function randomIndex(n) {
+    if (window.crypto && window.crypto.getRandomValues) {
+      var limit = Math.floor(4294967296 / n) * n;
+      var buf = new Uint32Array(1), v;
+      do { window.crypto.getRandomValues(buf); v = buf[0]; } while (v >= limit);
+      return v % n;
+    }
+    return Math.floor(Math.random() * n);
+  }
+
+  /* ================= rendering ================= */
+
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+
+  function renderList() {
+    var list = el.drawnList;
+    list.innerHTML = "";
+    if (!drawn.length) {
+      var empty = document.createElement("li");
+      empty.className = "drawn-empty";
+      empty.textContent = "Nobody drawn yet";
+      list.appendChild(empty);
+      return;
+    }
+    var shown = drawn.slice(-3).reverse();
+    shown.forEach(function (n, i) {
+      var p = ROSTER[n - 1];
+      var li = document.createElement("li");
+      li.textContent = p ? p.name : n;
+      if (p) li.title = p.name + " · " + p.dealer + " · " + p.village;
+      if (i === 0) li.className = "latest";
+      list.appendChild(li);
+    });
+    if (drawn.length > shown.length) {
+      var more = document.createElement("li");
+      more.className = "more";
+      more.textContent = "+" + (drawn.length - shown.length) + " earlier";
+      list.appendChild(more);
+    }
+  }
+
+  function showPerson(n) {
+    var p = ROSTER[n - 1];
+    if (!p) { el.pdealer.textContent = ""; el.pname.textContent = ""; el.pvillage.textContent = ""; return; }
+    el.pdealer.textContent = p.dealer;
+    el.pname.textContent = p.name;
+    el.pvillage.textContent = p.village + "  ·  " + p.group;
+  }
+
+  function setButtons(mode) {
+    el.drawBtn.hidden = !(mode === "draw" || mode === "done");
+    el.redrawBtn.hidden = mode !== "pending";
+    el.claimBtn.hidden = mode !== "pending";
+    el.nextBtn.hidden = mode !== "claimed";
+    el.drawBtn.disabled = mode === "done";
+    if (mode === "done") el.drawBtn.innerHTML = "Draw complete<small>press R to reset</small>";
+    else el.drawBtn.innerHTML = "Draw a name<small>or press space</small>";
+  }
+
+  function render() {
+    var remain = TOTAL - drawn.length;
+    var last = drawn.length ? drawn[drawn.length - 1] : null;
+    el.remaining.textContent = remain;
+
+    if (rolling) {
+      root.dataset.state = "rolling";
+      el.kicker.textContent = "Drawing";
+      el.status.innerHTML = "<b>" + remain + "</b> in the draw";
+      el.roundChip.textContent = "Lucky Dip · Round " + pad(drawn.length + 1);
+      setButtons("none");
+      renderList();
+      return;
+    }
+
+    if (pending !== null) {
+      root.dataset.state = "result";
+      el.kicker.textContent = "Winner · Round " + pad(drawn.length + 1);
+      showPerson(pending);
+      el.status.innerHTML = "Called to the stage &nbsp;·&nbsp; <b>" + remain + "</b> still in";
+      el.roundChip.textContent = "Lucky Dip · Round " + pad(drawn.length + 1);
+      setButtons("pending");
+    } else if (!remain) {
+      root.dataset.state = "result";
+      el.kicker.textContent = "All drawn";
+      if (last !== null) showPerson(last);
+      el.status.innerHTML = "Everyone has had their turn";
+      el.roundChip.textContent = "Lucky Dip · Complete";
+      setButtons("done");
+    } else if (last !== null) {
+      root.dataset.state = "result";
+      el.kicker.textContent = "Claimed · Round " + pad(drawn.length);
+      showPerson(last);
+      el.status.innerHTML = "Winner confirmed &nbsp;·&nbsp; <b>" + remain + "</b> still in";
+      el.roundChip.textContent = "Lucky Dip · " + pad(drawn.length + 1) + " next";
+      setButtons("claimed");
+    } else {
+      root.dataset.state = "idle";
+      el.kicker.textContent = "Lucky Dip";
+      el.pdealer.textContent = "";
+      el.pname.textContent = "";
+      el.pvillage.textContent = "";
+      el.status.innerHTML = "<b>" + TOTAL + "</b> dealers in the draw";
+      el.roundChip.textContent = "Lucky Dip · Round 01";
+      setButtons("draw");
+    }
+
+    renderList();
+  }
+
+  /* ================= drawing ================= */
+
+  function startDraw() {
+    if (rolling || Date.now() < lockUntil) return;
+    var remaining = pool();
+    if (!remaining.length) return;
+
+    Sound.unlock();
+    var winner = remaining[randomIndex(remaining.length)];
+
+    rolling = true;
+    render();
+
+    var started = performance.now();
+    var lastTick = 0;
+
+    function tick(now) {
+      if (!rolling) return;
+      var p = Math.min(1, (now - started) / ROLL_MS);
+      var gap = 42 + 300 * Math.pow(p, 3.2);   // the wheel slows as it settles
+
+      if (now - lastTick >= gap) {
+        lastTick = now;
+        showPerson(remaining[randomIndex(remaining.length)]);
+        Sound.tick(p);
+      }
+
+      if (p < 1) rafRoll = requestAnimationFrame(tick);
+      else reveal(winner);
+    }
+    rafRoll = requestAnimationFrame(tick);
+
+    // safety net: animation frames can be throttled (a background tab, a busy
+    // machine), so make sure the roll always lands
+    landTimer = setTimeout(function () {
+      if (rolling) { if (rafRoll) cancelAnimationFrame(rafRoll); reveal(winner); }
+    }, ROLL_MS + 500);
+  }
+
+  function reveal(winner) {
+    rolling = false;
+    if (landTimer) { clearTimeout(landTimer); landTimer = null; }
+    pending = winner;          // drawn, but not claimed yet — stays in the pool
+    showPerson(winner);
+    render();
+    lockUntil = Date.now() + 600;
+    Sound.burst();
+    burst();
+  }
+
+  /* they came up on stage: the number is theirs and leaves the pool */
+  function claim() {
+    if (pending === null || rolling) return;
+    drawn.push(pending);
+    pending = null;
+    save();
+    render();
+  }
+
+  /* they did not come up: the same number goes back in and we spin again */
+  function redraw() {
+    if (pending === null || rolling) return;
+    pending = null;
+    lockUntil = 0;
+    startDraw();
+  }
+
+  /* ================= confetti ================= */
+
+  var canvas = $("confetti");
+  var ctx = canvas.getContext("2d");
+  var bits = [];
+  var fade = null;
+
+  function sizeCanvas() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function burst() {
+    var w = window.innerWidth, h = window.innerHeight;
+    var colors = ["#f7e3ae", "#e9c78a", "#d4a75c", "#b9873a", "#fff6dc", "#f0b27a"];
+    for (var i = 0; i < 190; i++) {
+      bits.push({
+        x: w / 2 + (Math.random() - 0.5) * w * 0.55,
+        y: h * 0.30 + (Math.random() - 0.5) * h * 0.12,
+        vx: (Math.random() - 0.5) * 5,
+        vy: -Math.random() * 9 - 2,
+        g: 0.13 + Math.random() * 0.09,
+        w: 4 + Math.random() * 8,
+        h: 8 + Math.random() * 14,
+        rot: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.2,
+        color: colors[(Math.random() * colors.length) | 0],
+        life: 1
+      });
+    }
+    if (!fade) fade = requestAnimationFrame(step);
+  }
+
+  function step() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    for (var i = bits.length - 1; i >= 0; i--) {
+      var b = bits[i];
+      b.vy += b.g; b.vx *= 0.995; b.x += b.vx; b.y += b.vy; b.rot += b.vr;
+      b.life -= 0.0035;
+      if (b.y > window.innerHeight + 40 || b.life <= 0) { bits.splice(i, 1); continue; }
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, b.life));
+      ctx.translate(b.x, b.y); ctx.rotate(b.rot);
+      ctx.fillStyle = b.color;
+      ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+      ctx.restore();
+    }
+    if (bits.length) fade = requestAnimationFrame(step);
+    else { ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); fade = null; }
+  }
+
+  /* ================= reset ================= */
+
+  var modalOpen = false;
+
+  function openReset() {
+    if (rolling) return;
+    modalOpen = true;
+    el.modalText.textContent = drawn.length
+      ? "This clears all " + drawn.length + " draws and puts all " + TOTAL + " people back in the draw."
+      : "Nothing has been drawn yet. All " + TOTAL + " are already in the draw.";
+    el.confirm.disabled = !drawn.length;
+    el.modal.classList.add("open");
+  }
+
+  function closeReset() { modalOpen = false; el.modal.classList.remove("open"); }
+
+  function doReset() {
+    if (rafRoll) cancelAnimationFrame(rafRoll);
+    if (landTimer) { clearTimeout(landTimer); landTimer = null; }
+    rolling = false;
+    pending = null;
+    drawn = [];
+    lockUntil = 0;
+    save();
+    closeReset();
+    render();
+  }
+
+  /* ================= input ================= */
+
+  function primary() {
+    if (modalOpen || rolling) return;
+    if (pending !== null) { claim(); return; }
+    if (TOTAL - drawn.length === 0) return;
+    startDraw();
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  }
+
+  el.drawBtn.addEventListener("click", primary);
+  el.nextBtn.addEventListener("click", primary);
+  el.claimBtn.addEventListener("click", claim);
+  el.redrawBtn.addEventListener("click", redraw);
+
+  document.addEventListener("keydown", function (e) {
+    if (modalOpen) {
+      if (e.key === "Escape") { e.preventDefault(); closeReset(); }
+      if (e.key === "Enter" && drawn.length) { e.preventDefault(); doReset(); }
+      return;
+    }
+    if (e.code === "Space" || e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      if (!e.repeat) primary();
+    } else if (e.key === "d" || e.key === "D") {
+      redraw();
+    } else if (e.key === "f" || e.key === "F") {
+      toggleFullscreen();
+    } else if (e.key === "r" || e.key === "R") {
+      openReset();
+    } else if (e.key === "s" || e.key === "S") {
+      Sound.toggle();
+    }
+  });
+
+  el.soundBtn.addEventListener("click", function () { Sound.toggle(); });
+  $("fsBtn").addEventListener("click", toggleFullscreen);
+  $("resetBtn").addEventListener("click", openReset);
+  el.cancel.addEventListener("click", closeReset);
+  el.confirm.addEventListener("click", doReset);
+  el.modal.addEventListener("click", function (e) { if (e.target === el.modal) closeReset(); });
+
+  window.addEventListener("resize", sizeCanvas);
+  document.addEventListener("fullscreenchange", sizeCanvas);
+
+  sizeCanvas();
+  syncButton();
+  load();
+  render();
+})();
+</script>
+</body>
+</html>
