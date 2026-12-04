@@ -437,7 +437,7 @@
   <footer class="bottombar">
     <span class="drawn-label">Drawn</span>
     <ul class="drawn-list" id="drawnList"><li class="drawn-empty">Nobody drawn yet</li></ul>
-    <div class="remaining"><b id="remainingNum">300</b> left</div>
+    <div class="remaining"><b id="remainingNum">300</b> <span id="remainingWord">left</span></div>
   </footer>
 
 </div>
@@ -446,7 +446,7 @@
 
 <div class="gift-veil" id="giftVeil" aria-hidden="true">
   <div class="gift-card">
-    <div class="gift-eyebrow">Gift &nbsp;·&nbsp; Round <span id="giftRound">01</span></div>
+    <div class="gift-eyebrow" id="giftEyebrow">Gift &nbsp;·&nbsp; Round 01</div>
     <div class="gift-frame"><img id="giftImg" alt=""></div>
     <div class="gift-name" id="giftName"></div>
     <div class="gift-won"><b id="giftWinner"></b> won this gift</div>
@@ -457,7 +457,7 @@
 
 <div class="hist-veil" id="histVeil" aria-hidden="true">
   <div class="gift-card">
-    <div class="gift-eyebrow">Round <span id="histRound">01</span></div>
+    <div class="gift-eyebrow" id="histEyebrow">Round 01</div>
     <div class="gift-frame" id="histFrame"><img id="histImg" alt=""></div>
     <div class="gift-name" id="histName"></div>
     <div class="gift-sub" id="histSub"></div>
@@ -515,6 +515,7 @@
     roundChip: $("roundChip"),
     drawnList: $("drawnList"),
     remaining: $("remainingNum"),
+    remainingWord: $("remainingWord"),
     modal: $("modal"),
     modalText: $("modalText"),
     person: $("person"),
@@ -779,6 +780,10 @@
 
   function pad(n) { return n < 10 ? "0" + n : String(n); }
 
+  /* round five is the bumper draw */
+  var BUMPER_ROUND = 5;
+  function roundTitle(n) { return n === BUMPER_ROUND ? "BUMPER DRAW" : "Round " + pad(n); }
+
   function renderList() {
     var list = el.drawnList;
     list.innerHTML = "";
@@ -848,6 +853,7 @@
     var remain = TOTAL - drawn.length;
     var last = drawn.length ? drawn[drawn.length - 1] : null;
     el.remaining.textContent = remain;
+    el.remainingWord.textContent = "left";
 
     if (rolling || pending !== null || !drawn.length) {
       el.person.classList.remove("settled", "settle");
@@ -857,7 +863,7 @@
       root.dataset.state = "rolling";
       el.kicker.textContent = "Drawing";
       el.status.innerHTML = "<b>" + remain + "</b> in the draw";
-      el.roundChip.textContent = "Lucky Dip · Round " + pad(drawn.length + 1);
+      el.roundChip.textContent = "Lucky Dip · " + roundTitle(drawn.length + 1);
       setButtons("none");
       renderList();
       return;
@@ -865,11 +871,22 @@
 
     if (pending !== null) {
       root.dataset.state = "result";
-      el.kicker.textContent = "Winner · Round " + pad(drawn.length + 1);
+      el.kicker.textContent = "Winner · " + roundTitle(drawn.length + 1);
       showPerson(pending);
       el.status.innerHTML = "<b>" + remain + "</b> still in";
-      el.roundChip.textContent = "Lucky Dip · Round " + pad(drawn.length + 1);
+      el.roundChip.textContent = "Lucky Dip · " + roundTitle(drawn.length + 1);
       setButtons("pending");
+    } else if (drawn.length >= BUMPER_ROUND) {
+      // the bumper round was the last one: the draw is complete
+      root.dataset.state = "result";
+      el.person.classList.remove("settle", "settled");
+      if (last !== null) showPerson(last);
+      el.kicker.textContent = "Draw complete";
+      el.status.innerHTML = "All five gifts given &nbsp;·&nbsp; press R to reset";
+      el.roundChip.textContent = "Lucky Dip · Complete";
+      el.remaining.textContent = drawn.length;
+      el.remainingWord.textContent = "gifts given";
+      setButtons("none");
     } else if (!remain) {
       root.dataset.state = "result";
       el.kicker.textContent = "All drawn";
@@ -879,10 +896,12 @@
       setButtons("done");
     } else if (last !== null) {
       root.dataset.state = "result";
-      el.kicker.textContent = "Claimed · Round " + pad(drawn.length);
+      el.kicker.textContent = "Claimed · " + roundTitle(drawn.length);
       showPerson(last);
       el.status.innerHTML = "Winner confirmed &nbsp;·&nbsp; <b>" + remain + "</b> still in";
-      el.roundChip.textContent = "Lucky Dip · " + pad(drawn.length + 1) + " next";
+      el.roundChip.textContent = drawn.length + 1 === BUMPER_ROUND
+        ? "Lucky Dip · Bumper draw next"
+        : "Lucky Dip · " + pad(drawn.length + 1) + " next";
       setButtons("claimed");
     } else {
       root.dataset.state = "idle";
@@ -902,6 +921,7 @@
 
   function startDraw() {
     if (rolling || Date.now() < lockUntil) return;
+    if (drawn.length >= BUMPER_ROUND) return;   // the draw ends with the bumper round
     var remaining = pool();
     if (!remaining.length) return;
 
@@ -971,7 +991,7 @@
   /* ================= gift reveal ================= */
 
   var gift = {
-    veil: $("giftVeil"), img: $("giftImg"), round: $("giftRound"),
+    veil: $("giftVeil"), img: $("giftImg"), eyebrow: $("giftEyebrow"),
     name: $("giftName"), winner: $("giftWinner"), sub: $("giftSub")
   };
   var giftOpen = false;
@@ -984,7 +1004,7 @@
     var g = GIFTS[round - 1];
     if (!g) return;                    // only the first five draws carry a gift
     var p = ROSTER[drawn[drawn.length - 1] - 1];
-    gift.round.textContent = pad(round);
+    gift.eyebrow.innerHTML = "Gift &nbsp;·&nbsp; " + roundTitle(round);
     gift.img.src = g.img;
     gift.img.alt = g.name || "Gift";
     gift.name.textContent = g.name || "";
@@ -1003,7 +1023,9 @@
     gift.veil.classList.remove("open");
     gift.veil.setAttribute("aria-hidden", "true");
     gift.img.removeAttribute("src");
-    settleWinner();
+    // the last gift closes onto the completed draw, with the winner still on stage
+    if (drawn.length >= BUMPER_ROUND) render();
+    else settleWinner();
   }
 
   /* the winner glides down out of the middle and drops into the drawn list */
@@ -1025,7 +1047,7 @@
   /* ================= a winner from the list ================= */
 
   var hist = {
-    veil: $("histVeil"), round: $("histRound"), frame: $("histFrame"), img: $("histImg"),
+    veil: $("histVeil"), eyebrow: $("histEyebrow"), frame: $("histFrame"), img: $("histImg"),
     name: $("histName"), sub: $("histSub"), kind: $("histKind")
   };
   var histOpen = false;
@@ -1039,7 +1061,7 @@
     var p = ROSTER[n - 1];
     if (!p) return;
     var g = roundNo <= GIFTS.length ? GIFTS[roundNo - 1] : null;
-    hist.round.textContent = pad(roundNo);
+    hist.eyebrow.innerHTML = roundTitle(roundNo);
     hist.name.textContent = p.name;
     hist.sub.textContent = p.dealer + "  ·  " + p.village;
     if (g) {
@@ -1173,7 +1195,7 @@
     if (giftOpen) { closeGift(); return; }
     if (modalOpen || rolling) return;
     if (pending !== null) { claim(); return; }
-    if (TOTAL - drawn.length === 0) return;
+    if (drawn.length >= BUMPER_ROUND) return;   // the draw ends with the bumper round
     startDraw();
   }
 
