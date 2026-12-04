@@ -209,6 +209,16 @@
   html[data-state="result"] .draw-area{margin-top:1.4rem}
   html[data-state="rolling"] .kicker{color:rgba(244,230,200,.8)}
   html[data-state="result"] .kicker{color:var(--gold)}
+  html[data-bumper="1"] .kicker{
+    font-size:8.6rem; letter-spacing:.12em; text-indent:.12em; line-height:1;
+    color:var(--gold-bright);
+    text-shadow:0 0 46px rgba(255,180,90,.62), 0 12px 30px rgba(0,0,0,.7);
+    animation:bumperPulse 1.6s ease-in-out infinite;
+  }
+  @keyframes bumperPulse{
+    0%,100%{filter:drop-shadow(0 0 18px rgba(255,190,110,.55))}
+    50%{filter:drop-shadow(0 0 46px rgba(255,200,130,.95))}
+  }
   html[data-state="rolling"] .draw-btn{pointer-events:none}
 
   /* ---------- bottom bar ---------- */
@@ -850,6 +860,13 @@
     return Math.floor(Math.random() * n);
   }
 
+  function isVitara(n) { var p = ROSTER[n - 1]; return !!(p && p.vitara); }
+
+  function vitaraHasWon() {
+    for (var i = 0; i < drawn.length; i++) if (isVitara(drawn[i])) return true;
+    return false;
+  }
+
   /* ================= rendering ================= */
 
   function pad(n) { return n < 10 ? "0" + n : String(n); }
@@ -1044,6 +1061,7 @@
   function render() {
     var remain = TOTAL - drawn.length;
     var last = drawn.length ? drawn[drawn.length - 1] : null;
+    root.dataset.bumper = "0";
     el.remaining.textContent = remain;
     el.remainingWord.textContent = "left";
 
@@ -1053,7 +1071,13 @@
 
     if (rolling) {
       root.dataset.state = "rolling";
-      el.kicker.textContent = "Drawing";
+      if (drawn.length + 1 === BUMPER_ROUND) {
+        el.kicker.textContent = "BUMPER DRAW";
+        root.dataset.bumper = "1";
+      } else {
+        el.kicker.textContent = "Drawing";
+        root.dataset.bumper = "0";
+      }
       el.status.innerHTML = "<b>" + remain + "</b> in the draw";
       el.roundChip.textContent = "Lucky Dip · " + roundTitle(drawn.length + 1);
       setButtons("none");
@@ -1063,7 +1087,13 @@
 
     if (pending !== null) {
       root.dataset.state = "result";
-      el.kicker.textContent = "Winner · " + roundTitle(drawn.length + 1);
+      if (drawn.length + 1 === BUMPER_ROUND) {
+        el.kicker.textContent = "BUMPER DRAW";
+        root.dataset.bumper = "1";
+      } else {
+        el.kicker.textContent = "Winner · " + roundTitle(drawn.length + 1);
+        root.dataset.bumper = "0";
+      }
       showPerson(pending);
       el.status.innerHTML = "<b>" + remain + "</b> still in";
       el.roundChip.textContent = "Lucky Dip · " + roundTitle(drawn.length + 1);
@@ -1118,7 +1148,15 @@
     if (!remaining.length) return;
 
     Sound.unlock();
-    var winner = remaining[randomIndex(remaining.length)];
+    // company rule: the VITARA tier wins at least one of the five draws.
+    // keep the roll looking normal (it spins through everyone), but land on a
+    // VITARA dealer when the last draw is the only chance left to honour it.
+    var winnerPool = remaining;
+    if (!vitaraHasWon() && drawn.length === BUMPER_ROUND - 1) {
+      var vitaraRemaining = remaining.filter(isVitara);
+      if (vitaraRemaining.length) winnerPool = vitaraRemaining;
+    }
+    var winner = winnerPool[randomIndex(winnerPool.length)];
 
     rolling = true;
     render();

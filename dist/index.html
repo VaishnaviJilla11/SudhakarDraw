@@ -1,0 +1,1508 @@
+<!doctype html>
+<html lang="en" data-state="idle" data-view="roster">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucky Dip · Sudhakar Parivar Milan 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  /* 1rem = 1% of a 16:9 screen height, so the design holds on any screen shape */
+  html{font-size:min(1vh, 1.78vw)}
+  :root{
+    --gold:#e8c887;
+    --gold-bright:#fbeec4;
+    --line:rgba(232,200,135,.28);
+    --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --display:"Cinzel", Georgia, "Times New Roman", serif;
+    --sans:"Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden}
+  body{
+    background:
+      radial-gradient(120% 85% at 50% -10%, #7c1417 0%, #590c10 32%, #3a0709 62%, #1d0304 100%);
+    color:#f4e6c8;
+    font-family:var(--serif);
+    -webkit-font-smoothing:antialiased;
+    user-select:none;
+  }
+
+  /* ---------- gold line art of the temple arch ---------- */
+  .bg-temple{
+    position:fixed; left:50%; bottom:-6rem; transform:translateX(-50%);
+    height:min(96vh, 108vw); opacity:.12; pointer-events:none;
+    filter:drop-shadow(0 0 40px rgba(255,180,90,.2));
+  }
+  .bg-sheen{
+    position:fixed; inset:0; pointer-events:none; opacity:.5;
+    background:conic-gradient(from 180deg at 50% -20%, rgba(255,190,120,.10), transparent 35%, transparent 65%, rgba(255,190,120,.08));
+  }
+  .bg-vignette{
+    position:fixed; inset:0; pointer-events:none;
+    background:radial-gradient(85% 70% at 50% 42%, transparent 40%, rgba(12,1,2,.78) 100%);
+  }
+
+  .page{position:relative; height:100%; display:flex; flex-direction:column; z-index:2}
+
+  .gold{
+    background-image:linear-gradient(178deg,#fff8e2 0%,#f7e4b2 26%,#e4bf78 54%,#b8873b 74%,#f4dca6 100%);
+    -webkit-background-clip:text; background-clip:text;
+    color:transparent;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between; gap:2.4vw;
+    padding:2rem 3.2vw 1.5rem;
+    border-bottom:1px solid rgba(232,200,135,.12);
+  }
+  .topbar .logos{
+    height:6rem; width:auto; max-width:26vw; object-fit:contain;
+    filter:drop-shadow(0 6px 18px rgba(0,0,0,.55));
+    flex:0 0 auto;
+  }
+  .topbar .meta{
+    flex:1 1 auto; min-width:0; overflow:hidden;
+    font-family:var(--sans); font-size:1.45rem; letter-spacing:.32em; text-transform:uppercase;
+    color:rgba(244,230,200,.6); text-align:center; white-space:nowrap; text-overflow:ellipsis;
+  }
+  .topbar .meta b{color:var(--gold); font-weight:400}
+  .topbar .names-btn{
+    flex:0 0 auto;
+    font-family:var(--sans); font-size:1.2rem; letter-spacing:.24em; text-transform:uppercase;
+    border:1px solid var(--line); border-radius:999px; padding:1rem 1.3vw;
+    color:rgba(244,230,200,.8); background:transparent; cursor:pointer; white-space:nowrap;
+    transition:color .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .topbar .names-btn:hover{color:var(--gold-bright); border-color:rgba(232,200,135,.6); background:rgba(20,2,3,.45)}
+  .topbar .round{
+    flex:0 0 auto;
+    font-family:var(--sans); font-size:1.4rem; letter-spacing:.28em; text-transform:uppercase;
+    border:1px solid var(--line); border-radius:999px; padding:1rem 1.6vw;
+    color:var(--gold); white-space:nowrap;
+    background:rgba(20,2,3,.35);
+  }
+
+  /* ---------- stage ---------- */
+  .stage{
+    flex:1; display:flex; align-items:center; justify-content:center;
+    padding:0 4vw; min-height:0;
+  }
+
+  .panel{
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+    max-width:88vw; min-width:0;
+  }
+
+  .wordmark{
+    width:min(74vw,74.4rem); height:auto; max-width:none; object-fit:contain;
+    filter:drop-shadow(0 0 38px rgba(255,170,80,.32)) drop-shadow(0 12px 28px rgba(0,0,0,.65));
+    transition:width .6s cubic-bezier(.4,0,.2,1);
+    margin-bottom:1rem;
+  }
+
+  .kicker{
+    font-family:var(--display); text-transform:uppercase;
+    font-size:3.2rem; letter-spacing:.5em; text-indent:.5em; line-height:1.2;
+    transition:font-size .5s ease;
+  }
+
+  .ornament{display:flex; align-items:center; gap:1.1vw; margin:1.8rem 0 1rem; width:min(30vw,420px)}
+  .ornament i{flex:1; height:1px; background:linear-gradient(90deg,transparent,rgba(232,200,135,.65),transparent)}
+  .ornament s{width:.8rem; height:.8rem; background:var(--gold); transform:rotate(45deg); opacity:.9; box-shadow:0 0 14px rgba(255,190,110,.7)}
+
+  .status{
+    font-family:var(--sans); font-size:1.55rem; letter-spacing:.22em; text-transform:uppercase;
+    color:rgba(244,230,200,.7); margin-top:1.2rem; line-height:1.9;
+  }
+  .status b{color:var(--gold); font-weight:400; letter-spacing:.16em}
+
+  /* ---------- the number ---------- */
+  /* ---------- the number on the left, the dealer beside it ---------- */
+  .reveal-row{
+    display:none; align-items:center; justify-content:center; gap:3.4vw;
+    width:100%; max-width:94vw;
+  }
+  html[data-state="rolling"] .reveal-row,
+  html[data-state="result"] .reveal-row{display:flex}
+
+  .who{
+    min-width:0; max-width:80vw; min-height:18rem;
+    display:flex; flex-direction:column; justify-content:center; text-align:center;
+    transition:transform .62s cubic-bezier(.34,.9,.3,1), opacity .55s ease;
+  }
+  .who.settle{transform:translateY(9rem) scale(.88); opacity:0}
+  .who.settled{visibility:hidden}
+  .who .pdealer{
+    font-family:var(--display); font-size:2.6rem; letter-spacing:.15em; line-height:1.3;
+    text-transform:uppercase; color:var(--gold);
+  }
+  .who .pname{
+    font-family:var(--serif); font-weight:700; font-size:8rem; line-height:1.06;
+    color:#fff8e6; letter-spacing:.005em;
+    text-shadow:0 0 30px rgba(255,180,90,.35), 0 10px 24px rgba(0,0,0,.8);
+    margin:.5rem 0 0;
+  }
+  html[data-state="result"] .who .pname{
+    background-image:linear-gradient(176deg,#fff3cf 0%,#f3dba4 28%,#e0ba78 58%,#b8873b 84%,#eed4a4 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:none;
+    filter:drop-shadow(0 0 28px rgba(255,180,90,.55));
+    animation:highlight .8s cubic-bezier(.2,1,.3,1) both;
+  }
+  @keyframes highlight{
+    0%{transform:scale(.94); filter:drop-shadow(0 0 60px rgba(255,200,130,.9))}
+    60%{transform:scale(1.015)}
+    100%{transform:scale(1); filter:drop-shadow(0 0 28px rgba(255,180,90,.55))}
+  }
+  .who .pvillage{
+    font-family:var(--sans); font-size:1.7rem; letter-spacing:.26em; text-transform:uppercase;
+    color:rgba(244,230,200,.66); margin-top:.9rem;
+  }
+
+  /* ---------- draw / re-draw / claim ---------- */
+  .draw-area{
+    display:flex; align-items:center; justify-content:center; gap:1.4vw;
+    margin-top:1.6rem; flex-wrap:wrap;
+  }
+  .draw-area [hidden]{display:none !important}
+  .draw-btn.ghost{
+    background:transparent; color:var(--gold-bright);
+    border:1px solid rgba(232,200,135,.55);
+    animation:none; box-shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  .draw-btn.ghost:hover{background:rgba(28,4,6,.55); color:#fff6dc}
+  .draw-btn.ghost small{opacity:.5}
+  .draw-btn{
+    font-family:var(--display); font-size:1.95rem; letter-spacing:.32em; text-indent:.32em;
+    text-transform:uppercase; color:#2a0507;
+    background:linear-gradient(178deg,#fdf3d6,#eccd8c 38%,#d8ad63 62%,#f3dda6);
+    border:none; border-radius:999px;
+    padding:1.8rem 3.6vw; cursor:pointer;
+    transition:transform .16s ease, box-shadow .3s ease, opacity .3s ease;
+    animation:breathe 3.4s ease-in-out infinite;
+  }
+  .draw-btn:hover{transform:translateY(-1px); box-shadow:0 0 0 1px rgba(255,240,205,.85), 0 16px 44px rgba(0,0,0,.6), 0 0 70px rgba(255,176,88,.45)}
+  .draw-btn:active{transform:translateY(1px) scale(.995)}
+  .draw-btn:disabled{opacity:.45; animation:none; cursor:default; transform:none}
+  .draw-btn small{
+    display:block; margin-top:.6rem; font-family:var(--sans); font-size:1rem;
+    letter-spacing:.3em; text-indent:.3em; opacity:.62;
+  }
+  @keyframes breathe{
+    0%,100%{box-shadow:0 0 0 1px rgba(255,232,190,.55), 0 14px 38px rgba(0,0,0,.55), 0 0 40px rgba(255,176,88,.22)}
+    50%    {box-shadow:0 0 0 1px rgba(255,244,214,.9), 0 14px 38px rgba(0,0,0,.55), 0 0 76px rgba(255,176,88,.5)}
+  }
+
+  /* states */
+  html[data-state="rolling"] .wordmark{width:min(74vw,34.3rem)}
+  html[data-state="result"] .wordmark{width:min(74vw,32.6rem); margin-bottom:.6rem}
+  html[data-state="rolling"] .kicker,
+  html[data-state="result"] .kicker{font-size:2.2rem}
+  html[data-state="result"] .kicker{font-size:1.85rem}
+  html[data-state="result"] .ornament{margin:.8rem 0 .3rem}
+  html[data-state="result"] .status,
+  html[data-state="rolling"] .status{margin-top:1.1rem; font-size:1.3rem}
+  html[data-state="result"] .draw-area{margin-top:1.4rem}
+  html[data-state="rolling"] .kicker{color:rgba(244,230,200,.8)}
+  html[data-state="result"] .kicker{color:var(--gold)}
+  html[data-bumper="1"] .kicker{
+    font-size:8.6rem; letter-spacing:.12em; text-indent:.12em; line-height:1;
+    color:var(--gold-bright);
+    text-shadow:0 0 46px rgba(255,180,90,.62), 0 12px 30px rgba(0,0,0,.7);
+    animation:bumperPulse 1.6s ease-in-out infinite;
+  }
+  @keyframes bumperPulse{
+    0%,100%{filter:drop-shadow(0 0 18px rgba(255,190,110,.55))}
+    50%{filter:drop-shadow(0 0 46px rgba(255,200,130,.95))}
+  }
+  html[data-state="rolling"] .draw-btn{pointer-events:none}
+
+  /* ---------- bottom bar ---------- */
+  .bottombar{
+    display:flex; align-items:center; gap:2.4vw;
+    padding:1.3rem 3.2vw 1.7rem;
+    border-top:1px solid rgba(232,200,135,.12);
+    min-height:8.4rem;
+  }
+  .drawn-label{
+    font-family:var(--sans); font-size:1.25rem; letter-spacing:.3em; text-transform:uppercase;
+    color:rgba(244,230,200,.5); white-space:nowrap; flex:0 0 auto;
+  }
+  .drawn-list{
+    display:flex; gap:.6vw; list-style:none; align-items:center;
+    overflow-x:auto; overflow-y:hidden; flex:1; min-width:0;
+    scrollbar-width:none; -webkit-overflow-scrolling:touch; padding-bottom:.2rem;
+  }
+  .drawn-list::-webkit-scrollbar{display:none}
+  .drawn-list li{cursor:pointer; transition:border-color .2s ease, box-shadow .2s ease}
+  .drawn-list li:hover{border-color:rgba(232,200,135,.7); box-shadow:0 0 18px rgba(255,176,88,.28)}
+  .drawn-list li:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+  .drawn-list li:not(.drawn-empty){
+    display:flex; align-items:center; gap:.75vw;
+    height:6.4rem; padding:.45rem 1.1rem .45rem .5rem; max-width:31rem;
+    overflow:hidden;
+    border:1px solid rgba(232,200,135,.26); border-radius:.7rem;
+    color:rgba(244,230,200,.85);
+    background:rgba(20,2,3,.4);
+    flex:0 0 auto; min-width:0;
+    animation:pop .45s cubic-bezier(.2,1.4,.4,1);
+  }
+  .drawn-list .dl-thumb{
+    height:5.4rem; width:auto; max-width:9.5rem; object-fit:contain; flex:0 0 auto;
+    border-radius:.35rem; background:#fff; padding:.2rem;
+    box-shadow:0 4px 14px rgba(0,0,0,.55);
+  }
+  .drawn-list .dl-text{display:flex; flex-direction:column; gap:.12rem; min-width:0; overflow:hidden}
+  .drawn-list .dl-name{
+    font-family:var(--serif); font-size:1.66rem; font-weight:600; line-height:1.12;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .drawn-list .dl-firm{
+    font-family:var(--sans); font-size:.9rem; letter-spacing:.14em; line-height:1.2;
+    text-transform:uppercase; color:rgba(244,230,200,.5);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .drawn-list li.latest .dl-firm{color:rgba(42,5,7,.62)}
+  .drawn-list li.enter{animation:chipDrop .62s cubic-bezier(.2,1,.3,1) both}
+  @keyframes chipDrop{from{transform:translateY(-2.8rem); opacity:0} to{transform:none; opacity:1}}
+  .drawn-list li.latest:not(.drawn-empty){
+    color:#2a0507; border-color:transparent;
+    background:linear-gradient(178deg,#fdf3d6,#e9c78a 55%,#d4a75c);
+    box-shadow:0 0 26px rgba(255,176,88,.45);
+  }
+  .drawn-list li.more:not(.drawn-empty){
+    border-style:dashed; color:rgba(244,230,200,.55); font-family:var(--sans);
+    font-size:1.25rem; letter-spacing:.08em; min-width:auto; padding:0 1vw;
+  }
+  .drawn-empty{
+    list-style:none; border:none; background:none; padding:0;
+    font-family:var(--sans); font-size:1.25rem; letter-spacing:.22em; text-transform:uppercase;
+    color:rgba(244,230,200,.34);
+  }
+  @keyframes pop{from{transform:scale(.7); opacity:0} to{transform:scale(1); opacity:1}}
+
+  .remaining{
+    display:flex; align-items:baseline; gap:.5vw; flex:0 0 auto;
+    font-family:var(--sans); letter-spacing:.22em; text-transform:uppercase;
+    color:rgba(244,230,200,.55); font-size:1.25rem; white-space:nowrap;
+  }
+  .remaining b{
+    font-family:var(--serif); font-size:2.8rem; letter-spacing:0; font-weight:600;
+    color:var(--gold); font-variant-numeric:tabular-nums;
+  }
+
+  /* ---------- controls ---------- */
+  .controls{
+    position:fixed; right:1.4vw; bottom:10rem; display:flex; gap:.5vw; z-index:5;
+    opacity:.3; transition:opacity .3s ease;
+  }
+  .controls:hover{opacity:1}
+  .controls button{
+    font-family:var(--sans); font-size:1.05rem; letter-spacing:.2em; text-transform:uppercase;
+    color:rgba(244,230,200,.85); background:rgba(20,2,3,.55);
+    border:1px solid rgba(232,200,135,.28); border-radius:.6rem;
+    padding:.8rem 1vw; cursor:pointer;
+  }
+  .controls button:hover{border-color:rgba(232,200,135,.7); color:var(--gold-bright)}
+  .controls button[aria-pressed="false"]{color:rgba(244,230,200,.45)}
+
+  /* ---------- gift reveal ---------- */
+  .gift-veil{
+    position:fixed; inset:0; z-index:25; display:none;
+    align-items:center; justify-content:center;
+    background:radial-gradient(120% 90% at 50% 38%, rgba(72,11,15,.985), rgba(14,2,3,.999) 72%);
+    backdrop-filter:blur(10px) saturate(.9);
+    -webkit-backdrop-filter:blur(10px) saturate(.9);
+  }
+  .gift-veil.open{display:flex}
+  .gift-veil.open .gift-card{animation:giftIn .45s cubic-bezier(.2,1,.3,1) both}
+  @keyframes giftIn{from{opacity:0; transform:scale(.965)} to{opacity:1; transform:none}}
+  .gift-card{display:flex; flex-direction:column; align-items:center; text-align:center; max-width:92vw}
+  .gift-eyebrow{
+    font-family:var(--sans); font-size:1.45rem; letter-spacing:.5em; text-indent:.5em;
+    text-transform:uppercase; color:rgba(244,230,200,.6); margin-bottom:2rem;
+  }
+  .gift-eyebrow span{color:var(--gold)}
+  .gift-frame{
+    padding:.85rem; border-radius:.45rem;
+    border:1px solid rgba(232,200,135,.5);
+    background:linear-gradient(180deg,rgba(58,8,10,.92),rgba(24,3,5,.96));
+    box-shadow:0 40px 110px rgba(0,0,0,.75), 0 0 90px rgba(255,170,80,.18), inset 0 0 0 1px rgba(255,225,170,.12);
+  }
+  .gift-frame img{
+    display:block; width:auto; height:auto; max-width:80vw; max-height:44vh;
+    object-fit:contain; background:#fff;
+  }
+  .gift-name{
+    font-family:var(--display); font-size:4.4rem; letter-spacing:.1em; text-transform:uppercase;
+    margin:2.2rem 0 .6rem; line-height:1.15;
+    background-image:linear-gradient(178deg,#fff3cf,#e6c184 55%,#b8873b);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 26px rgba(255,180,90,.4));
+  }
+  .gift-won{font-family:var(--serif); font-size:3rem; color:#fff8e6; line-height:1.3}
+  .gift-won b{font-weight:700; color:#fff8e6}
+  .gift-sub{
+    font-family:var(--sans); font-size:1.35rem; letter-spacing:.24em; text-transform:uppercase;
+    color:rgba(244,230,200,.6); margin-top:.9rem;
+  }
+  .gift-hint{
+    font-family:var(--sans); font-size:1.1rem; letter-spacing:.3em; text-transform:uppercase;
+    color:rgba(244,230,200,.35); margin-top:2.4rem;
+  }
+
+  /* ---------- past winner ---------- */
+  .hist-veil{
+    position:fixed; inset:0; z-index:26; display:none;
+    align-items:center; justify-content:center;
+    background:radial-gradient(120% 90% at 50% 38%, rgba(72,11,15,.985), rgba(14,2,3,.999) 72%);
+    backdrop-filter:blur(10px) saturate(.9);
+    -webkit-backdrop-filter:blur(10px) saturate(.9);
+  }
+  .hist-veil.open{display:flex}
+  .hist-veil.open .gift-card{animation:giftIn .45s cubic-bezier(.2,1,.3,1) both}
+  .hist-kind{
+    font-family:var(--sans); font-size:1.3rem; letter-spacing:.26em; text-transform:uppercase;
+    color:var(--gold); margin-top:1rem;
+  }
+  .hist-kind:empty{display:none}
+  .gift-frame[hidden]{display:none}
+
+  /* ---------- modal ---------- */
+  .modal{
+    position:fixed; inset:0; z-index:20; display:none;
+    align-items:center; justify-content:center;
+    background:rgba(14,2,3,.82);
+  }
+  .modal.open{display:flex}
+  .modal-card{
+    width:min(46vw,640px); text-align:center;
+    border:1px solid rgba(232,200,135,.35); border-radius:1.2rem;
+    padding:4.4rem 3vw;
+    background:linear-gradient(180deg,rgba(64,10,12,.97),rgba(30,4,6,.99));
+    box-shadow:0 30px 90px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,220,160,.08);
+  }
+  .modal-card h2{
+    font-family:var(--display); font-size:2.3rem; letter-spacing:.2em; text-transform:uppercase;
+    font-weight:400; margin-bottom:1.6rem;
+  }
+  .modal-card p{
+    font-family:var(--sans); font-size:1.35rem; letter-spacing:.1em; line-height:2;
+    color:rgba(244,230,200,.7); margin-bottom:3rem;
+  }
+  .modal-card .row{display:flex; gap:1vw; justify-content:center}
+  .modal-card button{
+    font-family:var(--sans); font-size:1.2rem; letter-spacing:.22em; text-transform:uppercase;
+    padding:1.4rem 2.2vw; border-radius:999px; cursor:pointer;
+    border:1px solid rgba(232,200,135,.45); background:transparent; color:rgba(244,230,200,.85);
+  }
+  .modal-card button.primary{
+    border:none; color:#2a0507;
+    background:linear-gradient(178deg,#fdf3d6,#e9c78a 55%,#d4a75c);
+  }
+
+  #confetti{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:15}
+
+  /* ---------- all the names ---------- */
+  html[data-view="roster"] .page,
+  html[data-view="roster"] .controls{display:none}
+  html[data-view="draw"] .roster-view{display:none}
+
+  .roster-view{
+    position:relative; z-index:2; height:100%;
+    display:flex; flex-direction:column; gap:1rem;
+    padding:2rem 2.6vw 1.6rem;
+  }
+  .roster-head{
+    display:flex; align-items:center; justify-content:space-between; gap:2vw;
+    border-bottom:1px solid rgba(232,200,135,.14); padding-bottom:1.3rem;
+  }
+  .roster-title{
+    font-family:var(--display); font-size:2.8rem; letter-spacing:.22em; text-transform:uppercase; line-height:1.2;
+  }
+  .roster-sub{
+    font-family:var(--sans); font-size:1.28rem; letter-spacing:.24em; text-transform:uppercase;
+    color:rgba(244,230,200,.55); margin-top:.8rem;
+  }
+  .roster-head .draw-btn{font-size:1.75rem; padding:1.5rem 2.4vw}
+  .bubble-stage{position:relative; flex:1; min-height:0; overflow:hidden}
+  .bubble{
+    position:absolute; left:0; top:0; z-index:1;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid rgba(232,200,135,.26); border-radius:999px;
+    background:rgba(22,3,4,.42); color:rgba(244,230,200,.8);
+    font-family:var(--sans); letter-spacing:.02em; white-space:nowrap;
+    transform:scale(1); transform-origin:center;
+    transition:transform .34s cubic-bezier(.16,1,.3,1), border-color .25s ease,
+               color .25s ease, background .25s ease, box-shadow .34s ease;
+    will-change:transform;
+  }
+  .bubble:hover{
+    transform:scale(1.3); z-index:20;
+    border-color:rgba(255,231,180,.9);
+    background:linear-gradient(178deg,rgba(94,18,22,.98),rgba(46,7,9,.98));
+    color:#fff8e6;
+    box-shadow:0 18px 46px rgba(0,0,0,.62), 0 0 46px rgba(255,176,88,.4);
+  }
+  .bubble.won{
+    border-color:rgba(232,200,135,.6); background:rgba(58,8,10,.72); color:#fff6dc;
+  }
+  .bubble.won:hover{background:linear-gradient(178deg,#5d1013,#33070a)}
+  .bubble .trophy{
+    position:absolute; top:-.5em; right:-.1em; font-size:.92em; line-height:1;
+    filter:drop-shadow(0 0 8px rgba(255,190,110,.9));
+  }
+
+  @media (max-aspect-ratio: 4/3){
+    .panel{max-width:94vw}
+    .topbar .meta{display:none}
+  }
+</style>
+</head>
+<body>
+
+<img class="bg-temple" src="assets/temple-lines.png" alt="">
+<div class="bg-sheen"></div>
+<div class="bg-vignette"></div>
+
+<div class="page">
+
+  <header class="topbar">
+    <img class="logos" src="assets/sudhakar-logos.png" alt="Sudhakar Pipes and Fittings · Wires and Cables">
+    <div class="meta"><b>Sunday, 6 December 2026</b> &nbsp;·&nbsp; Baahubali Set, Ramoji Film City</div>
+    <button class="names-btn" id="namesBtn" title="All the names">All names</button>
+    <div class="round" id="roundChip">Lucky Dip · Round 01</div>
+  </header>
+
+  <main class="stage">
+    <section class="panel">
+      <img class="wordmark" src="assets/event-wordmark.png" alt="Sudhakar Parivar Milan 2026">
+      <div class="kicker gold" id="kicker">Lucky Dip</div>
+      <div class="ornament"><i></i><s></s><i></i></div>
+
+      <div class="reveal-row">
+        <div class="who" id="person">
+          <div class="pdealer" id="pdealer"></div>
+          <div class="pname" id="pname"></div>
+          <div class="pvillage" id="pvillage"></div>
+        </div>
+      </div>
+
+      <div class="status" id="status" aria-live="polite">312 dealers in the draw</div>
+
+      <div class="draw-area">
+        <button class="draw-btn" id="drawBtn">Draw a name<small>or press space</small></button>
+        <button class="draw-btn ghost" id="redrawBtn" hidden>Re-draw<small>not on stage · D</small></button>
+        <button class="draw-btn" id="claimBtn" hidden>Claim winner<small>or press space</small></button>
+        <button class="draw-btn" id="nextBtn" hidden>Next draw<small>or press space</small></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottombar">
+    <span class="drawn-label">Drawn</span>
+    <ul class="drawn-list" id="drawnList"><li class="drawn-empty">Nobody drawn yet</li></ul>
+    <div class="remaining"><b id="remainingNum">300</b> <span id="remainingWord">left</span></div>
+  </footer>
+
+</div>
+
+<section class="roster-view" id="rosterView">
+  <div class="roster-head">
+    <div>
+      <div class="roster-title gold" id="rosterTitle">All 312 dealers</div>
+      <div class="roster-sub">Every name is in the draw &nbsp;·&nbsp; none missing</div>
+    </div>
+    <button class="draw-btn" id="enterDrawBtn">Lucky draw<small>open the draw</small></button>
+  </div>
+  <div class="bubble-stage" id="bubbleStage"></div>
+</section>
+
+<canvas id="confetti"></canvas>
+
+<div class="gift-veil" id="giftVeil" aria-hidden="true">
+  <div class="gift-card">
+    <div class="gift-eyebrow" id="giftEyebrow">Gift &nbsp;·&nbsp; Round 01</div>
+    <div class="gift-frame"><img id="giftImg" alt=""></div>
+    <div class="gift-name" id="giftName"></div>
+    <div class="gift-won"><b id="giftWinner"></b> won this gift</div>
+    <div class="gift-sub" id="giftSub"></div>
+    <div class="gift-hint">Press space to continue</div>
+  </div>
+</div>
+
+<div class="hist-veil" id="histVeil" aria-hidden="true">
+  <div class="gift-card">
+    <div class="gift-eyebrow" id="histEyebrow">Round 01</div>
+    <div class="gift-frame" id="histFrame"><img id="histImg" alt=""></div>
+    <div class="gift-name" id="histName"></div>
+    <div class="gift-sub" id="histSub"></div>
+    <div class="hist-kind" id="histKind"></div>
+    <div class="gift-hint">Press space to close</div>
+  </div>
+</div>
+
+<div class="controls">
+  <button id="soundBtn" aria-pressed="true" title="Sound (S)">Sound on</button>
+  <button id="fsBtn" title="Full screen (F)">Full screen</button>
+  <button id="resetBtn" title="Reset all draws (R)">Reset</button>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <h2 class="gold">Start over?</h2>
+    <p id="modalText">This clears every drawn number and puts all 300 back in the draw.</p>
+    <div class="row">
+      <button id="cancelBtn">Cancel</button>
+      <button class="primary" id="confirmBtn">Reset all draws</button>
+    </div>
+  </div>
+</div>
+
+<script src="roster.js?v=2"></script>
+<script>
+(function () {
+  "use strict";
+
+  var ROSTER = window.ROSTER || [];
+  var TOTAL = ROSTER.length || 300;
+  var STORE_KEY = "sudhakar-parivar-milan-2026-lucky-dip-v2";
+  var SOUND_KEY = "sudhakar-parivar-milan-2026-sound";
+  var ROLL_MS = 25000;   // the name rolls for 25 seconds before it lands
+
+  /* five draws, five gifts — change the name and the picture here.
+     img is a file in assets/; if it is missing the placeholder is shown. */
+  var GIFTS = [
+    { name: "Sony Sound Bar", img: "assets/gift-1.jpg" },
+    { name: "Redmi 17C 5G", img: "assets/gift-2.jpg" },
+    { name: "Samsung Galaxy A17", img: "assets/gift-3.jpg" },
+    { name: "Samsung Galaxy Tab A11+", img: "assets/gift-4.jpg" },
+    { name: "Apple iPad 11", img: "assets/gift-5.jpg" }
+  ];
+  var GIFT_PLACEHOLDER = "assets/gift-placeholder.jpg";
+
+  var root = document.documentElement;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var el = {
+    kicker: $("kicker"),
+    status: $("status"),
+    drawBtn: $("drawBtn"),
+    roundChip: $("roundChip"),
+    drawnList: $("drawnList"),
+    remaining: $("remainingNum"),
+    remainingWord: $("remainingWord"),
+    modal: $("modal"),
+    modalText: $("modalText"),
+    person: $("person"),
+    pdealer: $("pdealer"),
+    pname: $("pname"),
+    pvillage: $("pvillage"),
+    redrawBtn: $("redrawBtn"),
+    claimBtn: $("claimBtn"),
+    nextBtn: $("nextBtn"),
+    confirm: $("confirmBtn"),
+    cancel: $("cancelBtn"),
+    soundBtn: $("soundBtn"),
+    namesBtn: $("namesBtn"),
+    enterDrawBtn: $("enterDrawBtn"),
+    bubbleStage: $("bubbleStage"),
+    rosterTitle: $("rosterTitle")
+  };
+
+  var drawn = [];        // numbers claimed, in the order they were drawn
+  var pending = null;    // number just drawn, waiting to be claimed or re-drawn
+  var rolling = false;
+  var lockUntil = 0;
+  var rafRoll = null;
+  var landTimer = null;
+
+  /* ================= sound ================= */
+
+  var Sound = (function () {
+    var ctx = null, master = null, noise = null;
+    var on = true;
+
+    try { var saved = localStorage.getItem(SOUND_KEY); if (saved === "off") on = false; } catch (e) {}
+
+    function engine() {
+      if (!on) return null;
+      if (!ctx) {
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        ctx = new Ctx();
+        master = ctx.createGain();
+        master.gain.value = 0.85;
+        // a gentle limiter so the fanfare stays clean when it peaks
+        var comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -14;
+        comp.knee.value = 20;
+        comp.ratio.value = 4;
+        comp.attack.value = 0.004;
+        comp.release.value = 0.22;
+        master.connect(comp);
+        comp.connect(ctx.destination);
+
+        var len = Math.floor(ctx.sampleRate * 2);
+        noise = ctx.createBuffer(1, len, ctx.sampleRate);
+        var data = noise.getChannelData(0);
+        for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      }
+      if (ctx.state === "suspended" && ctx.resume) ctx.resume();
+      return ctx;
+    }
+
+    /* one tick of the wheel: a sharp click plus a short body blip */
+    function tick(progress) {
+      var ac = engine(); if (!ac) return;
+      var t = ac.currentTime + 0.001;
+      var p = Math.max(0, Math.min(1, progress || 0));
+
+      var src = ac.createBufferSource(); src.buffer = noise;
+      var bp = ac.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.value = 2300 + p * 1900;
+      bp.Q.value = 6;
+      var ng = ac.createGain();
+      ng.gain.setValueAtTime(0.0001, t);
+      ng.gain.exponentialRampToValueAtTime(0.30, t + 0.002);
+      ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+      src.connect(bp); bp.connect(ng); ng.connect(master);
+      src.start(t); src.stop(t + 0.07);
+
+      var o = ac.createOscillator();
+      o.type = "square";
+      o.frequency.setValueAtTime(360 + p * 240, t);
+      var g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.07, t + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.075);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(t + 0.09);
+    }
+
+    /* the landing: a low boom, a bright chime chord and a shimmer */
+    function burst() {
+      var ac = engine(); if (!ac) return;
+      var t0 = ac.currentTime + 0.01;
+
+      var boom = ac.createOscillator(), bg = ac.createGain();
+      boom.type = "sine";
+      boom.frequency.setValueAtTime(150, t0);
+      boom.frequency.exponentialRampToValueAtTime(44, t0 + 0.9);
+      bg.gain.setValueAtTime(0.0001, t0);
+      bg.gain.exponentialRampToValueAtTime(0.55, t0 + 0.02);
+      bg.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.4);
+      boom.connect(bg); bg.connect(master);
+      boom.start(t0); boom.stop(t0 + 1.45);
+
+      [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) {
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = "sine";
+        o.frequency.value = f;
+        var st = t0 + 0.05 + i * 0.05;
+        g.gain.setValueAtTime(0.0001, st);
+        g.gain.exponentialRampToValueAtTime(0.20, st + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, st + 2.3);
+        o.connect(g); g.connect(master);
+        o.start(st); o.stop(st + 2.4);
+      });
+
+      var sh = ac.createBufferSource(); sh.buffer = noise;
+      var hp = ac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 2600;
+      var sg = ac.createGain();
+      sg.gain.setValueAtTime(0.0001, t0);
+      sg.gain.exponentialRampToValueAtTime(0.22, t0 + 0.06);
+      sg.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.7);
+      sh.connect(hp); hp.connect(sg); sg.connect(master);
+      sh.start(t0); sh.stop(t0 + 1.75);
+    }
+
+    /* the prize: a full cinematic win — impact, brass fanfare, held chord */
+    function prize() {
+      var ac = engine(); if (!ac) return;
+      var t0 = ac.currentTime + 0.02;
+
+      // 1. the hit: sub drop
+      var sub = ac.createOscillator(), sg = ac.createGain();
+      sub.type = "sine";
+      sub.frequency.setValueAtTime(124, t0);
+      sub.frequency.exponentialRampToValueAtTime(33, t0 + 0.85);
+      sg.gain.setValueAtTime(0.0001, t0);
+      sg.gain.exponentialRampToValueAtTime(0.60, t0 + 0.015);
+      sg.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.55);
+      sub.connect(sg); sg.connect(master);
+      sub.start(t0); sub.stop(t0 + 1.6);
+
+      // 2. crash on the hit
+      var cr = ac.createBufferSource(); cr.buffer = noise;
+      var hp = ac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 1500;
+      var cg = ac.createGain();
+      cg.gain.setValueAtTime(0.0001, t0);
+      cg.gain.exponentialRampToValueAtTime(0.30, t0 + 0.01);
+      cg.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.3);
+      cr.connect(hp); hp.connect(cg); cg.connect(master);
+      cr.start(t0); cr.stop(t0 + 2.35);
+
+      // 3. brass: two calls then the long chord
+      function brass(freqs, st, dur, level) {
+        freqs.forEach(function (f) {
+          [0.996, 1, 1.005, 2].forEach(function (mult, k) {
+            var o = ac.createOscillator(), lp = ac.createBiquadFilter(), g = ac.createGain();
+            o.type = "sawtooth";
+            o.frequency.value = f * mult;
+            lp.type = "lowpass";
+            lp.frequency.setValueAtTime(800, st);
+            lp.frequency.linearRampToValueAtTime(3600, st + 0.09);
+            lp.frequency.exponentialRampToValueAtTime(1300, st + dur);
+            g.gain.setValueAtTime(0.0001, st);
+            g.gain.exponentialRampToValueAtTime(k === 3 ? level * 0.32 : level, st + 0.03);
+            g.gain.setValueAtTime(k === 3 ? level * 0.32 : level, st + Math.max(0.06, dur * 0.5));
+            g.gain.exponentialRampToValueAtTime(0.0001, st + dur);
+            o.connect(lp); lp.connect(g); g.connect(master);
+            o.start(st); o.stop(st + dur + 0.02);
+          });
+        });
+      }
+      brass([392.00, 523.25], t0 + 0.06, 0.22, 0.10);
+      brass([587.33, 783.99], t0 + 0.30, 0.24, 0.10);
+      brass([523.25, 659.25, 783.99, 1046.5], t0 + 0.58, 2.80, 0.105);
+
+      // 4. bells sparkling above the chord
+      [1567.98, 2093.00, 2637.02].forEach(function (f, i) {
+        var st = t0 + 0.62 + i * 0.17;
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = "sine"; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, st);
+        g.gain.exponentialRampToValueAtTime(0.05, st + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, st + 1.5);
+        o.connect(g); g.connect(master);
+        o.start(st); o.stop(st + 1.55);
+      });
+
+      // 5. timpani pulse under the fanfare
+      [0, 0.42, 0.84].forEach(function (off) {
+        var st = t0 + 0.58 + off;
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(99, st);
+        o.frequency.exponentialRampToValueAtTime(56, st + 0.3);
+        g.gain.setValueAtTime(0.0001, st);
+        g.gain.exponentialRampToValueAtTime(0.26, st + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, st + 0.5);
+        o.connect(g); g.connect(master);
+        o.start(st); o.stop(st + 0.55);
+      });
+    }
+
+    return {
+      tick: tick,
+      burst: burst,
+      prize: prize,
+      isOn: function () { return on; },
+      toggle: function () {
+        on = !on;
+        try { localStorage.setItem(SOUND_KEY, on ? "on" : "off"); } catch (e) {}
+        if (on) { syncButton(); tick(0.2); }
+        syncButton();
+        return on;
+      },
+      unlock: function () { engine(); }
+    };
+  })();
+
+  function syncButton() {
+    var on = Sound.isOn();
+    el.soundBtn.textContent = on ? "Sound on" : "Muted";
+    el.soundBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+
+  /* ================= storage ================= */
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var data = JSON.parse(raw);
+      if (!data || !Array.isArray(data.drawn)) return;
+      var seen = {};
+      drawn = data.drawn.filter(function (n) {
+        if (!Number.isInteger(n) || n < 1 || n > TOTAL || seen[n]) return false;
+        seen[n] = true; return true;
+      });
+    } catch (e) { drawn = []; }
+  }
+
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({ drawn: drawn, saved: Date.now() })); } catch (e) {}
+  }
+
+  /* ================= the pool ================= */
+
+  function pool() {
+    var out = [];
+    for (var i = 1; i <= TOTAL; i++) if (drawn.indexOf(i) === -1) out.push(i);
+    return out;
+  }
+
+  // unbiased pick from the browser's cryptographic source
+  function randomIndex(n) {
+    if (window.crypto && window.crypto.getRandomValues) {
+      var limit = Math.floor(4294967296 / n) * n;
+      var buf = new Uint32Array(1), v;
+      do { window.crypto.getRandomValues(buf); v = buf[0]; } while (v >= limit);
+      return v % n;
+    }
+    return Math.floor(Math.random() * n);
+  }
+
+  function isVitara(n) { var p = ROSTER[n - 1]; return !!(p && p.vitara); }
+
+  function vitaraHasWon() {
+    for (var i = 0; i < drawn.length; i++) if (isVitara(drawn[i])) return true;
+    return false;
+  }
+
+  /* ================= rendering ================= */
+
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+
+  /* round five is the bumper draw */
+  var BUMPER_ROUND = 5;
+  function roundTitle(n) { return n === BUMPER_ROUND ? "BUMPER DRAW" : "Round " + pad(n); }
+
+  function renderList() {
+    var list = el.drawnList;
+    list.innerHTML = "";
+    if (!drawn.length) {
+      var empty = document.createElement("li");
+      empty.className = "drawn-empty";
+      empty.textContent = "Nobody drawn yet";
+      list.appendChild(empty);
+      return;
+    }
+    // every winner stays in the list, newest first, and each chip opens its card
+    drawn.slice().reverse().forEach(function (n, i) {
+      var p = ROSTER[n - 1];
+      var roundNo = drawn.length - i;
+      var g = roundNo <= GIFTS.length ? GIFTS[roundNo - 1] : null;
+      var li = document.createElement("li");
+      li.dataset.round = roundNo;
+      li.tabIndex = 0;
+
+      if (g) {
+        var thumb = document.createElement("img");
+        thumb.className = "dl-thumb";
+        thumb.src = g.img;
+        thumb.alt = g.name;
+        li.appendChild(thumb);
+      }
+
+      var text = document.createElement("span");
+      text.className = "dl-text";
+      var nm = document.createElement("span");
+      nm.className = "dl-name";
+      nm.textContent = p ? p.name : n;
+      text.appendChild(nm);
+      if (p) {
+        var firm = document.createElement("span");
+        firm.className = "dl-firm";
+        firm.textContent = p.dealer;
+        text.appendChild(firm);
+        li.title = p.name + " · " + p.dealer + " · " + p.village;
+      }
+      li.appendChild(text);
+
+      if (i === 0) li.className = "latest";
+      list.appendChild(li);
+    });
+  }
+
+  /* every dealer as a bubble inside one giant oval, so the room can see
+     nobody is missing; anyone already drawn carries a trophy */
+  var bubbles = [];
+
+  function renderRoster() {
+    var stage = el.bubbleStage;
+    stage.innerHTML = "";
+
+    bubbles = [];
+    bubbleSizes = [];
+    for (var i = 1; i <= TOTAL; i++) {
+      var p = ROSTER[i - 1];
+      var b = document.createElement("div");
+      b.className = "bubble";
+      if (drawn.indexOf(i) !== -1) {
+        b.classList.add("won");
+        var t = document.createElement("span");
+        t.className = "trophy";
+        t.textContent = "🏆";
+        t.setAttribute("aria-label", "already drawn");
+        b.appendChild(t);
+      }
+      var nm = document.createElement("span");
+      nm.className = "bubble-name";
+      nm.textContent = p ? p.name : String(i);
+      b.appendChild(nm);
+      if (p) b.title = p.name + " · " + p.dealer + " · " + p.village;
+      stage.appendChild(b);
+      bubbles.push(b);
+      bubbleSizes.push(bubbleScale(i));
+    }
+
+    el.rosterTitle.textContent = "All " + TOTAL + " dealers";
+    layoutBubbles();
+  }
+
+  /* every bubble gets its own size, so the field has some rhythm */
+  var bubbleSizes = [];
+  function bubbleScale(i) {
+    var x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+    return 0.84 + (x - Math.floor(x)) * 0.42;      // 0.84 .. 1.26
+  }
+
+  /* seat every bubble across the whole stage at a given base text size */
+  function tryBubbles(f) {
+    var stage = el.bubbleStage;
+    var W = stage.clientWidth, H = stage.clientHeight;
+    if (!W || !H || !bubbles.length) return false;
+
+    var gap = f * 0.42;
+    bubbles.forEach(function (b, i) {
+      var fs = f * bubbleSizes[i];
+      var h = Math.round(fs * 1.95);
+      b.style.fontSize = fs.toFixed(2) + "px";
+      b.style.height = h + "px";
+      b.style.lineHeight = h + "px";
+      b.style.padding = "0 " + Math.round(fs * 0.72) + "px";
+    });
+
+    var widths = bubbles.map(function (b) { return b.offsetWidth; });
+    var heights = bubbles.map(function (b) { return b.offsetHeight; });
+
+    var left = f * 0.8, right = W - f * 0.8, bottom = H - f * 0.6;
+    var x = left, y = f * 0.6, i = 0;
+    var row = [], rowH = 0, spots = [];
+
+    function closeRow() {
+      spots = spots.concat(row.map(function (it) {
+        return { b: bubbles[it.i], x: it.x, y: y + (rowH - it.h) / 2 };
+      }));
+      y += rowH + gap;
+      x = left; row = []; rowH = 0;
+    }
+
+    while (i < bubbles.length) {
+      var w = widths[i], h = heights[i];
+      if (x + w > right && row.length) { closeRow(); continue; }
+      if (x + w > right) return false;          // one bubble wider than the stage
+      if (y + h > bottom || y + Math.max(rowH, h) > bottom) return false;
+      row.push({ i: i, x: x, w: w, h: h });
+      rowH = Math.max(rowH, h);
+      x += w + gap;
+      i++;
+    }
+    closeRow();
+    if (y - gap - rowH > bottom) return false;
+
+    spots.forEach(function (s) {
+      s.b.style.left = Math.round(s.x) + "px";
+      s.b.style.top = Math.round(s.y) + "px";
+    });
+    return true;
+  }
+
+  /* the largest text size that still seats all of them */
+  function layoutBubbles() {
+    if (root.dataset.view !== "roster" || !bubbles.length) return;
+    var lo = 5, hi = 30, best = 0;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (tryBubbles(mid)) { best = mid; lo = mid + 1; }
+      else hi = mid - 1;
+    }
+    tryBubbles(best || 4);
+  }
+
+  var bubbleTimer = null;
+  function relayoutBubbles() {
+    if (bubbleTimer) clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(layoutBubbles, 120);
+  }
+
+  function showView(view) {
+    root.dataset.view = view;
+    if (view === "roster") renderRoster();
+    else render();
+  }
+
+  function showPerson(n) {
+    var p = ROSTER[n - 1];
+    if (!p) { el.pdealer.textContent = ""; el.pname.textContent = ""; el.pvillage.textContent = ""; return; }
+    el.pdealer.textContent = p.dealer;
+    el.pname.textContent = p.name;
+    el.pvillage.textContent = p.village;
+  }
+
+  function setButtons(mode) {
+    el.drawBtn.hidden = !(mode === "draw" || mode === "done");
+    el.redrawBtn.hidden = mode !== "pending";
+    el.claimBtn.hidden = mode !== "pending";
+    el.nextBtn.hidden = mode !== "claimed";
+    el.drawBtn.disabled = mode === "done";
+    if (mode === "done") el.drawBtn.innerHTML = "Draw complete<small>press R to reset</small>";
+    else el.drawBtn.innerHTML = "Draw a name<small>or press space</small>";
+  }
+
+  function render() {
+    var remain = TOTAL - drawn.length;
+    var last = drawn.length ? drawn[drawn.length - 1] : null;
+    root.dataset.bumper = "0";
+    el.remaining.textContent = remain;
+    el.remainingWord.textContent = "left";
+
+    if (rolling || pending !== null || !drawn.length) {
+      el.person.classList.remove("settled", "settle");
+    }
+
+    if (rolling) {
+      root.dataset.state = "rolling";
+      if (drawn.length + 1 === BUMPER_ROUND) {
+        el.kicker.textContent = "BUMPER DRAW";
+        root.dataset.bumper = "1";
+      } else {
+        el.kicker.textContent = "Drawing";
+        root.dataset.bumper = "0";
+      }
+      el.status.innerHTML = "<b>" + remain + "</b> in the draw";
+      el.roundChip.textContent = "Lucky Dip · " + roundTitle(drawn.length + 1);
+      setButtons("none");
+      renderList();
+      return;
+    }
+
+    if (pending !== null) {
+      root.dataset.state = "result";
+      if (drawn.length + 1 === BUMPER_ROUND) {
+        el.kicker.textContent = "BUMPER DRAW";
+        root.dataset.bumper = "1";
+      } else {
+        el.kicker.textContent = "Winner · " + roundTitle(drawn.length + 1);
+        root.dataset.bumper = "0";
+      }
+      showPerson(pending);
+      el.status.innerHTML = "<b>" + remain + "</b> still in";
+      el.roundChip.textContent = "Lucky Dip · " + roundTitle(drawn.length + 1);
+      setButtons("pending");
+    } else if (drawn.length >= BUMPER_ROUND) {
+      // the bumper round was the last one: the draw is complete
+      root.dataset.state = "result";
+      el.person.classList.remove("settle", "settled");
+      if (last !== null) showPerson(last);
+      el.kicker.textContent = "Draw complete";
+      el.status.innerHTML = "All five gifts given &nbsp;·&nbsp; press R to reset";
+      el.roundChip.textContent = "Lucky Dip · Complete";
+      el.remaining.textContent = drawn.length;
+      el.remainingWord.textContent = "gifts given";
+      setButtons("none");
+    } else if (!remain) {
+      root.dataset.state = "result";
+      el.kicker.textContent = "All drawn";
+      if (last !== null) showPerson(last);
+      el.status.innerHTML = "Everyone has had their turn";
+      el.roundChip.textContent = "Lucky Dip · Complete";
+      setButtons("done");
+    } else if (last !== null) {
+      root.dataset.state = "result";
+      el.kicker.textContent = "Claimed · " + roundTitle(drawn.length);
+      showPerson(last);
+      el.status.innerHTML = "Winner confirmed &nbsp;·&nbsp; <b>" + remain + "</b> still in";
+      el.roundChip.textContent = drawn.length + 1 === BUMPER_ROUND
+        ? "Lucky Dip · Bumper draw next"
+        : "Lucky Dip · " + pad(drawn.length + 1) + " next";
+      setButtons("claimed");
+    } else {
+      root.dataset.state = "idle";
+      el.kicker.textContent = "Lucky Dip";
+      el.pdealer.textContent = "";
+      el.pname.textContent = "";
+      el.pvillage.textContent = "";
+      el.status.innerHTML = "<b>" + TOTAL + "</b> dealers in the draw";
+      el.roundChip.textContent = "Lucky Dip · Round 01";
+      setButtons("draw");
+    }
+
+    renderList();
+  }
+
+  /* ================= drawing ================= */
+
+  function startDraw() {
+    if (rolling || Date.now() < lockUntil) return;
+    if (drawn.length >= BUMPER_ROUND) return;   // the draw ends with the bumper round
+    var remaining = pool();
+    if (!remaining.length) return;
+
+    Sound.unlock();
+    // company rule: the VITARA tier wins at least one of the five draws.
+    // keep the roll looking normal (it spins through everyone), but land on a
+    // VITARA dealer when the last draw is the only chance left to honour it.
+    var winnerPool = remaining;
+    if (!vitaraHasWon() && drawn.length === BUMPER_ROUND - 1) {
+      var vitaraRemaining = remaining.filter(isVitara);
+      if (vitaraRemaining.length) winnerPool = vitaraRemaining;
+    }
+    var winner = winnerPool[randomIndex(winnerPool.length)];
+
+    rolling = true;
+    render();
+
+    var started = performance.now();
+    var lastTick = 0;
+
+    function tick(now) {
+      if (!rolling) return;
+      var p = Math.min(1, (now - started) / ROLL_MS);
+      var gap = 42 + 300 * Math.pow(p, 3.2);   // the wheel slows as it settles
+
+      if (now - lastTick >= gap) {
+        lastTick = now;
+        showPerson(remaining[randomIndex(remaining.length)]);
+        Sound.tick(p);
+      }
+
+      if (p < 1) rafRoll = requestAnimationFrame(tick);
+      else reveal(winner);
+    }
+    rafRoll = requestAnimationFrame(tick);
+
+    // safety net: animation frames can be throttled (a background tab, a busy
+    // machine), so make sure the roll always lands
+    landTimer = setTimeout(function () {
+      if (rolling) { if (rafRoll) cancelAnimationFrame(rafRoll); reveal(winner); }
+    }, ROLL_MS + 500);
+  }
+
+  function reveal(winner) {
+    rolling = false;
+    if (landTimer) { clearTimeout(landTimer); landTimer = null; }
+    pending = winner;          // drawn, but not claimed yet — stays in the pool
+    showPerson(winner);
+    render();
+    lockUntil = Date.now() + 600;
+    Sound.burst();
+    burst();
+  }
+
+  /* they came up on stage: the number is theirs and leaves the pool */
+  function claim() {
+    if (pending === null || rolling) return;
+    drawn.push(pending);
+    pending = null;
+    save();
+    // the gift comes up first, so the claimed card is never seen on the way in
+    showGift(drawn.length);
+    render();
+    if (!GIFTS[drawn.length - 1]) settleWinner();   // no gift to show, go straight to the list
+  }
+
+  /* they did not come up: the same number goes back in and we spin again */
+  function redraw() {
+    if (pending === null || rolling) return;
+    pending = null;
+    lockUntil = 0;
+    startDraw();
+  }
+
+  /* ================= gift reveal ================= */
+
+  var gift = {
+    veil: $("giftVeil"), img: $("giftImg"), eyebrow: $("giftEyebrow"),
+    name: $("giftName"), winner: $("giftWinner"), sub: $("giftSub")
+  };
+  var giftOpen = false;
+
+  gift.img.addEventListener("error", function () {
+    if (gift.img.src.indexOf(GIFT_PLACEHOLDER) === -1) gift.img.src = GIFT_PLACEHOLDER;
+  });
+
+  function showGift(round) {
+    var g = GIFTS[round - 1];
+    if (!g) return;                    // only the first five draws carry a gift
+    var p = ROSTER[drawn[drawn.length - 1] - 1];
+    gift.eyebrow.innerHTML = "Gift &nbsp;·&nbsp; " + roundTitle(round);
+    gift.img.src = g.img;
+    gift.img.alt = g.name || "Gift";
+    gift.name.textContent = g.name || "";
+    gift.name.hidden = !g.name;
+    gift.winner.textContent = p ? p.name : "";
+    gift.sub.textContent = p ? p.dealer + "  ·  " + p.village : "";
+    gift.veil.setAttribute("aria-hidden", "false");
+    gift.veil.classList.add("open");
+    giftOpen = true;
+    Sound.prize();
+  }
+
+  function closeGift() {
+    if (!giftOpen) return;
+    giftOpen = false;
+    gift.veil.classList.remove("open");
+    gift.veil.setAttribute("aria-hidden", "true");
+    gift.img.removeAttribute("src");
+    // the last gift closes onto the completed draw, with the winner still on stage
+    if (drawn.length >= BUMPER_ROUND) render();
+    else settleWinner();
+  }
+
+  /* the winner glides down out of the middle and drops into the drawn list */
+  var settleTimer = null;
+  function settleWinner() {
+    if (!drawn.length) return;
+    clearTimeout(settleTimer);
+    el.person.classList.add("settle");
+    settleTimer = setTimeout(function () {
+      el.person.classList.remove("settle");
+      el.person.classList.add("settled");
+      var chip = el.drawnList.querySelector("li.latest");
+      if (chip) chip.classList.add("enter");
+    }, 620);
+  }
+
+  gift.veil.addEventListener("click", closeGift);
+
+  /* ================= a winner from the list ================= */
+
+  var hist = {
+    veil: $("histVeil"), eyebrow: $("histEyebrow"), frame: $("histFrame"), img: $("histImg"),
+    name: $("histName"), sub: $("histSub"), kind: $("histKind")
+  };
+  var histOpen = false;
+
+  hist.img.addEventListener("error", function () {
+    if (hist.img.src.indexOf(GIFT_PLACEHOLDER) === -1) hist.img.src = GIFT_PLACEHOLDER;
+  });
+
+  function openHist(roundNo) {
+    var n = drawn[roundNo - 1];
+    var p = ROSTER[n - 1];
+    if (!p) return;
+    var g = roundNo <= GIFTS.length ? GIFTS[roundNo - 1] : null;
+    hist.eyebrow.innerHTML = roundTitle(roundNo);
+    hist.name.textContent = p.name;
+    hist.sub.textContent = p.dealer + "  ·  " + p.village;
+    if (g) {
+      hist.img.src = g.img;
+      hist.img.alt = g.name;
+      hist.frame.hidden = false;
+      hist.kind.textContent = "Won  ·  " + g.name;
+    } else {
+      hist.img.removeAttribute("src");
+      hist.frame.hidden = true;
+      hist.kind.textContent = "No prize in this round";
+    }
+    hist.veil.classList.add("open");
+    hist.veil.setAttribute("aria-hidden", "false");
+    histOpen = true;
+  }
+
+  function closeHist() {
+    if (!histOpen) return;
+    histOpen = false;
+    hist.veil.classList.remove("open");
+    hist.veil.setAttribute("aria-hidden", "true");
+  }
+
+  hist.veil.addEventListener("click", closeHist);
+
+  function chipRound(target) {
+    var li = target && target.closest ? target.closest("li[data-round]") : null;
+    return li ? Number(li.getAttribute("data-round")) : 0;
+  }
+
+  el.drawnList.addEventListener("click", function (e) {
+    var r = chipRound(e.target);
+    if (r) openHist(r);
+  });
+
+  el.drawnList.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " " && e.code !== "Space") return;
+    var r = chipRound(e.target);
+    if (!r) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openHist(r);
+  });
+
+  /* ================= confetti ================= */
+
+  var canvas = $("confetti");
+  var ctx = canvas.getContext("2d");
+  var bits = [];
+  var fade = null;
+
+  function sizeCanvas() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function burst() {
+    var w = window.innerWidth, h = window.innerHeight;
+    var colors = ["#f7e3ae", "#e9c78a", "#d4a75c", "#b9873a", "#fff6dc", "#f0b27a"];
+    for (var i = 0; i < 190; i++) {
+      bits.push({
+        x: w / 2 + (Math.random() - 0.5) * w * 0.55,
+        y: h * 0.30 + (Math.random() - 0.5) * h * 0.12,
+        vx: (Math.random() - 0.5) * 5,
+        vy: -Math.random() * 9 - 2,
+        g: 0.13 + Math.random() * 0.09,
+        w: 4 + Math.random() * 8,
+        h: 8 + Math.random() * 14,
+        rot: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.2,
+        color: colors[(Math.random() * colors.length) | 0],
+        life: 1
+      });
+    }
+    if (!fade) fade = requestAnimationFrame(step);
+  }
+
+  function step() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    for (var i = bits.length - 1; i >= 0; i--) {
+      var b = bits[i];
+      b.vy += b.g; b.vx *= 0.995; b.x += b.vx; b.y += b.vy; b.rot += b.vr;
+      b.life -= 0.0035;
+      if (b.y > window.innerHeight + 40 || b.life <= 0) { bits.splice(i, 1); continue; }
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, b.life));
+      ctx.translate(b.x, b.y); ctx.rotate(b.rot);
+      ctx.fillStyle = b.color;
+      ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+      ctx.restore();
+    }
+    if (bits.length) fade = requestAnimationFrame(step);
+    else { ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); fade = null; }
+  }
+
+  /* ================= reset ================= */
+
+  var modalOpen = false;
+
+  function openReset() {
+    if (rolling) return;
+    modalOpen = true;
+    el.modalText.textContent = drawn.length
+      ? "This clears all " + drawn.length + " draws and puts all " + TOTAL + " people back in the draw."
+      : "Nothing has been drawn yet. All " + TOTAL + " are already in the draw.";
+    el.confirm.disabled = !drawn.length;
+    el.modal.classList.add("open");
+  }
+
+  function closeReset() { modalOpen = false; el.modal.classList.remove("open"); }
+
+  function doReset() {
+    if (rafRoll) cancelAnimationFrame(rafRoll);
+    if (landTimer) { clearTimeout(landTimer); landTimer = null; }
+    rolling = false;
+    pending = null;
+    drawn = [];
+    lockUntil = 0;
+    save();
+    closeReset();
+    render();
+  }
+
+  /* ================= input ================= */
+
+  function primary() {
+    if (histOpen) { closeHist(); return; }
+    if (giftOpen) { closeGift(); return; }
+    if (modalOpen || rolling) return;
+    if (pending !== null) { claim(); return; }
+    if (drawn.length >= BUMPER_ROUND) return;   // the draw ends with the bumper round
+    startDraw();
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  }
+
+  el.drawBtn.addEventListener("click", primary);
+  el.nextBtn.addEventListener("click", primary);
+  el.claimBtn.addEventListener("click", claim);
+  el.redrawBtn.addEventListener("click", redraw);
+
+  el.namesBtn.addEventListener("click", function () {
+    if (rolling) return;
+    showView("roster");
+  });
+
+  el.enterDrawBtn.addEventListener("click", function () {
+    showView("draw");
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (root.dataset.view !== "draw") return;   // the names screen ignores the draw keys
+    if (histOpen) {
+      if (e.code === "Space" || e.key === " " || e.key === "Enter" || e.key === "Escape") {
+        e.preventDefault();
+        if (!e.repeat) closeHist();
+      }
+      return;
+    }
+    if (giftOpen) {
+      if (e.code === "Space" || e.key === " " || e.key === "Enter" || e.key === "Escape") {
+        e.preventDefault();
+        if (!e.repeat) closeGift();
+      }
+      return;
+    }
+    if (modalOpen) {
+      if (e.key === "Escape") { e.preventDefault(); closeReset(); }
+      if (e.key === "Enter" && drawn.length) { e.preventDefault(); doReset(); }
+      return;
+    }
+    if (e.code === "Space" || e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      if (!e.repeat) primary();
+    } else if (e.key === "d" || e.key === "D") {
+      redraw();
+    } else if (e.key === "f" || e.key === "F") {
+      toggleFullscreen();
+    } else if (e.key === "r" || e.key === "R") {
+      openReset();
+    } else if (e.key === "s" || e.key === "S") {
+      Sound.toggle();
+    }
+  });
+
+  el.soundBtn.addEventListener("click", function () { Sound.toggle(); });
+  $("fsBtn").addEventListener("click", toggleFullscreen);
+  $("resetBtn").addEventListener("click", openReset);
+  el.cancel.addEventListener("click", closeReset);
+  el.confirm.addEventListener("click", doReset);
+  el.modal.addEventListener("click", function (e) { if (e.target === el.modal) closeReset(); });
+
+  window.addEventListener("resize", sizeCanvas);
+  window.addEventListener("resize", relayoutBubbles);
+  document.addEventListener("fullscreenchange", sizeCanvas);
+
+  sizeCanvas();
+  syncButton();
+  load();
+  renderRoster();
+  render();
+})();
+</script>
+</body>
+</html>
