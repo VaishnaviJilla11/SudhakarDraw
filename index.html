@@ -90,9 +90,9 @@
   }
 
   .wordmark{
-    height:26rem; width:auto; max-width:74vw; object-fit:contain;
+    width:min(74vw,74.4rem); height:auto; max-width:none; object-fit:contain;
     filter:drop-shadow(0 0 38px rgba(255,170,80,.32)) drop-shadow(0 12px 28px rgba(0,0,0,.65));
-    transition:height .6s cubic-bezier(.4,0,.2,1);
+    transition:width .6s cubic-bezier(.4,0,.2,1);
     margin-bottom:1rem;
   }
 
@@ -187,8 +187,8 @@
   }
 
   /* states */
-  html[data-state="rolling"] .wordmark{height:12rem}
-  html[data-state="result"] .wordmark{height:11.4rem; margin-bottom:.6rem}
+  html[data-state="rolling"] .wordmark{width:min(74vw,34.3rem)}
+  html[data-state="result"] .wordmark{width:min(74vw,32.6rem); margin-bottom:.6rem}
   html[data-state="rolling"] .kicker,
   html[data-state="result"] .kicker{font-size:2.2rem}
   html[data-state="result"] .kicker{font-size:1.85rem}
