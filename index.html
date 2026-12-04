@@ -446,7 +446,7 @@
     { name: "Sony Sound Bar", img: "assets/gift-1.jpg" },
     { name: "Redmi 17C 5G", img: "assets/gift-2.jpg" },
     { name: "Samsung Galaxy A17", img: "assets/gift-3.jpg" },
-    { name: "Samsung Galaxy Tab A11", img: "assets/gift-4.jpg" },
+    { name: "Samsung Galaxy Tab A11+", img: "assets/gift-4.jpg" },
     { name: "Apple iPad 11", img: "assets/gift-5.jpg" }
   ];
   var GIFT_PLACEHOLDER = "assets/gift-placeholder.jpg";
@@ -498,7 +498,15 @@
         ctx = new Ctx();
         master = ctx.createGain();
         master.gain.value = 0.85;
-        master.connect(ctx.destination);
+        // a gentle limiter so the fanfare stays clean when it peaks
+        var comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -14;
+        comp.knee.value = 20;
+        comp.ratio.value = 4;
+        comp.attack.value = 0.004;
+        comp.release.value = 0.22;
+        master.connect(comp);
+        comp.connect(ctx.destination);
 
         var len = Math.floor(ctx.sampleRate * 2);
         noise = ctx.createBuffer(1, len, ctx.sampleRate);
@@ -575,60 +583,81 @@
       sh.start(t0); sh.stop(t0 + 1.75);
     }
 
-    /* the prize: a rising bell arpeggio over a warm swell, then a held chord */
+    /* the prize: a full cinematic win — impact, brass fanfare, held chord */
     function prize() {
       var ac = engine(); if (!ac) return;
       var t0 = ac.currentTime + 0.02;
 
-      // warm body underneath
-      var base = ac.createOscillator(), bg = ac.createGain();
-      base.type = "sine";
-      base.frequency.setValueAtTime(130.81, t0);
-      base.frequency.exponentialRampToValueAtTime(65.41, t0 + 2.2);
-      bg.gain.setValueAtTime(0.0001, t0);
-      bg.gain.exponentialRampToValueAtTime(0.26, t0 + 0.10);
-      bg.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.4);
-      base.connect(bg); bg.connect(master);
-      base.start(t0); base.stop(t0 + 2.45);
+      // 1. the hit: sub drop
+      var sub = ac.createOscillator(), sg = ac.createGain();
+      sub.type = "sine";
+      sub.frequency.setValueAtTime(124, t0);
+      sub.frequency.exponentialRampToValueAtTime(33, t0 + 0.85);
+      sg.gain.setValueAtTime(0.0001, t0);
+      sg.gain.exponentialRampToValueAtTime(0.60, t0 + 0.015);
+      sg.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.55);
+      sub.connect(sg); sg.connect(master);
+      sub.start(t0); sub.stop(t0 + 1.6);
 
-      // the climb: C5 E5 G5 C6 E6 G6
-      var notes = [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98];
-      notes.forEach(function (f, i) {
-        var st = t0 + 0.04 + i * 0.115;
-        [1, 2.005].forEach(function (mult, k) {
-          var o = ac.createOscillator(), g = ac.createGain();
-          o.type = k ? "triangle" : "sine";
-          o.frequency.value = f * mult;
-          g.gain.setValueAtTime(0.0001, st);
-          g.gain.exponentialRampToValueAtTime(k ? 0.055 : 0.17, st + 0.012);
-          g.gain.exponentialRampToValueAtTime(0.0001, st + (k ? 1.1 : 1.7));
-          o.connect(g); g.connect(master);
-          o.start(st); o.stop(st + (k ? 1.15 : 1.75));
+      // 2. crash on the hit
+      var cr = ac.createBufferSource(); cr.buffer = noise;
+      var hp = ac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 1500;
+      var cg = ac.createGain();
+      cg.gain.setValueAtTime(0.0001, t0);
+      cg.gain.exponentialRampToValueAtTime(0.30, t0 + 0.01);
+      cg.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.3);
+      cr.connect(hp); hp.connect(cg); cg.connect(master);
+      cr.start(t0); cr.stop(t0 + 2.35);
+
+      // 3. brass: two calls then the long chord
+      function brass(freqs, st, dur, level) {
+        freqs.forEach(function (f) {
+          [0.996, 1, 1.005, 2].forEach(function (mult, k) {
+            var o = ac.createOscillator(), lp = ac.createBiquadFilter(), g = ac.createGain();
+            o.type = "sawtooth";
+            o.frequency.value = f * mult;
+            lp.type = "lowpass";
+            lp.frequency.setValueAtTime(800, st);
+            lp.frequency.linearRampToValueAtTime(3600, st + 0.09);
+            lp.frequency.exponentialRampToValueAtTime(1300, st + dur);
+            g.gain.setValueAtTime(0.0001, st);
+            g.gain.exponentialRampToValueAtTime(k === 3 ? level * 0.32 : level, st + 0.03);
+            g.gain.setValueAtTime(k === 3 ? level * 0.32 : level, st + Math.max(0.06, dur * 0.5));
+            g.gain.exponentialRampToValueAtTime(0.0001, st + dur);
+            o.connect(lp); lp.connect(g); g.connect(master);
+            o.start(st); o.stop(st + dur + 0.02);
+          });
         });
+      }
+      brass([392.00, 523.25], t0 + 0.06, 0.22, 0.10);
+      brass([587.33, 783.99], t0 + 0.30, 0.24, 0.10);
+      brass([523.25, 659.25, 783.99, 1046.5], t0 + 0.58, 2.80, 0.105);
+
+      // 4. bells sparkling above the chord
+      [1567.98, 2093.00, 2637.02].forEach(function (f, i) {
+        var st = t0 + 0.62 + i * 0.17;
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = "sine"; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, st);
+        g.gain.exponentialRampToValueAtTime(0.05, st + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, st + 1.5);
+        o.connect(g); g.connect(master);
+        o.start(st); o.stop(st + 1.55);
       });
 
-      // the held chord the climb lands on
-      [1046.5, 1318.51, 1567.98].forEach(function (f) {
-        var st = t0 + 0.80;
+      // 5. timpani pulse under the fanfare
+      [0, 0.42, 0.84].forEach(function (off) {
+        var st = t0 + 0.58 + off;
         var o = ac.createOscillator(), g = ac.createGain();
         o.type = "sine";
-        o.frequency.value = f;
+        o.frequency.setValueAtTime(99, st);
+        o.frequency.exponentialRampToValueAtTime(56, st + 0.3);
         g.gain.setValueAtTime(0.0001, st);
-        g.gain.exponentialRampToValueAtTime(0.13, st + 0.03);
-        g.gain.exponentialRampToValueAtTime(0.0001, st + 2.6);
+        g.gain.exponentialRampToValueAtTime(0.26, st + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, st + 0.5);
         o.connect(g); g.connect(master);
-        o.start(st); o.stop(st + 2.65);
+        o.start(st); o.stop(st + 0.55);
       });
-
-      // gold dust settling
-      var sh = ac.createBufferSource(); sh.buffer = noise;
-      var hp = ac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 3200;
-      var sg = ac.createGain();
-      sg.gain.setValueAtTime(0.0001, t0 + 0.2);
-      sg.gain.exponentialRampToValueAtTime(0.16, t0 + 0.55);
-      sg.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.8);
-      sh.connect(hp); hp.connect(sg); sg.connect(master);
-      sh.start(t0 + 0.2); sh.stop(t0 + 2.85);
     }
 
     return {
