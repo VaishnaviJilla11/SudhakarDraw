@@ -1638,7 +1638,7 @@ window.ROSTER = [
 "group":"TARA",
 "sno":207,
 "dealer":"SRI LAKSHMI VENKATESWARA ELECTRICAL",
-"name":"son(ARAVETI HARI KUMAR",
+"name":"ARAVETI HARI KUMAR",
 "village":"RAYACHOTY"
 },
 {

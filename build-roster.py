@@ -15,6 +15,9 @@ SRC = "ROOM ALLOTMENT LIST FINAL REVISIED-2.xlsx"
 # rows whose NAME and VILLAGE cells were typed the other way round
 SWAPPED = {"SITARA": {"97", "98", "99", "100", "101"}}
 
+# names that were typed with a stray prefix in the sheet and must read plainly
+NAME_FIX = {"son(ARAVETI HARI KUMAR": "ARAVETI HARI KUMAR"}
+
 
 def clean(v):
     s = str(v) if v is not None else ""
@@ -64,6 +67,7 @@ for name, is_tara in sheets:
         nm, vl = r["name"], r["village"]
         if r["sn"] in SWAPPED.get(group, set()):
             nm, vl = vl, nm
+        nm = NAME_FIX.get(nm, nm)
         roster.append({
             "n": len(roster) + 1,
             "group": group,
