@@ -420,13 +420,6 @@
   }
   .roster-head .draw-btn{font-size:1.75rem; padding:1.5rem 2.4vw}
   .bubble-stage{position:relative; flex:1; min-height:0; overflow:hidden}
-  .bubble-oval{
-    position:absolute; inset:0; border-radius:50%;
-    border:1px solid rgba(232,200,135,.2);
-    background:radial-gradient(58% 58% at 50% 48%, rgba(126,22,26,.34), rgba(30,4,6,.1) 72%, transparent 78%);
-    box-shadow:inset 0 0 140px rgba(255,176,88,.07), 0 0 90px rgba(255,176,88,.06);
-    pointer-events:none;
-  }
   .bubble{
     position:absolute; left:0; top:0; z-index:1;
     display:flex; align-items:center; justify-content:center;
@@ -516,7 +509,7 @@
     </div>
     <button class="draw-btn" id="enterDrawBtn">Lucky draw<small>open the draw</small></button>
   </div>
-  <div class="bubble-stage" id="bubbleStage"><div class="bubble-oval"></div></div>
+  <div class="bubble-stage" id="bubbleStage"></div>
 </section>
 
 <canvas id="confetti"></canvas>
@@ -919,11 +912,9 @@
   function renderRoster() {
     var stage = el.bubbleStage;
     stage.innerHTML = "";
-    var oval = document.createElement("div");
-    oval.className = "bubble-oval";
-    stage.appendChild(oval);
 
     bubbles = [];
+    bubbleSizes = [];
     for (var i = 1; i <= TOTAL; i++) {
       var p = ROSTER[i - 1];
       var b = document.createElement("div");
@@ -943,53 +934,63 @@
       if (p) b.title = p.name + " · " + p.dealer + " · " + p.village;
       stage.appendChild(b);
       bubbles.push(b);
+      bubbleSizes.push(bubbleScale(i));
     }
 
     el.rosterTitle.textContent = "All " + TOTAL + " dealers";
     layoutBubbles();
   }
 
-  /* seat every bubble inside the oval at a given text size */
+  /* every bubble gets its own size, so the field has some rhythm */
+  var bubbleSizes = [];
+  function bubbleScale(i) {
+    var x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+    return 0.84 + (x - Math.floor(x)) * 0.42;      // 0.84 .. 1.26
+  }
+
+  /* seat every bubble across the whole stage at a given base text size */
   function tryBubbles(f) {
     var stage = el.bubbleStage;
     var W = stage.clientWidth, H = stage.clientHeight;
     if (!W || !H || !bubbles.length) return false;
 
-    var h = Math.round(f * 1.95);
-    var step = h * 1.22;
-    var pad = Math.round(f * 0.7);
-
-    bubbles.forEach(function (b) {
-      b.style.fontSize = f + "px";
+    var gap = f * 0.42;
+    bubbles.forEach(function (b, i) {
+      var fs = f * bubbleSizes[i];
+      var h = Math.round(fs * 1.95);
+      b.style.fontSize = fs.toFixed(2) + "px";
       b.style.height = h + "px";
       b.style.lineHeight = h + "px";
-      b.style.padding = "0 " + pad + "px";
+      b.style.padding = "0 " + Math.round(fs * 0.72) + "px";
     });
+
     var widths = bubbles.map(function (b) { return b.offsetWidth; });
+    var heights = bubbles.map(function (b) { return b.offsetHeight; });
 
-    var cx = W / 2, cy = H / 2;
-    var rx = W / 2 - pad * 2.4, ry = H / 2 - pad * 2.4;
-    if (rx <= 0 || ry <= 0) return false;
+    var left = f * 0.8, right = W - f * 0.8, bottom = H - f * 0.6;
+    var x = left, y = f * 0.6, i = 0;
+    var row = [], rowH = 0, spots = [];
 
-    var halfH = h / 2;
-    var rows = [];
-    for (var y = cy - ry + halfH; y <= cy + ry - halfH; y += step) {
-      var dy = (y - cy) / ry;
-      var halfW = rx * Math.sqrt(Math.max(0, 1 - dy * dy));
-      if (halfW < f * 2.4) continue;
-      rows.push({ y: y, right: cx + halfW, x: cx - halfW });
+    function closeRow() {
+      spots = spots.concat(row.map(function (it) {
+        return { b: bubbles[it.i], x: it.x, y: y + (rowH - it.h) / 2 };
+      }));
+      y += rowH + gap;
+      x = left; row = []; rowH = 0;
     }
 
-    var spots = [];
-    for (var i = 0; i < bubbles.length; i++) {
-      var w = widths[i], seat = null;
-      for (var r = 0; r < rows.length; r++) {
-        if (rows[r].x + w <= rows[r].right) { seat = rows[r]; break; }
-      }
-      if (!seat) return false;
-      spots.push({ b: bubbles[i], x: seat.x, y: seat.y - halfH });
-      seat.x += w + f * 0.42;
+    while (i < bubbles.length) {
+      var w = widths[i], h = heights[i];
+      if (x + w > right && row.length) { closeRow(); continue; }
+      if (x + w > right) return false;          // one bubble wider than the stage
+      if (y + h > bottom || y + Math.max(rowH, h) > bottom) return false;
+      row.push({ i: i, x: x, w: w, h: h });
+      rowH = Math.max(rowH, h);
+      x += w + gap;
+      i++;
     }
+    closeRow();
+    if (y - gap - rowH > bottom) return false;
 
     spots.forEach(function (s) {
       s.b.style.left = Math.round(s.x) + "px";
