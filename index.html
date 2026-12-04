@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-state="idle">
+<html lang="en" data-state="idle" data-view="roster">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -70,6 +70,14 @@
     color:rgba(244,230,200,.6); text-align:center; white-space:nowrap; text-overflow:ellipsis;
   }
   .topbar .meta b{color:var(--gold); font-weight:400}
+  .topbar .names-btn{
+    flex:0 0 auto;
+    font-family:var(--sans); font-size:1.2rem; letter-spacing:.24em; text-transform:uppercase;
+    border:1px solid var(--line); border-radius:999px; padding:1rem 1.3vw;
+    color:rgba(244,230,200,.8); background:transparent; cursor:pointer; white-space:nowrap;
+    transition:color .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .topbar .names-btn:hover{color:var(--gold-bright); border-color:rgba(232,200,135,.6); background:rgba(20,2,3,.45)}
   .topbar .round{
     flex:0 0 auto;
     font-family:var(--sans); font-size:1.4rem; letter-spacing:.28em; text-transform:uppercase;
@@ -389,6 +397,51 @@
 
   #confetti{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:15}
 
+  /* ---------- all the names ---------- */
+  html[data-view="roster"] .page,
+  html[data-view="roster"] .controls{display:none}
+  html[data-view="draw"] .roster-view{display:none}
+
+  .roster-view{
+    position:relative; z-index:2; height:100%;
+    display:flex; flex-direction:column; gap:1.4rem;
+    padding:2.4rem 2.6vw 2rem;
+  }
+  .roster-head{
+    display:flex; align-items:center; justify-content:space-between; gap:2vw;
+    border-bottom:1px solid rgba(232,200,135,.14); padding-bottom:1.3rem;
+  }
+  .roster-title{
+    font-family:var(--display); font-size:2.8rem; letter-spacing:.22em; text-transform:uppercase; line-height:1.2;
+  }
+  .roster-sub{
+    font-family:var(--sans); font-size:1.28rem; letter-spacing:.24em; text-transform:uppercase;
+    color:rgba(244,230,200,.55); margin-top:.8rem;
+  }
+  .roster-head .draw-btn{font-size:1.75rem; padding:1.5rem 2.4vw}
+  .name-grid{
+    flex:1; min-height:0; overflow-y:auto; scrollbar-width:none;
+    list-style:none; display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(10rem, 1fr));
+    gap:.45rem; align-content:start;
+  }
+  .name-grid::-webkit-scrollbar{display:none}
+  .name-grid li{
+    position:relative; display:flex; align-items:center; justify-content:center;
+    border:1px solid rgba(232,200,135,.22); border-radius:.4rem;
+    background:rgba(20,2,3,.34); padding:.85rem .4rem;
+    font-family:var(--sans); font-size:1.02rem; letter-spacing:.04em; line-height:1.15;
+    text-align:center; overflow-wrap:anywhere; color:rgba(244,230,200,.8);
+  }
+  .name-grid li.won{
+    border-color:rgba(232,200,135,.6); background:rgba(52,8,10,.6); color:#fff6dc;
+    box-shadow:0 0 16px rgba(255,176,88,.16);
+  }
+  .name-grid li .trophy{
+    position:absolute; top:.12rem; right:.2rem; font-size:1.08rem;
+    filter:drop-shadow(0 0 8px rgba(255,190,110,.85));
+  }
+
   @media (max-aspect-ratio: 4/3){
     .panel{max-width:94vw}
     .topbar .meta{display:none}
@@ -406,6 +459,7 @@
   <header class="topbar">
     <img class="logos" src="assets/sudhakar-logos.png" alt="Sudhakar Pipes and Fittings · Wires and Cables">
     <div class="meta"><b>Sunday, 6 December 2026</b> &nbsp;·&nbsp; Baahubali Set, Ramoji Film City</div>
+    <button class="names-btn" id="namesBtn" title="All the names">All names</button>
     <div class="round" id="roundChip">Lucky Dip · Round 01</div>
   </header>
 
@@ -441,6 +495,17 @@
   </footer>
 
 </div>
+
+<section class="roster-view" id="rosterView">
+  <div class="roster-head">
+    <div>
+      <div class="roster-title gold" id="rosterTitle">All 312 dealers</div>
+      <div class="roster-sub">Every name is in the draw &nbsp;·&nbsp; none missing</div>
+    </div>
+    <button class="draw-btn" id="enterDrawBtn">Lucky draw<small>open the draw</small></button>
+  </div>
+  <ul class="name-grid" id="nameGrid"></ul>
+</section>
 
 <canvas id="confetti"></canvas>
 
@@ -527,7 +592,11 @@
     nextBtn: $("nextBtn"),
     confirm: $("confirmBtn"),
     cancel: $("cancelBtn"),
-    soundBtn: $("soundBtn")
+    soundBtn: $("soundBtn"),
+    namesBtn: $("namesBtn"),
+    enterDrawBtn: $("enterDrawBtn"),
+    nameGrid: $("nameGrid"),
+    rosterTitle: $("rosterTitle")
   };
 
   var drawn = [];        // numbers claimed, in the order they were drawn
@@ -829,6 +898,40 @@
       if (i === 0) li.className = "latest";
       list.appendChild(li);
     });
+  }
+
+  /* every dealer in a box, so the room can see nobody is missing;
+     anyone already drawn carries a trophy */
+  function renderRoster() {
+    var grid = el.nameGrid;
+    var frag = document.createDocumentFragment();
+    for (var i = 1; i <= TOTAL; i++) {
+      var p = ROSTER[i - 1];
+      var won = drawn.indexOf(i) !== -1;
+      var li = document.createElement("li");
+      var nm = document.createElement("span");
+      nm.textContent = p ? p.name : i;
+      li.appendChild(nm);
+      if (won) {
+        li.className = "won";
+        var t = document.createElement("span");
+        t.className = "trophy";
+        t.textContent = "🏆";
+        t.setAttribute("aria-label", "already drawn");
+        li.appendChild(t);
+      }
+      if (p) li.title = p.name + " · " + p.dealer + " · " + p.village;
+      frag.appendChild(li);
+    }
+    grid.innerHTML = "";
+    grid.appendChild(frag);
+    el.rosterTitle.textContent = "All " + TOTAL + " dealers";
+  }
+
+  function showView(view) {
+    root.dataset.view = view;
+    if (view === "roster") renderRoster();
+    else render();
   }
 
   function showPerson(n) {
@@ -1212,7 +1315,17 @@
   el.claimBtn.addEventListener("click", claim);
   el.redrawBtn.addEventListener("click", redraw);
 
+  el.namesBtn.addEventListener("click", function () {
+    if (rolling) return;
+    showView("roster");
+  });
+
+  el.enterDrawBtn.addEventListener("click", function () {
+    showView("draw");
+  });
+
   document.addEventListener("keydown", function (e) {
+    if (root.dataset.view !== "draw") return;   // the names screen ignores the draw keys
     if (histOpen) {
       if (e.code === "Space" || e.key === " " || e.key === "Enter" || e.key === "Escape") {
         e.preventDefault();
@@ -1259,6 +1372,7 @@
   sizeCanvas();
   syncButton();
   load();
+  renderRoster();
   render();
 })();
 </script>
