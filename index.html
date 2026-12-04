@@ -636,7 +636,7 @@
       root.dataset.state = "result";
       el.kicker.textContent = "Winner · Round " + pad(drawn.length + 1);
       showPerson(pending);
-      el.status.innerHTML = "Called to the stage &nbsp;·&nbsp; <b>" + remain + "</b> still in";
+      el.status.innerHTML = "<b>" + remain + "</b> still in";
       el.roundChip.textContent = "Lucky Dip · Round " + pad(drawn.length + 1);
       setButtons("pending");
     } else if (!remain) {
