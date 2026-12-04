@@ -266,6 +266,50 @@
   .controls button:hover{border-color:rgba(232,200,135,.7); color:var(--gold-bright)}
   .controls button[aria-pressed="false"]{color:rgba(244,230,200,.45)}
 
+  /* ---------- gift reveal ---------- */
+  .gift-veil{
+    position:fixed; inset:0; z-index:25; display:none;
+    align-items:center; justify-content:center;
+    background:radial-gradient(120% 90% at 50% 38%, rgba(72,11,15,.985), rgba(14,2,3,.999) 72%);
+    backdrop-filter:blur(10px) saturate(.9);
+    -webkit-backdrop-filter:blur(10px) saturate(.9);
+  }
+  .gift-veil.open{display:flex; animation:giftIn .45s ease both}
+  @keyframes giftIn{from{opacity:0} to{opacity:1}}
+  .gift-card{display:flex; flex-direction:column; align-items:center; text-align:center; max-width:92vw}
+  .gift-eyebrow{
+    font-family:var(--sans); font-size:1.45rem; letter-spacing:.5em; text-indent:.5em;
+    text-transform:uppercase; color:rgba(244,230,200,.6); margin-bottom:2rem;
+  }
+  .gift-eyebrow span{color:var(--gold)}
+  .gift-frame{
+    padding:.85rem; border-radius:.45rem;
+    border:1px solid rgba(232,200,135,.5);
+    background:linear-gradient(180deg,rgba(58,8,10,.92),rgba(24,3,5,.96));
+    box-shadow:0 40px 110px rgba(0,0,0,.75), 0 0 90px rgba(255,170,80,.18), inset 0 0 0 1px rgba(255,225,170,.12);
+  }
+  .gift-frame img{
+    display:block; width:auto; height:auto; max-width:80vw; max-height:44vh;
+    object-fit:contain; background:rgba(0,0,0,.2);
+  }
+  .gift-name{
+    font-family:var(--display); font-size:4.4rem; letter-spacing:.1em; text-transform:uppercase;
+    margin:2.2rem 0 .6rem; line-height:1.15;
+    background-image:linear-gradient(178deg,#fff3cf,#e6c184 55%,#b8873b);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 26px rgba(255,180,90,.4));
+  }
+  .gift-won{font-family:var(--serif); font-size:3rem; color:#fff8e6; line-height:1.3}
+  .gift-won b{font-weight:700; color:#fff8e6}
+  .gift-sub{
+    font-family:var(--sans); font-size:1.35rem; letter-spacing:.24em; text-transform:uppercase;
+    color:rgba(244,230,200,.6); margin-top:.9rem;
+  }
+  .gift-hint{
+    font-family:var(--sans); font-size:1.1rem; letter-spacing:.3em; text-transform:uppercase;
+    color:rgba(244,230,200,.35); margin-top:2.4rem;
+  }
+
   /* ---------- modal ---------- */
   .modal{
     position:fixed; inset:0; z-index:20; display:none;
@@ -356,6 +400,17 @@
 
 <canvas id="confetti"></canvas>
 
+<div class="gift-veil" id="giftVeil" aria-hidden="true">
+  <div class="gift-card">
+    <div class="gift-eyebrow">Gift &nbsp;·&nbsp; Round <span id="giftRound">01</span></div>
+    <div class="gift-frame"><img id="giftImg" alt=""></div>
+    <div class="gift-name" id="giftName"></div>
+    <div class="gift-won"><b id="giftWinner"></b> won this gift</div>
+    <div class="gift-sub" id="giftSub"></div>
+    <div class="gift-hint">Press space to continue</div>
+  </div>
+</div>
+
 <div class="controls">
   <button id="soundBtn" aria-pressed="true" title="Sound (S)">Sound on</button>
   <button id="fsBtn" title="Full screen (F)">Full screen</button>
@@ -383,6 +438,17 @@
   var STORE_KEY = "sudhakar-parivar-milan-2026-lucky-dip-v2";
   var SOUND_KEY = "sudhakar-parivar-milan-2026-sound";
   var ROLL_MS = 3600;
+
+  /* five draws, five gifts — change the name and the picture here.
+     img is a file in assets/; if it is missing the placeholder is shown. */
+  var GIFTS = [
+    { name: "Gift 01", img: "assets/gift-1.jpg" },
+    { name: "Gift 02", img: "assets/gift-2.jpg" },
+    { name: "Gift 03", img: "assets/gift-3.jpg" },
+    { name: "Gift 04", img: "assets/gift-4.jpg" },
+    { name: "Gift 05", img: "assets/gift-5.jpg" }
+  ];
+  var GIFT_PLACEHOLDER = "assets/gift-placeholder.jpg";
 
   var root = document.documentElement;
   var $ = function (id) { return document.getElementById(id); };
@@ -724,6 +790,7 @@
     pending = null;
     save();
     render();
+    showGift(drawn.length);
   }
 
   /* they did not come up: the same number goes back in and we spin again */
@@ -733,6 +800,44 @@
     lockUntil = 0;
     startDraw();
   }
+
+  /* ================= gift reveal ================= */
+
+  var gift = {
+    veil: $("giftVeil"), img: $("giftImg"), round: $("giftRound"),
+    name: $("giftName"), winner: $("giftWinner"), sub: $("giftSub")
+  };
+  var giftOpen = false;
+
+  gift.img.addEventListener("error", function () {
+    if (gift.img.src.indexOf(GIFT_PLACEHOLDER) === -1) gift.img.src = GIFT_PLACEHOLDER;
+  });
+
+  function showGift(round) {
+    var g = GIFTS[round - 1];
+    if (!g) return;                    // only the first five draws carry a gift
+    var p = ROSTER[drawn[drawn.length - 1] - 1];
+    gift.round.textContent = pad(round);
+    gift.img.src = g.img;
+    gift.img.alt = g.name || "Gift";
+    gift.name.textContent = g.name || "";
+    gift.name.hidden = !g.name;
+    gift.winner.textContent = p ? p.name : "";
+    gift.sub.textContent = p ? p.dealer + "  ·  " + p.village : "";
+    gift.veil.setAttribute("aria-hidden", "false");
+    gift.veil.classList.add("open");
+    giftOpen = true;
+  }
+
+  function closeGift() {
+    if (!giftOpen) return;
+    giftOpen = false;
+    gift.veil.classList.remove("open");
+    gift.veil.setAttribute("aria-hidden", "true");
+    gift.img.removeAttribute("src");
+  }
+
+  gift.veil.addEventListener("click", closeGift);
 
   /* ================= confetti ================= */
 
@@ -818,6 +923,7 @@
   /* ================= input ================= */
 
   function primary() {
+    if (giftOpen) { closeGift(); return; }
     if (modalOpen || rolling) return;
     if (pending !== null) { claim(); return; }
     if (TOTAL - drawn.length === 0) return;
@@ -838,6 +944,13 @@
   el.redrawBtn.addEventListener("click", redraw);
 
   document.addEventListener("keydown", function (e) {
+    if (giftOpen) {
+      if (e.code === "Space" || e.key === " " || e.key === "Enter" || e.key === "Escape") {
+        e.preventDefault();
+        if (!e.repeat) closeGift();
+      }
+      return;
+    }
     if (modalOpen) {
       if (e.key === "Escape") { e.preventDefault(); closeReset(); }
       if (e.key === "Enter" && drawn.length) { e.preventDefault(); doReset(); }
