@@ -443,11 +443,11 @@
   /* five draws, five gifts — change the name and the picture here.
      img is a file in assets/; if it is missing the placeholder is shown. */
   var GIFTS = [
-    { name: "Gift 01", img: "assets/gift-1.jpg" },
-    { name: "Gift 02", img: "assets/gift-2.jpg" },
-    { name: "Gift 03", img: "assets/gift-3.jpg" },
-    { name: "Gift 04", img: "assets/gift-4.jpg" },
-    { name: "Gift 05", img: "assets/gift-5.jpg" }
+    { name: "Sony Sound Bar", img: "assets/gift-1.jpg" },
+    { name: "Redmi 17C 5G", img: "assets/gift-2.jpg" },
+    { name: "Samsung Galaxy A17", img: "assets/gift-3.jpg" },
+    { name: "Samsung Galaxy Tab A11", img: "assets/gift-4.jpg" },
+    { name: "Apple iPad 11", img: "assets/gift-5.jpg" }
   ];
   var GIFT_PLACEHOLDER = "assets/gift-placeholder.jpg";
 
@@ -575,9 +575,66 @@
       sh.start(t0); sh.stop(t0 + 1.75);
     }
 
+    /* the prize: a rising bell arpeggio over a warm swell, then a held chord */
+    function prize() {
+      var ac = engine(); if (!ac) return;
+      var t0 = ac.currentTime + 0.02;
+
+      // warm body underneath
+      var base = ac.createOscillator(), bg = ac.createGain();
+      base.type = "sine";
+      base.frequency.setValueAtTime(130.81, t0);
+      base.frequency.exponentialRampToValueAtTime(65.41, t0 + 2.2);
+      bg.gain.setValueAtTime(0.0001, t0);
+      bg.gain.exponentialRampToValueAtTime(0.26, t0 + 0.10);
+      bg.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.4);
+      base.connect(bg); bg.connect(master);
+      base.start(t0); base.stop(t0 + 2.45);
+
+      // the climb: C5 E5 G5 C6 E6 G6
+      var notes = [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98];
+      notes.forEach(function (f, i) {
+        var st = t0 + 0.04 + i * 0.115;
+        [1, 2.005].forEach(function (mult, k) {
+          var o = ac.createOscillator(), g = ac.createGain();
+          o.type = k ? "triangle" : "sine";
+          o.frequency.value = f * mult;
+          g.gain.setValueAtTime(0.0001, st);
+          g.gain.exponentialRampToValueAtTime(k ? 0.055 : 0.17, st + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, st + (k ? 1.1 : 1.7));
+          o.connect(g); g.connect(master);
+          o.start(st); o.stop(st + (k ? 1.15 : 1.75));
+        });
+      });
+
+      // the held chord the climb lands on
+      [1046.5, 1318.51, 1567.98].forEach(function (f) {
+        var st = t0 + 0.80;
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = "sine";
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, st);
+        g.gain.exponentialRampToValueAtTime(0.13, st + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, st + 2.6);
+        o.connect(g); g.connect(master);
+        o.start(st); o.stop(st + 2.65);
+      });
+
+      // gold dust settling
+      var sh = ac.createBufferSource(); sh.buffer = noise;
+      var hp = ac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 3200;
+      var sg = ac.createGain();
+      sg.gain.setValueAtTime(0.0001, t0 + 0.2);
+      sg.gain.exponentialRampToValueAtTime(0.16, t0 + 0.55);
+      sg.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.8);
+      sh.connect(hp); hp.connect(sg); sg.connect(master);
+      sh.start(t0 + 0.2); sh.stop(t0 + 2.85);
+    }
+
     return {
       tick: tick,
       burst: burst,
+      prize: prize,
       isOn: function () { return on; },
       toggle: function () {
         on = !on;
@@ -829,6 +886,7 @@
     gift.veil.setAttribute("aria-hidden", "false");
     gift.veil.classList.add("open");
     giftOpen = true;
+    Sound.prize();
   }
 
   function closeGift() {
