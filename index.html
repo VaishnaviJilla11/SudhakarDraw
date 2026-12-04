@@ -216,8 +216,13 @@
   }
   .drawn-list{
     display:flex; gap:.6vw; list-style:none; align-items:center;
-    overflow:hidden; flex:1; min-width:0;
+    overflow-x:auto; overflow-y:hidden; flex:1; min-width:0;
+    scrollbar-width:none; -webkit-overflow-scrolling:touch; padding-bottom:.2rem;
   }
+  .drawn-list::-webkit-scrollbar{display:none}
+  .drawn-list li{cursor:pointer; transition:border-color .2s ease, box-shadow .2s ease}
+  .drawn-list li:hover{border-color:rgba(232,200,135,.7); box-shadow:0 0 18px rgba(255,176,88,.28)}
+  .drawn-list li:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
   .drawn-list li:not(.drawn-empty){
     display:flex; align-items:center; gap:.75vw;
     height:6.4rem; padding:.45rem 1.1rem .45rem .5rem; max-width:31rem;
@@ -225,7 +230,7 @@
     border:1px solid rgba(232,200,135,.26); border-radius:.7rem;
     color:rgba(244,230,200,.85);
     background:rgba(20,2,3,.4);
-    flex:0 1 auto; min-width:0;
+    flex:0 0 auto; min-width:0;
     animation:pop .45s cubic-bezier(.2,1.4,.4,1);
   }
   .drawn-list .dl-thumb{
@@ -332,6 +337,23 @@
     color:rgba(244,230,200,.35); margin-top:2.4rem;
   }
 
+  /* ---------- past winner ---------- */
+  .hist-veil{
+    position:fixed; inset:0; z-index:26; display:none;
+    align-items:center; justify-content:center;
+    background:radial-gradient(120% 90% at 50% 38%, rgba(72,11,15,.985), rgba(14,2,3,.999) 72%);
+    backdrop-filter:blur(10px) saturate(.9);
+    -webkit-backdrop-filter:blur(10px) saturate(.9);
+  }
+  .hist-veil.open{display:flex}
+  .hist-veil.open .gift-card{animation:giftIn .45s cubic-bezier(.2,1,.3,1) both}
+  .hist-kind{
+    font-family:var(--sans); font-size:1.3rem; letter-spacing:.26em; text-transform:uppercase;
+    color:var(--gold); margin-top:1rem;
+  }
+  .hist-kind:empty{display:none}
+  .gift-frame[hidden]{display:none}
+
   /* ---------- modal ---------- */
   .modal{
     position:fixed; inset:0; z-index:20; display:none;
@@ -430,6 +452,17 @@
     <div class="gift-won"><b id="giftWinner"></b> won this gift</div>
     <div class="gift-sub" id="giftSub"></div>
     <div class="gift-hint">Press space to continue</div>
+  </div>
+</div>
+
+<div class="hist-veil" id="histVeil" aria-hidden="true">
+  <div class="gift-card">
+    <div class="gift-eyebrow">Round <span id="histRound">01</span></div>
+    <div class="gift-frame" id="histFrame"><img id="histImg" alt=""></div>
+    <div class="gift-name" id="histName"></div>
+    <div class="gift-sub" id="histSub"></div>
+    <div class="hist-kind" id="histKind"></div>
+    <div class="gift-hint">Press space to close</div>
   </div>
 </div>
 
@@ -756,12 +789,14 @@
       list.appendChild(empty);
       return;
     }
-    var shown = drawn.slice(-3).reverse();
-    shown.forEach(function (n, i) {
+    // every winner stays in the list, newest first, and each chip opens its card
+    drawn.slice().reverse().forEach(function (n, i) {
       var p = ROSTER[n - 1];
       var roundNo = drawn.length - i;
       var g = roundNo <= GIFTS.length ? GIFTS[roundNo - 1] : null;
       var li = document.createElement("li");
+      li.dataset.round = roundNo;
+      li.tabIndex = 0;
 
       if (g) {
         var thumb = document.createElement("img");
@@ -789,12 +824,6 @@
       if (i === 0) li.className = "latest";
       list.appendChild(li);
     });
-    if (drawn.length > shown.length) {
-      var more = document.createElement("li");
-      more.className = "more";
-      more.textContent = "+" + (drawn.length - shown.length) + " earlier";
-      list.appendChild(more);
-    }
   }
 
   function showPerson(n) {
@@ -993,6 +1022,69 @@
 
   gift.veil.addEventListener("click", closeGift);
 
+  /* ================= a winner from the list ================= */
+
+  var hist = {
+    veil: $("histVeil"), round: $("histRound"), frame: $("histFrame"), img: $("histImg"),
+    name: $("histName"), sub: $("histSub"), kind: $("histKind")
+  };
+  var histOpen = false;
+
+  hist.img.addEventListener("error", function () {
+    if (hist.img.src.indexOf(GIFT_PLACEHOLDER) === -1) hist.img.src = GIFT_PLACEHOLDER;
+  });
+
+  function openHist(roundNo) {
+    var n = drawn[roundNo - 1];
+    var p = ROSTER[n - 1];
+    if (!p) return;
+    var g = roundNo <= GIFTS.length ? GIFTS[roundNo - 1] : null;
+    hist.round.textContent = pad(roundNo);
+    hist.name.textContent = p.name;
+    hist.sub.textContent = p.dealer + "  ·  " + p.village;
+    if (g) {
+      hist.img.src = g.img;
+      hist.img.alt = g.name;
+      hist.frame.hidden = false;
+      hist.kind.textContent = "Won  ·  " + g.name;
+    } else {
+      hist.img.removeAttribute("src");
+      hist.frame.hidden = true;
+      hist.kind.textContent = "No prize in this round";
+    }
+    hist.veil.classList.add("open");
+    hist.veil.setAttribute("aria-hidden", "false");
+    histOpen = true;
+  }
+
+  function closeHist() {
+    if (!histOpen) return;
+    histOpen = false;
+    hist.veil.classList.remove("open");
+    hist.veil.setAttribute("aria-hidden", "true");
+  }
+
+  hist.veil.addEventListener("click", closeHist);
+
+  function chipRound(target) {
+    var li = target && target.closest ? target.closest("li[data-round]") : null;
+    return li ? Number(li.getAttribute("data-round")) : 0;
+  }
+
+  el.drawnList.addEventListener("click", function (e) {
+    var r = chipRound(e.target);
+    if (r) openHist(r);
+  });
+
+  el.drawnList.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " " && e.code !== "Space") return;
+    var r = chipRound(e.target);
+    if (!r) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openHist(r);
+  });
+
   /* ================= confetti ================= */
 
   var canvas = $("confetti");
@@ -1077,6 +1169,7 @@
   /* ================= input ================= */
 
   function primary() {
+    if (histOpen) { closeHist(); return; }
     if (giftOpen) { closeGift(); return; }
     if (modalOpen || rolling) return;
     if (pending !== null) { claim(); return; }
@@ -1098,6 +1191,13 @@
   el.redrawBtn.addEventListener("click", redraw);
 
   document.addEventListener("keydown", function (e) {
+    if (histOpen) {
+      if (e.code === "Space" || e.key === " " || e.key === "Enter" || e.key === "Escape") {
+        e.preventDefault();
+        if (!e.repeat) closeHist();
+      }
+      return;
+    }
     if (giftOpen) {
       if (e.code === "Space" || e.key === " " || e.key === "Enter" || e.key === "Escape") {
         e.preventDefault();
