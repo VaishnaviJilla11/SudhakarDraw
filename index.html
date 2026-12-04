@@ -419,27 +419,39 @@
     color:rgba(244,230,200,.55); margin-top:.8rem;
   }
   .roster-head .draw-btn{font-size:1.75rem; padding:1.5rem 2.4vw}
-  .name-grid{
-    flex:1; min-height:0; overflow-y:auto; scrollbar-width:none;
-    list-style:none; display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(12.6rem, 1fr));
-    gap:.35rem; align-content:start;
+  .bubble-stage{position:relative; flex:1; min-height:0; overflow:hidden}
+  .bubble-oval{
+    position:absolute; inset:0; border-radius:50%;
+    border:1px solid rgba(232,200,135,.2);
+    background:radial-gradient(58% 58% at 50% 48%, rgba(126,22,26,.34), rgba(30,4,6,.1) 72%, transparent 78%);
+    box-shadow:inset 0 0 140px rgba(255,176,88,.07), 0 0 90px rgba(255,176,88,.06);
+    pointer-events:none;
   }
-  .name-grid::-webkit-scrollbar{display:none}
-  .name-grid li{
-    position:relative; display:flex; align-items:center; justify-content:center;
-    border:1px solid rgba(232,200,135,.22); border-radius:.4rem;
-    background:rgba(20,2,3,.34); padding:.45rem .35rem;
-    font-family:var(--sans); font-size:.9rem; letter-spacing:.02em; line-height:1.1;
-    text-align:center; overflow-wrap:anywhere; color:rgba(244,230,200,.8);
+  .bubble{
+    position:absolute; left:0; top:0; z-index:1;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid rgba(232,200,135,.26); border-radius:999px;
+    background:rgba(22,3,4,.42); color:rgba(244,230,200,.8);
+    font-family:var(--sans); letter-spacing:.02em; white-space:nowrap;
+    transform:scale(1); transform-origin:center;
+    transition:transform .34s cubic-bezier(.16,1,.3,1), border-color .25s ease,
+               color .25s ease, background .25s ease, box-shadow .34s ease;
+    will-change:transform;
   }
-  .name-grid li.won{
-    border-color:rgba(232,200,135,.6); background:rgba(52,8,10,.6); color:#fff6dc;
-    box-shadow:0 0 16px rgba(255,176,88,.16);
+  .bubble:hover{
+    transform:scale(1.3); z-index:20;
+    border-color:rgba(255,231,180,.9);
+    background:linear-gradient(178deg,rgba(94,18,22,.98),rgba(46,7,9,.98));
+    color:#fff8e6;
+    box-shadow:0 18px 46px rgba(0,0,0,.62), 0 0 46px rgba(255,176,88,.4);
   }
-  .name-grid li .trophy{
-    position:absolute; top:0; right:.14rem; font-size:.95rem;
-    filter:drop-shadow(0 0 8px rgba(255,190,110,.85));
+  .bubble.won{
+    border-color:rgba(232,200,135,.6); background:rgba(58,8,10,.72); color:#fff6dc;
+  }
+  .bubble.won:hover{background:linear-gradient(178deg,#5d1013,#33070a)}
+  .bubble .trophy{
+    position:absolute; top:-.5em; right:-.1em; font-size:.92em; line-height:1;
+    filter:drop-shadow(0 0 8px rgba(255,190,110,.9));
   }
 
   @media (max-aspect-ratio: 4/3){
@@ -504,7 +516,7 @@
     </div>
     <button class="draw-btn" id="enterDrawBtn">Lucky draw<small>open the draw</small></button>
   </div>
-  <ul class="name-grid" id="nameGrid"></ul>
+  <div class="bubble-stage" id="bubbleStage"><div class="bubble-oval"></div></div>
 </section>
 
 <canvas id="confetti"></canvas>
@@ -595,7 +607,7 @@
     soundBtn: $("soundBtn"),
     namesBtn: $("namesBtn"),
     enterDrawBtn: $("enterDrawBtn"),
-    nameGrid: $("nameGrid"),
+    bubbleStage: $("bubbleStage"),
     rosterTitle: $("rosterTitle")
   };
 
@@ -900,32 +912,108 @@
     });
   }
 
-  /* every dealer in a box, so the room can see nobody is missing;
-     anyone already drawn carries a trophy */
+  /* every dealer as a bubble inside one giant oval, so the room can see
+     nobody is missing; anyone already drawn carries a trophy */
+  var bubbles = [];
+
   function renderRoster() {
-    var grid = el.nameGrid;
-    var frag = document.createDocumentFragment();
+    var stage = el.bubbleStage;
+    stage.innerHTML = "";
+    var oval = document.createElement("div");
+    oval.className = "bubble-oval";
+    stage.appendChild(oval);
+
+    bubbles = [];
     for (var i = 1; i <= TOTAL; i++) {
       var p = ROSTER[i - 1];
-      var won = drawn.indexOf(i) !== -1;
-      var li = document.createElement("li");
-      var nm = document.createElement("span");
-      nm.textContent = p ? p.name : i;
-      li.appendChild(nm);
-      if (won) {
-        li.className = "won";
+      var b = document.createElement("div");
+      b.className = "bubble";
+      if (drawn.indexOf(i) !== -1) {
+        b.classList.add("won");
         var t = document.createElement("span");
         t.className = "trophy";
         t.textContent = "🏆";
         t.setAttribute("aria-label", "already drawn");
-        li.appendChild(t);
+        b.appendChild(t);
       }
-      if (p) li.title = p.name + " · " + p.dealer + " · " + p.village;
-      frag.appendChild(li);
+      var nm = document.createElement("span");
+      nm.className = "bubble-name";
+      nm.textContent = p ? p.name : String(i);
+      b.appendChild(nm);
+      if (p) b.title = p.name + " · " + p.dealer + " · " + p.village;
+      stage.appendChild(b);
+      bubbles.push(b);
     }
-    grid.innerHTML = "";
-    grid.appendChild(frag);
+
     el.rosterTitle.textContent = "All " + TOTAL + " dealers";
+    layoutBubbles();
+  }
+
+  /* seat every bubble inside the oval at a given text size */
+  function tryBubbles(f) {
+    var stage = el.bubbleStage;
+    var W = stage.clientWidth, H = stage.clientHeight;
+    if (!W || !H || !bubbles.length) return false;
+
+    var h = Math.round(f * 1.95);
+    var step = h * 1.22;
+    var pad = Math.round(f * 0.7);
+
+    bubbles.forEach(function (b) {
+      b.style.fontSize = f + "px";
+      b.style.height = h + "px";
+      b.style.lineHeight = h + "px";
+      b.style.padding = "0 " + pad + "px";
+    });
+    var widths = bubbles.map(function (b) { return b.offsetWidth; });
+
+    var cx = W / 2, cy = H / 2;
+    var rx = W / 2 - pad * 2.4, ry = H / 2 - pad * 2.4;
+    if (rx <= 0 || ry <= 0) return false;
+
+    var halfH = h / 2;
+    var rows = [];
+    for (var y = cy - ry + halfH; y <= cy + ry - halfH; y += step) {
+      var dy = (y - cy) / ry;
+      var halfW = rx * Math.sqrt(Math.max(0, 1 - dy * dy));
+      if (halfW < f * 2.4) continue;
+      rows.push({ y: y, right: cx + halfW, x: cx - halfW });
+    }
+
+    var spots = [];
+    for (var i = 0; i < bubbles.length; i++) {
+      var w = widths[i], seat = null;
+      for (var r = 0; r < rows.length; r++) {
+        if (rows[r].x + w <= rows[r].right) { seat = rows[r]; break; }
+      }
+      if (!seat) return false;
+      spots.push({ b: bubbles[i], x: seat.x, y: seat.y - halfH });
+      seat.x += w + f * 0.42;
+    }
+
+    spots.forEach(function (s) {
+      s.b.style.left = Math.round(s.x) + "px";
+      s.b.style.top = Math.round(s.y) + "px";
+    });
+    return true;
+  }
+
+  /* the largest text size that still seats all of them */
+  function layoutBubbles() {
+    if (root.dataset.view !== "roster" || !bubbles.length) return;
+    var lo = 5, hi = 30, best = 0;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (tryBubbles(mid)) { best = mid; lo = mid + 1; }
+      else hi = mid - 1;
+    }
+    tryBubbles(best || 4);
+  }
+
+  var bubbleTimer = null;
+  function relayoutBubbles() {
+    if (bubbleTimer) clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(layoutBubbles, 120);
   }
 
   function showView(view) {
@@ -1367,6 +1455,7 @@
   el.modal.addEventListener("click", function (e) { if (e.target === el.modal) closeReset(); });
 
   window.addEventListener("resize", sizeCanvas);
+  window.addEventListener("resize", relayoutBubbles);
   document.addEventListener("fullscreenchange", sizeCanvas);
 
   sizeCanvas();
