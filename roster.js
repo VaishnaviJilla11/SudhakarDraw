@@ -1,4 +1,4 @@
-/* Room allotment list, TARA + SITARA (+ VITARA tier) — 312 people.
+/* Room allotment list, TARA + SITARA — 312 people.
    Generated from ROOM ALLOTMENT LIST FINAL REVISIED-2.xlsx by build-roster.py. */
 window.ROSTER = [
 {
@@ -7,8 +7,7 @@ window.ROSTER = [
 "sno":1,
 "dealer":"RAMU ELECTRICALS",
 "name":"GANDU RAMULU",
-"village":"MUNAGALA",
-"vitara":false
+"village":"MUNAGALA"
 },
 {
 "n":2,
@@ -16,8 +15,7 @@ window.ROSTER = [
 "sno":2,
 "dealer":"SRI SAIKRISHNA TILES, SANITARY",
 "name":"VORUGANTI NARESH",
-"village":"KODAD",
-"vitara":false
+"village":"KODAD"
 },
 {
 "n":3,
@@ -25,8 +23,7 @@ window.ROSTER = [
 "sno":3,
 "dealer":"SRI KRISHNA ENTERPRISES",
 "name":"SHAIK RAFI",
-"village":"PENPAHAD",
-"vitara":false
+"village":"PENPAHAD"
 },
 {
 "n":4,
@@ -34,8 +31,7 @@ window.ROSTER = [
 "sno":4,
 "dealer":"RAFI CEMENT & IRON TRADERS",
 "name":"ATLURI KRISHNA REDDY",
-"village":"CHIDELLA",
-"vitara":false
+"village":"CHIDELLA"
 },
 {
 "n":5,
@@ -43,8 +39,7 @@ window.ROSTER = [
 "sno":5,
 "dealer":"SAI SRI AUTOMOBILES",
 "name":"VANGAVETI SRINIVAS RAO",
-"village":"KODAD",
-"vitara":false
+"village":"KODAD"
 },
 {
 "n":6,
@@ -52,8 +47,7 @@ window.ROSTER = [
 "sno":6,
 "dealer":"SRI LAXMI ELECTRICALS & GENRAL",
 "name":"KAKARLA VENKATESHWARLU",
-"village":"MUNAGALA",
-"vitara":false
+"village":"MUNAGALA"
 },
 {
 "n":7,
@@ -61,8 +55,7 @@ window.ROSTER = [
 "sno":7,
 "dealer":"SOMALAXMI AUTOMOBILES ELECTRICAL",
 "name":"VANGAPALLY YADAGIRI",
-"village":"THIRUMALAGIRI",
-"vitara":false
+"village":"THIRUMALAGIRI"
 },
 {
 "n":8,
@@ -70,8 +63,7 @@ window.ROSTER = [
 "sno":8,
 "dealer":"SRI MALLIKARJUNA AGENCIES",
 "name":"KADARI RAMESH",
-"village":"ADDAGUDUR",
-"vitara":false
+"village":"ADDAGUDUR"
 },
 {
 "n":9,
@@ -79,8 +71,7 @@ window.ROSTER = [
 "sno":9,
 "dealer":"SRI LAXMI VENKATESHWARA ELECTRICAL",
 "name":"CHITTALOORI RAMMURTHY",
-"village":"THUNGATHURTHY",
-"vitara":false
+"village":"THUNGATHURTHY"
 },
 {
 "n":10,
@@ -88,8 +79,7 @@ window.ROSTER = [
 "sno":10,
 "dealer":"NAGENDRA PLASTICS",
 "name":"GOLLA RAJAIAH",
-"village":"SURYAPET",
-"vitara":false
+"village":"SURYAPET"
 },
 {
 "n":11,
@@ -97,8 +87,7 @@ window.ROSTER = [
 "sno":11,
 "dealer":"SRI LAXMI ELECTRICAL",
 "name":"TADURU NARESH",
-"village":"DEVARAKONDA",
-"vitara":false
+"village":"DEVARAKONDA"
 },
 {
 "n":12,
@@ -106,8 +95,7 @@ window.ROSTER = [
 "sno":12,
 "dealer":"HINGLAJ ELECTRICALS AND SANITORY",
 "name":"JABBAR SINGH RAJPUROHIT",
-"village":"DEVARAKONDA",
-"vitara":false
+"village":"DEVARAKONDA"
 },
 {
 "n":13,
@@ -115,8 +103,7 @@ window.ROSTER = [
 "sno":13,
 "dealer":"SWAPNA AGENCIES",
 "name":"PODDUTURI RAJALINGAM",
-"village":"NALGONDA",
-"vitara":false
+"village":"NALGONDA"
 },
 {
 "n":14,
@@ -124,8 +111,7 @@ window.ROSTER = [
 "sno":14,
 "dealer":"SAI BABA ELECTRICALS",
 "name":"RENUKUNTLA MAHESH",
-"village":"HUZURNAGAR",
-"vitara":false
+"village":"HUZURNAGAR"
 },
 {
 "n":15,
@@ -133,8 +119,7 @@ window.ROSTER = [
 "sno":15,
 "dealer":"SRI SAI ELECTRICALS",
 "name":"KALLEM RAMANA REDDY",
-"village":"VALIGONDA",
-"vitara":false
+"village":"VALIGONDA"
 },
 {
 "n":16,
@@ -142,8 +127,7 @@ window.ROSTER = [
 "sno":16,
 "dealer":"SRI SRINIVASA ROCK DRILLS",
 "name":"VUPPALA SRINIVAS",
-"village":"SURYAPET",
-"vitara":false
+"village":"SURYAPET"
 },
 {
 "n":17,
@@ -151,8 +135,7 @@ window.ROSTER = [
 "sno":17,
 "dealer":"LAXMI ELECTRICALS",
 "name":"KARNATI CHANDRASHEKAR",
-"village":"CHANDUR",
-"vitara":false
+"village":"CHANDUR"
 },
 {
 "n":18,
@@ -160,8 +143,7 @@ window.ROSTER = [
 "sno":18,
 "dealer":"ANITHA AGENCIES",
 "name":"BADDAM ASHOK REDDY",
-"village":"MOTHKUR",
-"vitara":false
+"village":"MOTHKUR"
 },
 {
 "n":19,
@@ -169,8 +151,7 @@ window.ROSTER = [
 "sno":19,
 "dealer":"BALAJI TRADING CO",
 "name":"MOHANLAL CHODHARY",
-"village":"Beeramguda",
-"vitara":false
+"village":"Beeramguda"
 },
 {
 "n":20,
@@ -178,8 +159,7 @@ window.ROSTER = [
 "sno":20,
 "dealer":"BALAJI TRADING CO",
 "name":"DURAGAARAM TRILOKRAM CHOUDHARY",
-"village":"Beeramguda",
-"vitara":false
+"village":"Beeramguda"
 },
 {
 "n":21,
@@ -187,8 +167,7 @@ window.ROSTER = [
 "sno":21,
 "dealer":"VIJAY DHANA LAKSHMI MARKETING",
 "name":"RAMESH SIRVI",
-"village":"Hyderabad",
-"vitara":false
+"village":"Hyderabad"
 },
 {
 "n":22,
@@ -196,8 +175,7 @@ window.ROSTER = [
 "sno":22,
 "dealer":"REY ENTERPRISES",
 "name":"MANOJ KUMAR",
-"village":"JILLELGUDA",
-"vitara":false
+"village":"JILLELGUDA"
 },
 {
 "n":23,
@@ -205,8 +183,7 @@ window.ROSTER = [
 "sno":23,
 "dealer":"KRISHNA MARKETING",
 "name":"MOTHILAL",
-"village":"BOLLIGUDEM",
-"vitara":false
+"village":"BOLLIGUDEM"
 },
 {
 "n":24,
@@ -214,8 +191,7 @@ window.ROSTER = [
 "sno":24,
 "dealer":"SAI KRISHNA ELECTRICALS",
 "name":"ANANTHULA VENKAT REDDY",
-"village":"UPPAL BUS DEPOT",
-"vitara":false
+"village":"UPPAL BUS DEPOT"
 },
 {
 "n":25,
@@ -223,8 +199,7 @@ window.ROSTER = [
 "sno":25,
 "dealer":"RAMDEV MARKETING",
 "name":"GEVARAM MALLI",
-"village":"NIRMAL",
-"vitara":false
+"village":"NIRMAL"
 },
 {
 "n":26,
@@ -232,8 +207,7 @@ window.ROSTER = [
 "sno":26,
 "dealer":"VIMAL PLASTICS",
 "name":"VIMAL KUMAR NAHATA",
-"village":"AMEERPET",
-"vitara":false
+"village":"AMEERPET"
 },
 {
 "n":27,
@@ -241,8 +215,7 @@ window.ROSTER = [
 "sno":27,
 "dealer":"CHANDANA PIPES",
 "name":"SRIRAMULU",
-"village":"SIDDIPET",
-"vitara":false
+"village":"SIDDIPET"
 },
 {
 "n":28,
@@ -250,8 +223,7 @@ window.ROSTER = [
 "sno":28,
 "dealer":"NEW BHAVIKA MARKETING",
 "name":"SHANKAR LAL",
-"village":"POTHHREDDYPALLY",
-"vitara":false
+"village":"POTHHREDDYPALLY"
 },
 {
 "n":29,
@@ -259,8 +231,7 @@ window.ROSTER = [
 "sno":29,
 "dealer":"CORPORATE ELECTRICALS",
 "name":"ARIHANT KATARIA",
-"village":"GANDHI NAGAR",
-"vitara":false
+"village":"GANDHI NAGAR"
 },
 {
 "n":30,
@@ -268,8 +239,7 @@ window.ROSTER = [
 "sno":30,
 "dealer":"PLASTO MARKETING AGENCIES",
 "name":"PATEL DHRSHAN",
-"village":"RANIGUNJ",
-"vitara":false
+"village":"RANIGUNJ"
 },
 {
 "n":31,
@@ -277,8 +247,7 @@ window.ROSTER = [
 "sno":31,
 "dealer":"EAGLE SALES CORPORATION",
 "name":"S.RAMESH SAI SHASHANK",
-"village":"RANIGUNJ",
-"vitara":false
+"village":"RANIGUNJ"
 },
 {
 "n":32,
@@ -286,8 +255,7 @@ window.ROSTER = [
 "sno":32,
 "dealer":"RAMESH ELECTRICALS",
 "name":"S.RAMESH KUMAR",
-"village":"R P ROAD",
-"vitara":false
+"village":"R P ROAD"
 },
 {
 "n":33,
@@ -295,8 +263,7 @@ window.ROSTER = [
 "sno":33,
 "dealer":"SRI SAI KIRAN ELECTRICALS",
 "name":"L.RAJENDER",
-"village":"HUSNABAD",
-"vitara":false
+"village":"HUSNABAD"
 },
 {
 "n":34,
@@ -304,8 +271,7 @@ window.ROSTER = [
 "sno":34,
 "dealer":"SRI BALAJI ENTERPRISES",
 "name":"VINAY KUMAR",
-"village":"ZAHIRABAD",
-"vitara":false
+"village":"ZAHIRABAD"
 },
 {
 "n":35,
@@ -313,8 +279,7 @@ window.ROSTER = [
 "sno":35,
 "dealer":"NEW PRAKASH ELEC. SUPPLIERS",
 "name":"SOYAL JITENDER CHOUDHARY",
-"village":"SECUNDERABAD",
-"vitara":false
+"village":"SECUNDERABAD"
 },
 {
 "n":36,
@@ -322,8 +287,7 @@ window.ROSTER = [
 "sno":36,
 "dealer":"LAXMI ELECTRICALS",
 "name":"ASHOK CHODHARY",
-"village":"MADHAPUR",
-"vitara":false
+"village":"MADHAPUR"
 },
 {
 "n":37,
@@ -331,8 +295,7 @@ window.ROSTER = [
 "sno":37,
 "dealer":"BALAJI MARKETING",
 "name":"BIMAL CHAND",
-"village":"FATHENAGAR",
-"vitara":false
+"village":"FATHENAGAR"
 },
 {
 "n":38,
@@ -340,8 +303,7 @@ window.ROSTER = [
 "sno":38,
 "dealer":"BALAJI TRADING",
 "name":"SURENDAR",
-"village":"Fathenagar",
-"vitara":false
+"village":"Fathenagar"
 },
 {
 "n":39,
@@ -349,8 +311,7 @@ window.ROSTER = [
 "sno":39,
 "dealer":"SRI GANESH AGENCIES",
 "name":"RAJESH CHOUDHARY",
-"village":"L B NAGAR",
-"vitara":false
+"village":"L B NAGAR"
 },
 {
 "n":40,
@@ -358,8 +319,7 @@ window.ROSTER = [
 "sno":40,
 "dealer":"TIRUMALA MARKETING",
 "name":"SURESH KUMAR",
-"village":"BALAPUR",
-"vitara":false
+"village":"BALAPUR"
 },
 {
 "n":41,
@@ -367,8 +327,7 @@ window.ROSTER = [
 "sno":41,
 "dealer":"MUKESH ELECTRICALS",
 "name":"DEVENDRA CHOUDHARY",
-"village":"Fathenagar",
-"vitara":false
+"village":"Fathenagar"
 },
 {
 "n":42,
@@ -376,8 +335,7 @@ window.ROSTER = [
 "sno":42,
 "dealer":"BALAJI HARDWARE,ELECTRICAL,",
 "name":"VIKAS BISHNOI",
-"village":"HAAYTNAGAR",
-"vitara":false
+"village":"HAAYTNAGAR"
 },
 {
 "n":43,
@@ -385,8 +343,7 @@ window.ROSTER = [
 "sno":43,
 "dealer":"NATIONAL ELECTRICALS",
 "name":"MD MAHAMOOD JANY",
-"village":"KODAD",
-"vitara":false
+"village":"KODAD"
 },
 {
 "n":44,
@@ -394,8 +351,7 @@ window.ROSTER = [
 "sno":44,
 "dealer":"WATAN TRADERS",
 "name":"MOHAMMAD SHAFI",
-"village":"KATEDHAN",
-"vitara":false
+"village":"KATEDHAN"
 },
 {
 "n":45,
@@ -403,8 +359,7 @@ window.ROSTER = [
 "sno":45,
 "dealer":"VENKATA SAI BALAJI ENTERPRISES",
 "name":"VENKATESWARA RAO",
-"village":"VIJAYAWADA",
-"vitara":false
+"village":"VIJAYAWADA"
 },
 {
 "n":46,
@@ -412,8 +367,7 @@ window.ROSTER = [
 "sno":46,
 "dealer":"SREE SRINIVASA TRADERS",
 "name":"DATTA PRAKASH",
-"village":"VIJAYAWADA",
-"vitara":false
+"village":"VIJAYAWADA"
 },
 {
 "n":47,
@@ -421,8 +375,7 @@ window.ROSTER = [
 "sno":47,
 "dealer":"SRI BALAJI SANATARY STORES",
 "name":"MALLESH",
-"village":"VIJAYAWADA",
-"vitara":false
+"village":"VIJAYAWADA"
 },
 {
 "n":48,
@@ -430,8 +383,7 @@ window.ROSTER = [
 "sno":48,
 "dealer":"SRI VENKATA KANAKA DURGA IRON",
 "name":"SIVA PRATAP",
-"village":"VIJAYAWADA",
-"vitara":false
+"village":"VIJAYAWADA"
 },
 {
 "n":49,
@@ -439,8 +391,7 @@ window.ROSTER = [
 "sno":49,
 "dealer":"SRI VENKATA SUBRAHMANYESWARA",
 "name":"D.RAMESH BABU",
-"village":"GUDIVADA",
-"vitara":false
+"village":"GUDIVADA"
 },
 {
 "n":50,
@@ -448,8 +399,7 @@ window.ROSTER = [
 "sno":50,
 "dealer":"SRIDEVI ENTERPRISES",
 "name":"K.SRINIVASARAO",
-"village":"JAGGAIAHPET",
-"vitara":false
+"village":"JAGGAIAHPET"
 },
 {
 "n":51,
@@ -457,8 +407,7 @@ window.ROSTER = [
 "sno":51,
 "dealer":"VIJAYA KRISHNA ENTERPRISES",
 "name":"K.V.DURGA PRASAD",
-"village":"VISSANNAPET",
-"vitara":false
+"village":"VISSANNAPET"
 },
 {
 "n":52,
@@ -466,8 +415,7 @@ window.ROSTER = [
 "sno":52,
 "dealer":"SRI PADMAJA ELECT & MACH STORES",
 "name":"G.SURESH BABU",
-"village":"TIRUVURU",
-"vitara":false
+"village":"TIRUVURU"
 },
 {
 "n":53,
@@ -475,8 +423,7 @@ window.ROSTER = [
 "sno":53,
 "dealer":"SURYA TEJA ENTERPRISES",
 "name":"SRIHARI",
-"village":"ELURU",
-"vitara":false
+"village":"ELURU"
 },
 {
 "n":54,
@@ -484,8 +431,7 @@ window.ROSTER = [
 "sno":54,
 "dealer":"SRI VENKATESWARA GENERAL STORES",
 "name":"G.SESHAGIRI",
-"village":"TADEPALLIGUDEM",
-"vitara":false
+"village":"TADEPALLIGUDEM"
 },
 {
 "n":55,
@@ -493,8 +439,7 @@ window.ROSTER = [
 "sno":55,
 "dealer":"MANYAM'S NAVEEN ELECTRICALS",
 "name":"SATHVIK",
-"village":"RAJAHMUNDRY",
-"vitara":false
+"village":"RAJAHMUNDRY"
 },
 {
 "n":56,
@@ -502,8 +447,7 @@ window.ROSTER = [
 "sno":56,
 "dealer":"KUMAR ENTERPRISES",
 "name":"MOULI",
-"village":"RAJAHMUNDRY",
-"vitara":false
+"village":"RAJAHMUNDRY"
 },
 {
 "n":57,
@@ -511,8 +455,7 @@ window.ROSTER = [
 "sno":57,
 "dealer":"SRI VISWESWARA AGENCIES",
 "name":"SATISH",
-"village":"KADIYAPULANKA",
-"vitara":false
+"village":"KADIYAPULANKA"
 },
 {
 "n":58,
@@ -520,8 +463,7 @@ window.ROSTER = [
 "sno":58,
 "dealer":"SRI LAKSHMI GANAPATHI ENTERPRISES",
 "name":"Ramakrishna",
-"village":"ROWTHALAPUDI",
-"vitara":false
+"village":"ROWTHALAPUDI"
 },
 {
 "n":59,
@@ -529,8 +471,7 @@ window.ROSTER = [
 "sno":59,
 "dealer":"KUMAR ENGINEERING",
 "name":"B.SIVA PRASAD",
-"village":"CHILAKALURIPET",
-"vitara":false
+"village":"CHILAKALURIPET"
 },
 {
 "n":60,
@@ -538,8 +479,7 @@ window.ROSTER = [
 "sno":60,
 "dealer":"SPANDANA ENGINEERING COMPANY",
 "name":"K.SRINIVASARAO",
-"village":"CHALLAPALLI",
-"vitara":false
+"village":"CHALLAPALLI"
 },
 {
 "n":61,
@@ -547,8 +487,7 @@ window.ROSTER = [
 "sno":61,
 "dealer":"SRI PADMAVATHI SANITARY & GEN. ST.",
 "name":"MADHU",
-"village":"KOTHAGUDEM",
-"vitara":false
+"village":"KOTHAGUDEM"
 },
 {
 "n":62,
@@ -556,8 +495,7 @@ window.ROSTER = [
 "sno":62,
 "dealer":"Mahendra Enterprises",
 "name":"GANAPATH KUMAR",
-"village":"kothagudem",
-"vitara":false
+"village":"kothagudem"
 },
 {
 "n":63,
@@ -565,8 +503,7 @@ window.ROSTER = [
 "sno":63,
 "dealer":"REVANTH ENTERPRISES",
 "name":"SRINIVAS REDDY",
-"village":"KHAMMAM",
-"vitara":false
+"village":"KHAMMAM"
 },
 {
 "n":64,
@@ -574,8 +511,7 @@ window.ROSTER = [
 "sno":64,
 "dealer":"SRI VENKATESWARA AGENCIES",
 "name":"RAMESH",
-"village":"ENKURU",
-"vitara":false
+"village":"ENKURU"
 },
 {
 "n":65,
@@ -583,8 +519,7 @@ window.ROSTER = [
 "sno":65,
 "dealer":"ROHIT ENTERPRISES",
 "name":"VENKATESWARA RAO",
-"village":"NELAKONDAPALLI",
-"vitara":false
+"village":"NELAKONDAPALLI"
 },
 {
 "n":66,
@@ -592,8 +527,7 @@ window.ROSTER = [
 "sno":66,
 "dealer":"RAMESH AGENCIES",
 "name":"RAMESH",
-"village":"KHAMMAM",
-"vitara":false
+"village":"KHAMMAM"
 },
 {
 "n":67,
@@ -601,8 +535,7 @@ window.ROSTER = [
 "sno":67,
 "dealer":"SRI VENKATESWARA ENGINEERING CO",
 "name":"OBULA REDDY",
-"village":"PODALAKUR",
-"vitara":false
+"village":"PODALAKUR"
 },
 {
 "n":68,
@@ -610,8 +543,7 @@ window.ROSTER = [
 "sno":68,
 "dealer":"LAKSHMI VIJAYA TRADERS",
 "name":"AKHIL KUMAR",
-"village":"NAIDUPET",
-"vitara":false
+"village":"NAIDUPET"
 },
 {
 "n":69,
@@ -619,8 +551,7 @@ window.ROSTER = [
 "sno":69,
 "dealer":"NAVADURGA ENTERPRISES",
 "name":"Palavalasa Saiteja",
-"village":"CHINAGADHILI",
-"vitara":false
+"village":"CHINAGADHILI"
 },
 {
 "n":70,
@@ -628,8 +559,7 @@ window.ROSTER = [
 "sno":70,
 "dealer":"MAHESWARI ENTERPRISES",
 "name":"Boddepalli Mahesh Babu",
-"village":"KANCHARAPALEM",
-"vitara":false
+"village":"KANCHARAPALEM"
 },
 {
 "n":71,
@@ -637,8 +567,7 @@ window.ROSTER = [
 "sno":71,
 "dealer":"SRI VINAYAKA ELECTRICALS",
 "name":"Mamidi Vinay Kumar",
-"village":"NARSIPATNAM",
-"vitara":false
+"village":"NARSIPATNAM"
 },
 {
 "n":72,
@@ -646,8 +575,7 @@ window.ROSTER = [
 "sno":72,
 "dealer":"SRI MANIKANTA GENERAL STORES",
 "name":"Mammula Ramesh",
-"village":"Ramabhadrapuram",
-"vitara":false
+"village":"Ramabhadrapuram"
 },
 {
 "n":73,
@@ -655,8 +583,7 @@ window.ROSTER = [
 "sno":73,
 "dealer":"SREE DURGA ENGINEERINGS",
 "name":"Routhu Srinivasa Rao",
-"village":"PYDIBHIMAVARAM",
-"vitara":false
+"village":"PYDIBHIMAVARAM"
 },
 {
 "n":74,
@@ -664,8 +591,7 @@ window.ROSTER = [
 "sno":74,
 "dealer":"SRI SAI SUDHA ENGINEERING",
 "name":"Routhu Lakshmana Rao",
-"village":"RANASTHALAM MANDAL",
-"vitara":false
+"village":"RANASTHALAM MANDAL"
 },
 {
 "n":75,
@@ -673,8 +599,7 @@ window.ROSTER = [
 "sno":75,
 "dealer":"SANDEEP PIPE TRADERS",
 "name":"PentaKota Venkata Ratnam Naidu",
-"village":"ANAKAPALLI",
-"vitara":false
+"village":"ANAKAPALLI"
 },
 {
 "n":76,
@@ -682,8 +607,7 @@ window.ROSTER = [
 "sno":76,
 "dealer":"S S AGENCY",
 "name":"Nallabelli Varahalubabu",
-"village":"NARSIPATNAM",
-"vitara":false
+"village":"NARSIPATNAM"
 },
 {
 "n":77,
@@ -691,8 +615,7 @@ window.ROSTER = [
 "sno":77,
 "dealer":"RAGHAVENDRA ENTERPRISES",
 "name":"Tangudu Krishna Rao",
-"village":"TEKKALI",
-"vitara":false
+"village":"TEKKALI"
 },
 {
 "n":78,
@@ -700,8 +623,7 @@ window.ROSTER = [
 "sno":78,
 "dealer":"RAMAKRISHNA AQUA SOLUTIONS",
 "name":"Perla Kamaraju",
-"village":"SRIKAKULAM",
-"vitara":false
+"village":"SRIKAKULAM"
 },
 {
 "n":79,
@@ -709,8 +631,7 @@ window.ROSTER = [
 "sno":79,
 "dealer":"D C R SANITARY CENTRE",
 "name":"Durga Laxmi Narayana Gopi",
-"village":"TAGARAPUVALASA",
-"vitara":false
+"village":"TAGARAPUVALASA"
 },
 {
 "n":80,
@@ -718,8 +639,7 @@ window.ROSTER = [
 "sno":80,
 "dealer":"D C R ELECTRICAL CENTRE",
 "name":"Durga Chandan",
-"village":"TAGARAPUVALASA",
-"vitara":false
+"village":"TAGARAPUVALASA"
 },
 {
 "n":81,
@@ -727,8 +647,7 @@ window.ROSTER = [
 "sno":81,
 "dealer":"SRI VIJAYALAXMI ENGINEERING WORKS",
 "name":"Manchala Govinda Rao",
-"village":"VADDADI",
-"vitara":false
+"village":"VADDADI"
 },
 {
 "n":82,
@@ -736,8 +655,7 @@ window.ROSTER = [
 "sno":82,
 "dealer":"ARCHANA ENTERPRISES",
 "name":"Buddharaju Lakshmanamurthy Raju",
-"village":"TAGARAPUVALASA",
-"vitara":false
+"village":"TAGARAPUVALASA"
 },
 {
 "n":83,
@@ -745,8 +663,7 @@ window.ROSTER = [
 "sno":83,
 "dealer":"VENU ENTERPRISES",
 "name":"Uppala Venu",
-"village":"GAJAPATHINAGARAM",
-"vitara":false
+"village":"GAJAPATHINAGARAM"
 },
 {
 "n":84,
@@ -754,8 +671,7 @@ window.ROSTER = [
 "sno":84,
 "dealer":"BHASKAR AGENCIES",
 "name":"Bhaskara Rao Varanasi",
-"village":"VEERAGHATTAM",
-"vitara":false
+"village":"VEERAGHATTAM"
 },
 {
 "n":85,
@@ -763,8 +679,7 @@ window.ROSTER = [
 "sno":85,
 "dealer":"SRI RATNALAMMA ENTERPRISES",
 "name":"Korada Koteshwar Rao",
-"village":"KOTABOMMALI",
-"vitara":false
+"village":"KOTABOMMALI"
 },
 {
 "n":86,
@@ -772,8 +687,7 @@ window.ROSTER = [
 "sno":86,
 "dealer":"SRINIVASA ENTERPRISES",
 "name":"Sasanapuri Sandeep",
-"village":"PATHAPATNAM",
-"vitara":false
+"village":"PATHAPATNAM"
 },
 {
 "n":87,
@@ -781,8 +695,7 @@ window.ROSTER = [
 "sno":87,
 "dealer":"VENKATESWARA ELECTRICALS",
 "name":"Boddu Mallu Naidu",
-"village":"SABBAVARAM",
-"vitara":false
+"village":"SABBAVARAM"
 },
 {
 "n":88,
@@ -790,8 +703,7 @@ window.ROSTER = [
 "sno":88,
 "dealer":"AMBICA ELECTRICALS",
 "name":"Choudary Pradeep Kumar",
-"village":"AMADALAVALASA",
-"vitara":false
+"village":"AMADALAVALASA"
 },
 {
 "n":89,
@@ -799,8 +711,7 @@ window.ROSTER = [
 "sno":89,
 "dealer":"PRATHI SRIKANTH",
 "name":"PRATHI SRIKANTH",
-"village":"ICHAPURAM",
-"vitara":false
+"village":"ICHAPURAM"
 },
 {
 "n":90,
@@ -808,8 +719,7 @@ window.ROSTER = [
 "sno":90,
 "dealer":"SRI VENKATESWARA TRADERS",
 "name":"Malla RushiKeswara Rao",
-"village":"SOMPETA",
-"vitara":false
+"village":"SOMPETA"
 },
 {
 "n":91,
@@ -817,8 +727,7 @@ window.ROSTER = [
 "sno":91,
 "dealer":"PAVAN ENTERPRISES",
 "name":"Choudharay Bhera Ram",
-"village":"ATCHUTHAPURAM",
-"vitara":false
+"village":"ATCHUTHAPURAM"
 },
 {
 "n":92,
@@ -826,8 +735,7 @@ window.ROSTER = [
 "sno":92,
 "dealer":"NEELKAMAL ENTERPRISES",
 "name":"Dala Ram Choudhary",
-"village":"VISAKHAPATNAM",
-"vitara":false
+"village":"VISAKHAPATNAM"
 },
 {
 "n":93,
@@ -835,8 +743,7 @@ window.ROSTER = [
 "sno":93,
 "dealer":"Mahalaxmi Electricals & Sanitary",
 "name":"Narayan Lal",
-"village":"MADHURAWADA",
-"vitara":false
+"village":"MADHURAWADA"
 },
 {
 "n":94,
@@ -844,8 +751,7 @@ window.ROSTER = [
 "sno":94,
 "dealer":"DHANA LAKSHMI ENTERPRISES",
 "name":"Anil Kumar Jain",
-"village":"VISAKHAPATNAM",
-"vitara":false
+"village":"VISAKHAPATNAM"
 },
 {
 "n":95,
@@ -853,8 +759,7 @@ window.ROSTER = [
 "sno":95,
 "dealer":"SHARON PLAST",
 "name":"Neelapu Rajarao Reddy",
-"village":"VISAKHAPATNAM",
-"vitara":false
+"village":"VISAKHAPATNAM"
 },
 {
 "n":96,
@@ -862,8 +767,7 @@ window.ROSTER = [
 "sno":96,
 "dealer":"KRUPA ENTERPRISES",
 "name":"Molli Apparao",
-"village":"LANKELAPALEM",
-"vitara":false
+"village":"LANKELAPALEM"
 },
 {
 "n":97,
@@ -871,8 +775,7 @@ window.ROSTER = [
 "sno":97,
 "dealer":"S M B ELECTRICALS & HARD WARE",
 "name":"Sheikh Mohammed Saddam Hussain",
-"village":"Narsipatnam",
-"vitara":false
+"village":"Narsipatnam"
 },
 {
 "n":98,
@@ -880,8 +783,7 @@ window.ROSTER = [
 "sno":98,
 "dealer":"MAHADEV ELECTRICALS",
 "name":"Choudhary Naringa Ram",
-"village":"YELAMANCHILI",
-"vitara":false
+"village":"YELAMANCHILI"
 },
 {
 "n":99,
@@ -889,8 +791,7 @@ window.ROSTER = [
 "sno":99,
 "dealer":"MAHADEV ENTERPRISES",
 "name":"Bhura Ram Chowdary",
-"village":"PARVATHIPURAM",
-"vitara":false
+"village":"PARVATHIPURAM"
 },
 {
 "n":100,
@@ -898,8 +799,7 @@ window.ROSTER = [
 "sno":100,
 "dealer":"BHAWANI ENTERPRISES",
 "name":"Choudhary Raga Ram",
-"village":"PALAKONDA",
-"vitara":false
+"village":"PALAKONDA"
 },
 {
 "n":101,
@@ -907,8 +807,7 @@ window.ROSTER = [
 "sno":101,
 "dealer":"VASAVI ENTERPRISES",
 "name":"Satyavarapu Rama Chandrarao",
-"village":"PADERU",
-"vitara":false
+"village":"PADERU"
 },
 {
 "n":102,
@@ -916,8 +815,7 @@ window.ROSTER = [
 "sno":102,
 "dealer":"SRI SARASWATHI TRADERS",
 "name":"Tangudu Jagadeeswararao",
-"village":"MAKKUVA",
-"vitara":false
+"village":"MAKKUVA"
 },
 {
 "n":103,
@@ -925,8 +823,7 @@ window.ROSTER = [
 "sno":103,
 "dealer":"RESHMA SRI ENTERPRISES",
 "name":"Immedisetty Koteswara Rao",
-"village":"VISAKHAPATNAM",
-"vitara":false
+"village":"VISAKHAPATNAM"
 },
 {
 "n":104,
@@ -934,8 +831,7 @@ window.ROSTER = [
 "sno":104,
 "dealer":"DEVI ELECTRICAL & HOME APPLIANCES",
 "name":"Kasa Sathi Konababu",
-"village":"Madugula",
-"vitara":false
+"village":"Madugula"
 },
 {
 "n":105,
@@ -943,8 +839,7 @@ window.ROSTER = [
 "sno":105,
 "dealer":"RAM ENTERPRISES",
 "name":"Gamnaram Choudhary",
-"village":"PEDAGANTYADA",
-"vitara":false
+"village":"PEDAGANTYADA"
 },
 {
 "n":106,
@@ -952,8 +847,7 @@ window.ROSTER = [
 "sno":106,
 "dealer":"MAHALAKSHMI ENTERPRISES",
 "name":"Dingari Raj Kumar",
-"village":"ANAKAPALLI",
-"vitara":false
+"village":"ANAKAPALLI"
 },
 {
 "n":107,
@@ -961,8 +855,7 @@ window.ROSTER = [
 "sno":107,
 "dealer":"STAR ELECTRICALS AND HARDWARE",
 "name":"Lalith Kumar Patel",
-"village":"SIMHACHALAM",
-"vitara":false
+"village":"SIMHACHALAM"
 },
 {
 "n":108,
@@ -970,8 +863,7 @@ window.ROSTER = [
 "sno":108,
 "dealer":"SRI BHAVANI ELECTRICAL",
 "name":"Narayan Lal",
-"village":"SUJATHANAGAR",
-"vitara":false
+"village":"SUJATHANAGAR"
 },
 {
 "n":109,
@@ -979,8 +871,7 @@ window.ROSTER = [
 "sno":109,
 "dealer":"SRI SUNIL ENTERPRISES",
 "name":"Kotta Sunil Kumar",
-"village":"VIZIANAGARAM",
-"vitara":false
+"village":"VIZIANAGARAM"
 },
 {
 "n":110,
@@ -988,8 +879,7 @@ window.ROSTER = [
 "sno":110,
 "dealer":"SRI SAMPATH SRINIVASA ENTP",
 "name":"Tankala Naga Mouli",
-"village":"TEKKALI",
-"vitara":false
+"village":"TEKKALI"
 },
 {
 "n":111,
@@ -997,8 +887,7 @@ window.ROSTER = [
 "sno":111,
 "dealer":"MAHALAKSHMI ELECTRICAL & H/W",
 "name":"Kuparam Dewasi",
-"village":"VISAKHAPATNAM",
-"vitara":false
+"village":"VISAKHAPATNAM"
 },
 {
 "n":112,
@@ -1006,8 +895,7 @@ window.ROSTER = [
 "sno":112,
 "dealer":"MAHADEV ENTERPRISES",
 "name":"Narayana Lal Chowdary",
-"village":"CHEEPURUPALLI",
-"vitara":false
+"village":"CHEEPURUPALLI"
 },
 {
 "n":113,
@@ -1015,8 +903,7 @@ window.ROSTER = [
 "sno":113,
 "dealer":"MAHADEV ELECTRICALS & HARDWARE",
 "name":"Lalaram Choudhary",
-"village":"VISAKHAPATNAM",
-"vitara":false
+"village":"VISAKHAPATNAM"
 },
 {
 "n":114,
@@ -1024,8 +911,7 @@ window.ROSTER = [
 "sno":114,
 "dealer":"RAMDEV SANITARY WARE",
 "name":"Dewasi Ganeshram",
-"village":"VISAKHAPATNAM",
-"vitara":false
+"village":"VISAKHAPATNAM"
 },
 {
 "n":115,
@@ -1033,8 +919,7 @@ window.ROSTER = [
 "sno":115,
 "dealer":"CHAMUNDA ENTERPRISES",
 "name":"Parmar Dinesh Kumar",
-"village":"VISAKHAPATNAM",
-"vitara":false
+"village":"VISAKHAPATNAM"
 },
 {
 "n":116,
@@ -1042,8 +927,7 @@ window.ROSTER = [
 "sno":116,
 "dealer":"MARUTHI ASSOCIATES",
 "name":"Naringa Ram Chowdary",
-"village":"VISAKHAPATNAM",
-"vitara":false
+"village":"VISAKHAPATNAM"
 },
 {
 "n":117,
@@ -1051,8 +935,7 @@ window.ROSTER = [
 "sno":117,
 "dealer":"AKHILA AGENCIES",
 "name":"Sripurapu Applanaidu",
-"village":"PARAVADA",
-"vitara":false
+"village":"PARAVADA"
 },
 {
 "n":118,
@@ -1060,8 +943,7 @@ window.ROSTER = [
 "sno":118,
 "dealer":"SRI PYDIMAMBA ELECTRICAL AND SANITARY",
 "name":"Kolanki Maheswara Rao",
-"village":"ATCHUTHAPURAM",
-"vitara":false
+"village":"ATCHUTHAPURAM"
 },
 {
 "n":119,
@@ -1069,8 +951,7 @@ window.ROSTER = [
 "sno":119,
 "dealer":"Sitarama Electricals",
 "name":"BRAHMAM CHOUDARY",
-"village":"Cherla",
-"vitara":false
+"village":"Cherla"
 },
 {
 "n":120,
@@ -1078,8 +959,7 @@ window.ROSTER = [
 "sno":120,
 "dealer":"SIRI SAI ENTERPRISES",
 "name":"Perumali Ganapathi Rao",
-"village":"G TALLAVALASA",
-"vitara":false
+"village":"G TALLAVALASA"
 },
 {
 "n":121,
@@ -1087,8 +967,7 @@ window.ROSTER = [
 "sno":121,
 "dealer":"PANIGRAHY ELECTRICALS",
 "name":"Arun Kumar Panigrahi",
-"village":"BERHAMPUR",
-"vitara":false
+"village":"BERHAMPUR"
 },
 {
 "n":122,
@@ -1096,8 +975,7 @@ window.ROSTER = [
 "sno":122,
 "dealer":"PRASASTHA TRADERS",
 "name":"Prathi Pradeep",
-"village":"R.SUVANI",
-"vitara":false
+"village":"R.SUVANI"
 },
 {
 "n":123,
@@ -1105,8 +983,7 @@ window.ROSTER = [
 "sno":123,
 "dealer":"EAST INDIA MARKETING",
 "name":"Dilip Panigrahi",
-"village":"BERHAMPUR",
-"vitara":false
+"village":"BERHAMPUR"
 },
 {
 "n":124,
@@ -1114,8 +991,7 @@ window.ROSTER = [
 "sno":124,
 "dealer":"SAHU BORE WELL",
 "name":"Banabasi Sahu",
-"village":"POLASARA",
-"vitara":false
+"village":"POLASARA"
 },
 {
 "n":125,
@@ -1123,8 +999,7 @@ window.ROSTER = [
 "sno":125,
 "dealer":"JAGANNATH SANITARY AND PUMPS",
 "name":"UMANATH SAHOO",
-"village":"CHANDPUR",
-"vitara":false
+"village":"CHANDPUR"
 },
 {
 "n":126,
@@ -1132,8 +1007,7 @@ window.ROSTER = [
 "sno":126,
 "dealer":"BAMAN SANITARY",
 "name":"MANAS RANJAN MAHUNTA",
-"village":"KANDASAR",
-"vitara":false
+"village":"KANDASAR"
 },
 {
 "n":127,
@@ -1141,8 +1015,7 @@ window.ROSTER = [
 "sno":127,
 "dealer":"PRATIMA SAHU",
 "name":"SURESH CHANDRA SAHU",
-"village":"ANGUL",
-"vitara":false
+"village":"ANGUL"
 },
 {
 "n":128,
@@ -1150,8 +1023,7 @@ window.ROSTER = [
 "sno":128,
 "dealer":"TRINATH TRADE MART",
 "name":"TRINATH ROUTRAY",
-"village":"GALUPADA",
-"vitara":false
+"village":"GALUPADA"
 },
 {
 "n":129,
@@ -1159,8 +1031,7 @@ window.ROSTER = [
 "sno":129,
 "dealer":"SRI VENKATESHWARA ELECTRICAL",
 "name":"SHESHAGIRI",
-"village":"SINDHANUR",
-"vitara":false
+"village":"SINDHANUR"
 },
 {
 "n":130,
@@ -1168,8 +1039,7 @@ window.ROSTER = [
 "sno":130,
 "dealer":"DEVI ENTERPRISES",
 "name":"P.TARUN",
-"village":"MANVI",
-"vitara":false
+"village":"MANVI"
 },
 {
 "n":131,
@@ -1177,8 +1047,7 @@ window.ROSTER = [
 "sno":131,
 "dealer":"SRI RAGHAVENDRA H/W & PAINTS",
 "name":"MR.SUMAN",
-"village":"HASSAN",
-"vitara":false
+"village":"HASSAN"
 },
 {
 "n":132,
@@ -1186,8 +1055,7 @@ window.ROSTER = [
 "sno":132,
 "dealer":"THUSHARA ENTERPRISES",
 "name":"MR.MANOHAR",
-"village":"CHINTAMANI(VI)",
-"vitara":false
+"village":"CHINTAMANI(VI)"
 },
 {
 "n":133,
@@ -1195,8 +1063,7 @@ window.ROSTER = [
 "sno":133,
 "dealer":"MAHENDRA ELECTRICALS",
 "name":"Mahender Singh",
-"village":"WARANGAL",
-"vitara":false
+"village":"WARANGAL"
 },
 {
 "n":134,
@@ -1204,8 +1071,7 @@ window.ROSTER = [
 "sno":134,
 "dealer":"SRINIVASA ENG.&ELECTRICALS",
 "name":"Chidara Veeranna",
-"village":"THORRUR",
-"vitara":false
+"village":"THORRUR"
 },
 {
 "n":135,
@@ -1213,8 +1079,7 @@ window.ROSTER = [
 "sno":135,
 "dealer":"SAI GEETHA ENTERPRISES",
 "name":"Chudi Yugandhar Reddy",
-"village":"BHOOPALAPALLY",
-"vitara":false
+"village":"BHOOPALAPALLY"
 },
 {
 "n":136,
@@ -1222,8 +1087,7 @@ window.ROSTER = [
 "sno":136,
 "dealer":"ARADHANA ENTERPRISERS",
 "name":"Akula Dayakar",
-"village":"MAHADEVPUR",
-"vitara":false
+"village":"MAHADEVPUR"
 },
 {
 "n":137,
@@ -1231,8 +1095,7 @@ window.ROSTER = [
 "sno":137,
 "dealer":"SREE BALAJI ELECTRICALS",
 "name":"Chowdavarapu Sudhakar",
-"village":"MAHABUBABAD",
-"vitara":false
+"village":"MAHABUBABAD"
 },
 {
 "n":138,
@@ -1240,8 +1103,7 @@ window.ROSTER = [
 "sno":138,
 "dealer":"SUGUNA ELEC & GENERAL STORES",
 "name":"Pirishetty Ajay Kumar",
-"village":"MARIPEDA",
-"vitara":false
+"village":"MARIPEDA"
 },
 {
 "n":139,
@@ -1249,8 +1111,7 @@ window.ROSTER = [
 "sno":139,
 "dealer":"MARUTHI ENGINEERING & COMPANY",
 "name":"Mudthanapally Cheralu",
-"village":"PARKAL",
-"vitara":false
+"village":"PARKAL"
 },
 {
 "n":140,
@@ -1258,8 +1119,7 @@ window.ROSTER = [
 "sno":140,
 "dealer":"SRI REDDY AGENCIES & BOREWELLS",
 "name":"Vennepally Narshimha Swamy",
-"village":"MULUGU",
-"vitara":false
+"village":"MULUGU"
 },
 {
 "n":141,
@@ -1267,8 +1127,7 @@ window.ROSTER = [
 "sno":141,
 "dealer":"SRI ANJANEYA ELECTRICALS",
 "name":"Vallamkonda Ashok Kumar",
-"village":"JANGAON",
-"vitara":false
+"village":"JANGAON"
 },
 {
 "n":142,
@@ -1276,8 +1135,7 @@ window.ROSTER = [
 "sno":142,
 "dealer":"S.V.R. ENTERPRISES",
 "name":"Gandham Sathish",
-"village":"HANUMAKONDA",
-"vitara":false
+"village":"HANUMAKONDA"
 },
 {
 "n":143,
@@ -1285,8 +1143,7 @@ window.ROSTER = [
 "sno":143,
 "dealer":"LAXIMI GANAPATHI ENGG.&ELEC.",
 "name":"Kusuma Narashima Rao",
-"village":"WARANGAL",
-"vitara":false
+"village":"WARANGAL"
 },
 {
 "n":144,
@@ -1294,8 +1151,7 @@ window.ROSTER = [
 "sno":144,
 "dealer":"PARAMESHWARA ENTERPISES",
 "name":"Porandla Sathish",
-"village":"WARANGAL",
-"vitara":false
+"village":"WARANGAL"
 },
 {
 "n":145,
@@ -1303,8 +1159,7 @@ window.ROSTER = [
 "sno":145,
 "dealer":"SRI MAHESWARA ENGG.& ELEC.",
 "name":"Dasari Mallareddy",
-"village":"NARSAMPET",
-"vitara":false
+"village":"NARSAMPET"
 },
 {
 "n":146,
@@ -1312,8 +1167,7 @@ window.ROSTER = [
 "sno":146,
 "dealer":"SRI GANESH ENTERPRISES & ELECTRICAL",
 "name":"Shaganti Bheemudu",
-"village":"STATI ON GHANPUR",
-"vitara":false
+"village":"STATI ON GHANPUR"
 },
 {
 "n":147,
@@ -1321,8 +1175,7 @@ window.ROSTER = [
 "sno":147,
 "dealer":"SRI LAXMI NARSIMHA HARDWARE",
 "name":"RAMUNI RAVI",
-"village":"PARGI",
-"vitara":false
+"village":"PARGI"
 },
 {
 "n":148,
@@ -1330,8 +1183,7 @@ window.ROSTER = [
 "sno":148,
 "dealer":"KIRAN ENGINEERING CORPORATION",
 "name":"B.KIRAN KUMAR",
-"village":"MALL(V)",
-"vitara":false
+"village":"MALL(V)"
 },
 {
 "n":149,
@@ -1339,8 +1191,7 @@ window.ROSTER = [
 "sno":149,
 "dealer":"VIJAY TRADERS",
 "name":"SHIVA SRIRAM",
-"village":"ACHAMPET",
-"vitara":false
+"village":"ACHAMPET"
 },
 {
 "n":150,
@@ -1348,8 +1199,7 @@ window.ROSTER = [
 "sno":150,
 "dealer":"MADHAVI DRIPIRRIGATION PVC",
 "name":"RAMAKRISHNA",
-"village":"KOLLAPUR",
-"vitara":false
+"village":"KOLLAPUR"
 },
 {
 "n":151,
@@ -1357,8 +1207,7 @@ window.ROSTER = [
 "sno":151,
 "dealer":"SRI BALAJI IRON & CEMENT STORES",
 "name":"G. ADITYA",
-"village":"ACHAMPET",
-"vitara":false
+"village":"ACHAMPET"
 },
 {
 "n":152,
@@ -1366,8 +1215,7 @@ window.ROSTER = [
 "sno":152,
 "dealer":"SRI SRINIVASA ENTERPRISES",
 "name":"BADRINATH",
-"village":"JEDCHERLA",
-"vitara":false
+"village":"JEDCHERLA"
 },
 {
 "n":153,
@@ -1375,8 +1223,7 @@ window.ROSTER = [
 "sno":153,
 "dealer":"NEW AKASH ELECTRICALS & ENGINEERING",
 "name":"P. HITESH PATEL",
-"village":"NAGARKURNOOL",
-"vitara":false
+"village":"NAGARKURNOOL"
 },
 {
 "n":154,
@@ -1384,8 +1231,7 @@ window.ROSTER = [
 "sno":154,
 "dealer":"SRI PADMALAYA AGRO SERVICES",
 "name":"SRINIVAS REDDY",
-"village":"MAHABOOBNAGAR",
-"vitara":false
+"village":"MAHABOOBNAGAR"
 },
 {
 "n":155,
@@ -1393,8 +1239,7 @@ window.ROSTER = [
 "sno":155,
 "dealer":"RAGHURAM ELECTRICALS,MOTOR'S &",
 "name":"B. RAGHURAM REDDY",
-"village":"MOMINPET",
-"vitara":false
+"village":"MOMINPET"
 },
 {
 "n":156,
@@ -1402,8 +1247,7 @@ window.ROSTER = [
 "sno":156,
 "dealer":"VENKATESHWARA DRILLERS",
 "name":"G. SATHYANARAYANA REDDY",
-"village":"CHEVELLA",
-"vitara":false
+"village":"CHEVELLA"
 },
 {
 "n":157,
@@ -1411,8 +1255,7 @@ window.ROSTER = [
 "sno":157,
 "dealer":"B.ESHWARAPPPA PVC PIPE AND",
 "name":"B. RAJESH KUMAR",
-"village":"VIKARABAD",
-"vitara":false
+"village":"VIKARABAD"
 },
 {
 "n":158,
@@ -1420,8 +1263,7 @@ window.ROSTER = [
 "sno":158,
 "dealer":"SAI ENTERPRISES",
 "name":"G. MAHIPAL REDDY",
-"village":"KANDUKUR",
-"vitara":false
+"village":"KANDUKUR"
 },
 {
 "n":159,
@@ -1429,8 +1271,7 @@ window.ROSTER = [
 "sno":159,
 "dealer":"SRI SAI ROCK TOOLS",
 "name":"J. RAMESH",
-"village":"KUKATPALLY",
-"vitara":false
+"village":"KUKATPALLY"
 },
 {
 "n":160,
@@ -1438,8 +1279,7 @@ window.ROSTER = [
 "sno":160,
 "dealer":"SANTHOSH MARKETING",
 "name":"D. SRINIVAS",
-"village":"CHOUTUPPAL",
-"vitara":false
+"village":"CHOUTUPPAL"
 },
 {
 "n":161,
@@ -1447,8 +1287,7 @@ window.ROSTER = [
 "sno":161,
 "dealer":"VINAYAK TRADERS",
 "name":"K. SURESH",
-"village":"RANIGUNJ",
-"vitara":false
+"village":"RANIGUNJ"
 },
 {
 "n":162,
@@ -1456,8 +1295,7 @@ window.ROSTER = [
 "sno":162,
 "dealer":"VED ELECTRICALS",
 "name":"ABHISHEK MAHON",
-"village":"SECUNDERABAD",
-"vitara":false
+"village":"SECUNDERABAD"
 },
 {
 "n":163,
@@ -1465,8 +1303,7 @@ window.ROSTER = [
 "sno":163,
 "dealer":"SRI GANESHA MARKETING",
 "name":"RAMAKRISHNA",
-"village":"RANIGUNJ",
-"vitara":false
+"village":"RANIGUNJ"
 },
 {
 "n":164,
@@ -1474,8 +1311,7 @@ window.ROSTER = [
 "sno":164,
 "dealer":"PATEL'S TRADER",
 "name":"SHAIK AHMED",
-"village":"FATHENAGAR ROAD",
-"vitara":false
+"village":"FATHENAGAR ROAD"
 },
 {
 "n":165,
@@ -1483,8 +1319,7 @@ window.ROSTER = [
 "sno":165,
 "dealer":"TIRUPATI ENTERPRISES",
 "name":"VIJAY SINGH PATWARI",
-"village":"MALLAPUR",
-"vitara":false
+"village":"MALLAPUR"
 },
 {
 "n":166,
@@ -1492,8 +1327,7 @@ window.ROSTER = [
 "sno":166,
 "dealer":"OM SREE SAI DEEP WEL PUMPS",
 "name":"S. SANDEEP KUMAR",
-"village":"BALAJINAGAR",
-"vitara":false
+"village":"BALAJINAGAR"
 },
 {
 "n":167,
@@ -1501,8 +1335,7 @@ window.ROSTER = [
 "sno":167,
 "dealer":"SRI BHARGAVI MARKETING",
 "name":"BAYYA LINGARAJU",
-"village":"BANSILALPET",
-"vitara":false
+"village":"BANSILALPET"
 },
 {
 "n":168,
@@ -1510,8 +1343,7 @@ window.ROSTER = [
 "sno":168,
 "dealer":"SANITARY NEEDS & PVC PIPE FITTINGS",
 "name":"IRFAN BIN",
-"village":"SHAMSHABAD",
-"vitara":false
+"village":"SHAMSHABAD"
 },
 {
 "n":169,
@@ -1519,8 +1351,7 @@ window.ROSTER = [
 "sno":169,
 "dealer":"LAXMI SHIVA DISTRIBUTORS",
 "name":"SHAIK RAFI",
-"village":"KARIMNAGAR",
-"vitara":false
+"village":"KARIMNAGAR"
 },
 {
 "n":170,
@@ -1528,8 +1359,7 @@ window.ROSTER = [
 "sno":170,
 "dealer":"RP ENTERPRISES",
 "name":"PATHRI RAMESH",
-"village":"RAMAGUNDAM",
-"vitara":false
+"village":"RAMAGUNDAM"
 },
 {
 "n":171,
@@ -1537,8 +1367,7 @@ window.ROSTER = [
 "sno":171,
 "dealer":"SREE RAJA RAJESHWARA AGENCIES",
 "name":"BANDARI RAJANNA",
-"village":"MANCHERIAL",
-"vitara":false
+"village":"MANCHERIAL"
 },
 {
 "n":172,
@@ -1546,8 +1375,7 @@ window.ROSTER = [
 "sno":172,
 "dealer":"RAGI LAXMAIAH & CO.,",
 "name":"RAGI AMARNATH",
-"village":"KARIMNAGAR",
-"vitara":false
+"village":"KARIMNAGAR"
 },
 {
 "n":173,
@@ -1555,8 +1383,7 @@ window.ROSTER = [
 "sno":173,
 "dealer":"SATYANARAYANA AND COMPANY",
 "name":"M.MAHENDAR",
-"village":"JAMMIKUNTA",
-"vitara":false
+"village":"JAMMIKUNTA"
 },
 {
 "n":174,
@@ -1564,8 +1391,7 @@ window.ROSTER = [
 "sno":174,
 "dealer":"LADDA SANITATIONS",
 "name":"BHARATH KUMAR",
-"village":"MANCHERIAL",
-"vitara":false
+"village":"MANCHERIAL"
 },
 {
 "n":175,
@@ -1573,8 +1399,7 @@ window.ROSTER = [
 "sno":175,
 "dealer":"BHAVANI SANITARY",
 "name":"RAMESH KUMAR CHOUDHARY",
-"village":"CHANDA NAGAR",
-"vitara":false
+"village":"CHANDA NAGAR"
 },
 {
 "n":176,
@@ -1582,8 +1407,7 @@ window.ROSTER = [
 "sno":176,
 "dealer":"SHARATH ENGINEERING",
 "name":"SHARATH.K",
-"village":"JAGTIAL",
-"vitara":false
+"village":"JAGTIAL"
 },
 {
 "n":177,
@@ -1591,8 +1415,7 @@ window.ROSTER = [
 "sno":177,
 "dealer":"SAGAR ENGINEERING & ELEC.,",
 "name":"SRAVAN KUMAR",
-"village":"HUZURABAD",
-"vitara":false
+"village":"HUZURABAD"
 },
 {
 "n":178,
@@ -1600,8 +1423,7 @@ window.ROSTER = [
 "sno":178,
 "dealer":"LAXMI AGENCIES",
 "name":"REDDIGATI VINOD REDDY",
-"village":"SANGA REDDY",
-"vitara":false
+"village":"SANGA REDDY"
 },
 {
 "n":179,
@@ -1609,8 +1431,7 @@ window.ROSTER = [
 "sno":179,
 "dealer":"HANUMAN ENTERPRISES",
 "name":"MURALI MOHAN REDDY",
-"village":"MEDIPALLY",
-"vitara":false
+"village":"MEDIPALLY"
 },
 {
 "n":180,
@@ -1618,8 +1439,7 @@ window.ROSTER = [
 "sno":180,
 "dealer":"R D ENTERPSRISES",
 "name":"NIRAV PARIMAL SHAH",
-"village":"RANIGUNJ",
-"vitara":false
+"village":"RANIGUNJ"
 },
 {
 "n":181,
@@ -1627,8 +1447,7 @@ window.ROSTER = [
 "sno":181,
 "dealer":"JAI BALAJI CERAMICS",
 "name":"RAJ KISHORE AGARWAL",
-"village":"HYDERABAD",
-"vitara":false
+"village":"HYDERABAD"
 },
 {
 "n":182,
@@ -1636,8 +1455,7 @@ window.ROSTER = [
 "sno":182,
 "dealer":"SRI BALAJI ELECTRICAL & CYCLE STORE",
 "name":"M. SAI KIRAN",
-"village":"DUBBAK",
-"vitara":false
+"village":"DUBBAK"
 },
 {
 "n":183,
@@ -1645,8 +1463,7 @@ window.ROSTER = [
 "sno":183,
 "dealer":"LAXMI H/W & CEMENT MERCHANT",
 "name":"VIGNESHWAR",
-"village":"KOUTALA",
-"vitara":false
+"village":"KOUTALA"
 },
 {
 "n":184,
@@ -1654,8 +1471,7 @@ window.ROSTER = [
 "sno":184,
 "dealer":"SRI VASAVI MARKETING AGENCIES",
 "name":"EMMADI JAYA KUMAR",
-"village":"BODUPPAL",
-"vitara":false
+"village":"BODUPPAL"
 },
 {
 "n":185,
@@ -1663,8 +1479,7 @@ window.ROSTER = [
 "sno":185,
 "dealer":"VENKATARAMANA PLYWOOD AND SANITARY",
 "name":"M.VENKATESHAM",
-"village":"JOGIPET",
-"vitara":false
+"village":"JOGIPET"
 },
 {
 "n":186,
@@ -1672,8 +1487,7 @@ window.ROSTER = [
 "sno":186,
 "dealer":"SRI KRISHNA ENGINEERING",
 "name":"P.PRAKASH REDDY",
-"village":"SHADNAGAR",
-"vitara":false
+"village":"SHADNAGAR"
 },
 {
 "n":187,
@@ -1681,8 +1495,7 @@ window.ROSTER = [
 "sno":187,
 "dealer":"JAI LAXMI TRADERS",
 "name":"RAMESH CHOUDHARY",
-"village":"RAMACHANDRAPURAM",
-"vitara":false
+"village":"RAMACHANDRAPURAM"
 },
 {
 "n":188,
@@ -1690,8 +1503,7 @@ window.ROSTER = [
 "sno":188,
 "dealer":"SURAJ ELECTRICALS",
 "name":"Mangilial Choudhary",
-"village":"VISAKHAPATNAM",
-"vitara":false
+"village":"VISAKHAPATNAM"
 },
 {
 "n":189,
@@ -1699,8 +1511,7 @@ window.ROSTER = [
 "sno":189,
 "dealer":"MAMATA TRADERS",
 "name":"BHOLARAM CHOUDHARY",
-"village":"PATANCHERU",
-"vitara":false
+"village":"PATANCHERU"
 },
 {
 "n":190,
@@ -1708,8 +1519,7 @@ window.ROSTER = [
 "sno":190,
 "dealer":"LAXMI ENGINEERING COMPANY",
 "name":"K.RAJESHWAR",
-"village":"NANDIPET",
-"vitara":false
+"village":"NANDIPET"
 },
 {
 "n":191,
@@ -1717,8 +1527,7 @@ window.ROSTER = [
 "sno":191,
 "dealer":"GRK TRADERS",
 "name":"BHARTH",
-"village":"KULABGOOR",
-"vitara":false
+"village":"KULABGOOR"
 },
 {
 "n":192,
@@ -1726,8 +1535,7 @@ window.ROSTER = [
 "sno":192,
 "dealer":"POOJA ELECTRICALS & HARDWARE",
 "name":"SESHARAM PRAJAPAT",
-"village":"PARGI",
-"vitara":false
+"village":"PARGI"
 },
 {
 "n":193,
@@ -1735,8 +1543,7 @@ window.ROSTER = [
 "sno":193,
 "dealer":"SHREE NIRMALA TRADERS",
 "name":"ROHITH CHOUDHARY",
-"village":"MANIKONDA",
-"vitara":false
+"village":"MANIKONDA"
 },
 {
 "n":194,
@@ -1744,8 +1551,7 @@ window.ROSTER = [
 "sno":194,
 "dealer":"SRI SIDDI VINAYAKA HARDWARE",
 "name":"NARENDAR GOUD",
-"village":"DOULTHABAD",
-"vitara":false
+"village":"DOULTHABAD"
 },
 {
 "n":195,
@@ -1753,8 +1559,7 @@ window.ROSTER = [
 "sno":195,
 "dealer":"SANDHYA ENTERPRISES",
 "name":"CHILUVERU VINAY",
-"village":"HYDERABAD",
-"vitara":false
+"village":"HYDERABAD"
 },
 {
 "n":196,
@@ -1762,8 +1567,7 @@ window.ROSTER = [
 "sno":196,
 "dealer":"KARNATAKA ENTERPRISES",
 "name":"ANANDH KOTARKI",
-"village":"BIDAR",
-"vitara":false
+"village":"BIDAR"
 },
 {
 "n":197,
@@ -1771,8 +1575,7 @@ window.ROSTER = [
 "sno":197,
 "dealer":"MANJUNATHA ELECTRICAL",
 "name":"MADANLAL BORANA",
-"village":"TUMAKURU",
-"vitara":false
+"village":"TUMAKURU"
 },
 {
 "n":198,
@@ -1780,8 +1583,7 @@ window.ROSTER = [
 "sno":198,
 "dealer":"SRI VENKATA RAMANA ENTERPRISES",
 "name":"K.VENKATA RAMANA",
-"village":"ASIFABAD",
-"vitara":false
+"village":"ASIFABAD"
 },
 {
 "n":199,
@@ -1789,8 +1591,7 @@ window.ROSTER = [
 "sno":199,
 "dealer":"MANISH WIRES & CABLES",
 "name":"MANISH SHARMA",
-"village":"CHICKPET",
-"vitara":false
+"village":"CHICKPET"
 },
 {
 "n":200,
@@ -1798,8 +1599,7 @@ window.ROSTER = [
 "sno":200,
 "dealer":"KMP TRADING",
 "name":"MOHAN KUMAR",
-"village":"DAKSHINA KANNADA",
-"vitara":false
+"village":"DAKSHINA KANNADA"
 },
 {
 "n":201,
@@ -1807,8 +1607,7 @@ window.ROSTER = [
 "sno":201,
 "dealer":"SRI MANJUNATHA ELECTRICAL",
 "name":"KAILASH BORANA",
-"village":"TUMAKURU",
-"vitara":false
+"village":"TUMAKURU"
 },
 {
 "n":202,
@@ -1816,8 +1615,7 @@ window.ROSTER = [
 "sno":202,
 "dealer":"DHANYASHREE ENTERPRISES",
 "name":"MALIKARJUNA M",
-"village":"VIJAYAPURA",
-"vitara":false
+"village":"VIJAYAPURA"
 },
 {
 "n":203,
@@ -1825,8 +1623,7 @@ window.ROSTER = [
 "sno":203,
 "dealer":"PRIYANSH DISTRIBUTOR",
 "name":"KAILASH CHOUDHARY",
-"village":"HASSAN",
-"vitara":false
+"village":"HASSAN"
 },
 {
 "n":204,
@@ -1834,8 +1631,7 @@ window.ROSTER = [
 "sno":204,
 "dealer":"SRI RENUKAMBA TRADERS",
 "name":"DEEPU C N",
-"village":"CHANNARAYAPATNA",
-"vitara":false
+"village":"CHANNARAYAPATNA"
 },
 {
 "n":205,
@@ -1843,8 +1639,7 @@ window.ROSTER = [
 "sno":207,
 "dealer":"SRI LAKSHMI VENKATESWARA ELECTRICAL",
 "name":"ARAVETI HARI KUMAR",
-"village":"RAYACHOTY",
-"vitara":false
+"village":"RAYACHOTY"
 },
 {
 "n":206,
@@ -1852,8 +1647,7 @@ window.ROSTER = [
 "sno":208,
 "dealer":"SRI LAKSHMI AGENCIES",
 "name":"SUNDU CHANDRA SEKHAR",
-"village":"PULIVENDULA",
-"vitara":false
+"village":"PULIVENDULA"
 },
 {
 "n":207,
@@ -1861,8 +1655,7 @@ window.ROSTER = [
 "sno":209,
 "dealer":"VARALAXMI TRADING COMPANY",
 "name":"KUMAVATRUPARAM",
-"village":"BONGLOOR",
-"vitara":false
+"village":"BONGLOOR"
 },
 {
 "n":208,
@@ -1870,8 +1663,7 @@ window.ROSTER = [
 "sno":210,
 "dealer":"SRI LAKSHMI CHETANA ELECTRICAL",
 "name":"KATARU SURESH KUMAR",
-"village":"Kadapa",
-"vitara":false
+"village":"Kadapa"
 },
 {
 "n":209,
@@ -1879,8 +1671,7 @@ window.ROSTER = [
 "sno":211,
 "dealer":"BOKARIA ENTERPRISES",
 "name":"Rohit Bokaria",
-"village":"JEYPORE",
-"vitara":false
+"village":"JEYPORE"
 },
 {
 "n":210,
@@ -1888,8 +1679,7 @@ window.ROSTER = [
 "sno":212,
 "dealer":"SHIV SHANKAR TRADERS",
 "name":"V Sunil Kumar",
-"village":"HADDUBHANGI",
-"vitara":false
+"village":"HADDUBHANGI"
 },
 {
 "n":211,
@@ -1897,8 +1687,7 @@ window.ROSTER = [
 "sno":1,
 "dealer":"MAHESH ELECTRICALS",
 "name":"RAGI MAHESH",
-"village":"ARVAPALLY",
-"vitara":false
+"village":"ARVAPALLY"
 },
 {
 "n":212,
@@ -1906,8 +1695,7 @@ window.ROSTER = [
 "sno":2,
 "dealer":"VIGNESHWARA AGENCIES",
 "name":"AMANCHI RAJENDRA PRASAD",
-"village":"SURYAPET",
-"vitara":false
+"village":"SURYAPET"
 },
 {
 "n":213,
@@ -1915,8 +1703,7 @@ window.ROSTER = [
 "sno":3,
 "dealer":"VENKATESHWARA TRADERS",
 "name":"MANDA HARSHITH REDDY",
-"village":"DINDI",
-"vitara":false
+"village":"DINDI"
 },
 {
 "n":214,
@@ -1924,8 +1711,7 @@ window.ROSTER = [
 "sno":4,
 "dealer":"SHRI SAI LAKSHMI AGENCIES",
 "name":"BIKKUMALLA SHASHI KUMAR",
-"village":"NALGONDA",
-"vitara":false
+"village":"NALGONDA"
 },
 {
 "n":215,
@@ -1933,8 +1719,7 @@ window.ROSTER = [
 "sno":5,
 "dealer":"SRI SAI BABA ENG & ELECTRICALS",
 "name":"BANDARU GNANESHWAR",
-"village":"MIRYALAGUDA",
-"vitara":false
+"village":"MIRYALAGUDA"
 },
 {
 "n":216,
@@ -1942,8 +1727,7 @@ window.ROSTER = [
 "sno":6,
 "dealer":"SRI RAMA ELECTRICALS",
 "name":"BHUPATHI NARESH",
-"village":"NAKREKAL",
-"vitara":false
+"village":"NAKREKAL"
 },
 {
 "n":217,
@@ -1951,8 +1735,7 @@ window.ROSTER = [
 "sno":7,
 "dealer":"INDER ELECTRICAL",
 "name":"MAYANK GUPTA",
-"village":"TROOP BAZAR",
-"vitara":false
+"village":"TROOP BAZAR"
 },
 {
 "n":218,
@@ -1960,8 +1743,7 @@ window.ROSTER = [
 "sno":8,
 "dealer":"TIRUPATHI ELECTRICALS",
 "name":"ANNOP AGARWAL",
-"village":"TROOP BAZAR",
-"vitara":false
+"village":"TROOP BAZAR"
 },
 {
 "n":219,
@@ -1969,8 +1751,7 @@ window.ROSTER = [
 "sno":9,
 "dealer":"SAI GANAPATI ENTERPRISES",
 "name":"D.PAVAN KALYAN",
-"village":"BANDLAGUDA JAGIR",
-"vitara":false
+"village":"BANDLAGUDA JAGIR"
 },
 {
 "n":220,
@@ -1978,8 +1759,7 @@ window.ROSTER = [
 "sno":10,
 "dealer":"ENARAYAN ELEX INDIA PRIVATE LIMITED",
 "name":"CHANDRASEKHAR TIBREWALA",
-"village":"SECUNDERABAD",
-"vitara":false
+"village":"SECUNDERABAD"
 },
 {
 "n":221,
@@ -1987,8 +1767,7 @@ window.ROSTER = [
 "sno":11,
 "dealer":"BALAJI TRADING CO",
 "name":"BHAWRALAL CHOUDHARY",
-"village":"NAGOLE",
-"vitara":false
+"village":"NAGOLE"
 },
 {
 "n":222,
@@ -1996,8 +1775,7 @@ window.ROSTER = [
 "sno":12,
 "dealer":"BALAJI TRADING CO",
 "name":"VISHAL CHOUDHARY",
-"village":"NAGOLE",
-"vitara":false
+"village":"NAGOLE"
 },
 {
 "n":223,
@@ -2005,8 +1783,7 @@ window.ROSTER = [
 "sno":13,
 "dealer":"GIRIDHAR MARKETERS",
 "name":"MR.SRINIVAS",
-"village":"KARIMNAGAR",
-"vitara":false
+"village":"KARIMNAGAR"
 },
 {
 "n":224,
@@ -2014,8 +1791,7 @@ window.ROSTER = [
 "sno":14,
 "dealer":"GIRIDHAR MARKETERS",
 "name":"PRABHAKAR",
-"village":"KARIMNAGAR",
-"vitara":false
+"village":"KARIMNAGAR"
 },
 {
 "n":225,
@@ -2023,8 +1799,7 @@ window.ROSTER = [
 "sno":15,
 "dealer":"SUREFIT ADHESIVES AND CHEMICALS",
 "name":"SHASHANK",
-"village":"HYDERABAD",
-"vitara":false
+"village":"HYDERABAD"
 },
 {
 "n":226,
@@ -2032,8 +1807,7 @@ window.ROSTER = [
 "sno":16,
 "dealer":"MANIKANTA ENTERPRISES",
 "name":"M.RAJESH",
-"village":"Dichpally",
-"vitara":false
+"village":"Dichpally"
 },
 {
 "n":227,
@@ -2041,8 +1815,7 @@ window.ROSTER = [
 "sno":17,
 "dealer":"TULSI MARKETING",
 "name":"GOVINDKUMAR CHOUDHARY",
-"village":"JEEDIMETLA",
-"vitara":false
+"village":"JEEDIMETLA"
 },
 {
 "n":228,
@@ -2050,8 +1823,7 @@ window.ROSTER = [
 "sno":18,
 "dealer":"TULSI MARKETING",
 "name":"NARESH CHOUDHARY",
-"village":"JEEDIMETLA",
-"vitara":false
+"village":"JEEDIMETLA"
 },
 {
 "n":229,
@@ -2059,8 +1831,7 @@ window.ROSTER = [
 "sno":19,
 "dealer":"SHUBHAM ENTERPRISES",
 "name":"PRIYESH DINESH GHEEWALA",
-"village":"HYDERBASTI",
-"vitara":false
+"village":"HYDERBASTI"
 },
 {
 "n":230,
@@ -2068,8 +1839,7 @@ window.ROSTER = [
 "sno":20,
 "dealer":"SHUBHAM ENTERPRISES",
 "name":"VIRAL GHEEWALA",
-"village":"HYDERBASTI",
-"vitara":false
+"village":"HYDERBASTI"
 },
 {
 "n":231,
@@ -2077,8 +1847,7 @@ window.ROSTER = [
 "sno":21,
 "dealer":"MANGALDEEP MARKETING",
 "name":"LALITH CHOUDHARY",
-"village":"Hayatnagar",
-"vitara":false
+"village":"Hayatnagar"
 },
 {
 "n":232,
@@ -2086,8 +1855,7 @@ window.ROSTER = [
 "sno":22,
 "dealer":"VISHNU TRADING COMPANY",
 "name":"SURESH KUMAR VISHNOI",
-"village":"RANIGUNJ",
-"vitara":false
+"village":"RANIGUNJ"
 },
 {
 "n":233,
@@ -2095,8 +1863,7 @@ window.ROSTER = [
 "sno":23,
 "dealer":"LAKSHMI AGENCIES",
 "name":"LAXMI VINAY KUMAR",
-"village":"JAGTIAL",
-"vitara":false
+"village":"JAGTIAL"
 },
 {
 "n":234,
@@ -2104,8 +1871,7 @@ window.ROSTER = [
 "sno":24,
 "dealer":"LAKSHMI AGENCIES",
 "name":"KRISHNA",
-"village":"JAGTIAL",
-"vitara":false
+"village":"JAGTIAL"
 },
 {
 "n":235,
@@ -2113,8 +1879,7 @@ window.ROSTER = [
 "sno":25,
 "dealer":"PROMISE MARKETING SHADNAGAR",
 "name":"FARDEEN HUSSAIN SAEEM",
-"village":"SHADNAGAR",
-"vitara":false
+"village":"SHADNAGAR"
 },
 {
 "n":236,
@@ -2122,8 +1887,7 @@ window.ROSTER = [
 "sno":26,
 "dealer":"TELANGANA DISTRIBUTOR",
 "name":"LIFTEKHAR AHMED",
-"village":"Nirmal",
-"vitara":false
+"village":"Nirmal"
 },
 {
 "n":237,
@@ -2131,8 +1895,7 @@ window.ROSTER = [
 "sno":27,
 "dealer":"MANIDWEEPA ENTERPRISES",
 "name":"S.BALAJI",
-"village":"KARIMNAGAR",
-"vitara":false
+"village":"KARIMNAGAR"
 },
 {
 "n":238,
@@ -2140,8 +1903,7 @@ window.ROSTER = [
 "sno":28,
 "dealer":"MANIDWEEPA ENTERPRISES",
 "name":"AVANEESH",
-"village":"KARIMNAGAR",
-"vitara":false
+"village":"KARIMNAGAR"
 },
 {
 "n":239,
@@ -2149,8 +1911,7 @@ window.ROSTER = [
 "sno":29,
 "dealer":"PARDHU MARKETING",
 "name":"DANUNJAY REDDY",
-"village":"TIRUPATI",
-"vitara":false
+"village":"TIRUPATI"
 },
 {
 "n":240,
@@ -2158,8 +1919,7 @@ window.ROSTER = [
 "sno":30,
 "dealer":"SRI VENKATA RAMANA TRADERS",
 "name":"M.RAGHU RAMREDDY",
-"village":"VEDAYAPALEM",
-"vitara":false
+"village":"VEDAYAPALEM"
 },
 {
 "n":241,
@@ -2167,8 +1927,7 @@ window.ROSTER = [
 "sno":31,
 "dealer":"SRI LAKSHMI VENKATESWAR PIPE TRADER",
 "name":"T.VENKATESWARLU",
-"village":"NELLORE",
-"vitara":false
+"village":"NELLORE"
 },
 {
 "n":242,
@@ -2176,8 +1935,7 @@ window.ROSTER = [
 "sno":32,
 "dealer":"MADHAVI ENTERPRISES",
 "name":"NIRANJAN",
-"village":"KHAMMAM",
-"vitara":false
+"village":"KHAMMAM"
 },
 {
 "n":243,
@@ -2185,8 +1943,7 @@ window.ROSTER = [
 "sno":33,
 "dealer":"MAHADEV DISTRIBUTORS",
 "name":"BHOLARAM",
-"village":"AMALAPURAM",
-"vitara":false
+"village":"AMALAPURAM"
 },
 {
 "n":244,
@@ -2194,8 +1951,7 @@ window.ROSTER = [
 "sno":34,
 "dealer":"MAHADEV DISTRIBUTORS",
 "name":"JEYA RAM",
-"village":"AMALAPURAM",
-"vitara":false
+"village":"AMALAPURAM"
 },
 {
 "n":245,
@@ -2203,8 +1959,7 @@ window.ROSTER = [
 "sno":35,
 "dealer":"SWATHI MARKETING",
 "name":"VIJAY KRISHNA AGARWAL",
-"village":"GUNTUR",
-"vitara":false
+"village":"GUNTUR"
 },
 {
 "n":246,
@@ -2212,8 +1967,7 @@ window.ROSTER = [
 "sno":36,
 "dealer":"VRT DISTRIBUTORS",
 "name":"V.RAVITEJA",
-"village":"MANDAPETA",
-"vitara":false
+"village":"MANDAPETA"
 },
 {
 "n":247,
@@ -2221,8 +1975,7 @@ window.ROSTER = [
 "sno":37,
 "dealer":"SRI VENKATESWARA TRADERS",
 "name":"REGALLA JAYABALA REDDY",
-"village":"VISSANNAPET",
-"vitara":false
+"village":"VISSANNAPET"
 },
 {
 "n":248,
@@ -2230,8 +1983,7 @@ window.ROSTER = [
 "sno":38,
 "dealer":"SAMBASHIVA ENGG & ELECTRICALS",
 "name":"RAKESH",
-"village":"YELLANDU",
-"vitara":false
+"village":"YELLANDU"
 },
 {
 "n":249,
@@ -2239,8 +1991,7 @@ window.ROSTER = [
 "sno":39,
 "dealer":"RAGHU ELECTRICALS ELECTRONICS",
 "name":"SATYANARANA",
-"village":"WYRA",
-"vitara":false
+"village":"WYRA"
 },
 {
 "n":250,
@@ -2248,8 +1999,7 @@ window.ROSTER = [
 "sno":40,
 "dealer":"SRI SURYA ENGINEERING AGENCIES",
 "name":"UMA MAHESWARARAO",
-"village":"BHADRACHALAM",
-"vitara":false
+"village":"BHADRACHALAM"
 },
 {
 "n":251,
@@ -2257,8 +2007,7 @@ window.ROSTER = [
 "sno":41,
 "dealer":"SATEESH ELECTRICALS & ENGINEERING",
 "name":"SATEESH",
-"village":"YELLANDU",
-"vitara":false
+"village":"YELLANDU"
 },
 {
 "n":252,
@@ -2266,8 +2015,7 @@ window.ROSTER = [
 "sno":42,
 "dealer":"NAVASAI AGENCIES",
 "name":"RAMA KRISHNA",
-"village":"NEWPALONCHA",
-"vitara":false
+"village":"NEWPALONCHA"
 },
 {
 "n":253,
@@ -2275,8 +2023,7 @@ window.ROSTER = [
 "sno":43,
 "dealer":"NAIDU PIPE CENTRE (BRANCH)",
 "name":"Pogiri Sankara Rao",
-"village":"VIZIANAGARAM",
-"vitara":false
+"village":"VIZIANAGARAM"
 },
 {
 "n":254,
@@ -2284,8 +2031,7 @@ window.ROSTER = [
 "sno":44,
 "dealer":"NAIDU PVC CENTRE",
 "name":"Pogiri Narasinga Rao",
-"village":"VISAKHAPATNAM",
-"vitara":false
+"village":"VISAKHAPATNAM"
 },
 {
 "n":255,
@@ -2293,8 +2039,7 @@ window.ROSTER = [
 "sno":45,
 "dealer":"SAI BALAJI MARKETING",
 "name":"Nagulu Rajesh",
-"village":"MADDILAPAL",
-"vitara":false
+"village":"MADDILAPAL"
 },
 {
 "n":256,
@@ -2302,8 +2047,7 @@ window.ROSTER = [
 "sno":46,
 "dealer":"NEELKAMAL ELECTRICALS",
 "name":"Mahendar Choudhary",
-"village":"GAJUWAKA",
-"vitara":false
+"village":"GAJUWAKA"
 },
 {
 "n":257,
@@ -2311,8 +2055,7 @@ window.ROSTER = [
 "sno":47,
 "dealer":"SREE LAKSHMI GANAPATHI ENTERPRISES",
 "name":"Sunkari Saikrishna",
-"village":"CHEEPURUPALLI",
-"vitara":false
+"village":"CHEEPURUPALLI"
 },
 {
 "n":258,
@@ -2320,8 +2063,7 @@ window.ROSTER = [
 "sno":48,
 "dealer":"SRI RAM ENTERPRISES",
 "name":"Kubireddi Srinu",
-"village":"VIZIANAGARAM",
-"vitara":false
+"village":"VIZIANAGARAM"
 },
 {
 "n":259,
@@ -2329,8 +2071,7 @@ window.ROSTER = [
 "sno":49,
 "dealer":"SIRI ENGINEERING COMPANY",
 "name":"Gonapa Appala Naidu",
-"village":"SRIKAKULAM",
-"vitara":false
+"village":"SRIKAKULAM"
 },
 {
 "n":260,
@@ -2338,8 +2079,7 @@ window.ROSTER = [
 "sno":50,
 "dealer":"SIRI ENGINEERING COMPANY",
 "name":"Ramanadham Srinivasa Rao",
-"village":"SRIKAKULAM",
-"vitara":false
+"village":"SRIKAKULAM"
 },
 {
 "n":261,
@@ -2347,8 +2087,7 @@ window.ROSTER = [
 "sno":51,
 "dealer":"NATIONAL ENTERPRISES",
 "name":"Natha RamChoudhary",
-"village":"VISAKHAPATNAM",
-"vitara":false
+"village":"VISAKHAPATNAM"
 },
 {
 "n":262,
@@ -2356,8 +2095,7 @@ window.ROSTER = [
 "sno":52,
 "dealer":"SRI SUNLIGHT ENTERPRISES",
 "name":"Jodharam Choudhary",
-"village":"RAJAM",
-"vitara":false
+"village":"RAJAM"
 },
 {
 "n":263,
@@ -2365,8 +2103,7 @@ window.ROSTER = [
 "sno":53,
 "dealer":"SRI SATYADEVA MARKETING AGENCY",
 "name":"Kandregula Satya Sai Krishna",
-"village":"MARRIPALEM",
-"vitara":false
+"village":"MARRIPALEM"
 },
 {
 "n":264,
@@ -2374,8 +2111,7 @@ window.ROSTER = [
 "sno":54,
 "dealer":"DWARAKAMAI AGENCIES",
 "name":"Karnati Venkata Sri Krishna Murthy",
-"village":"VISAKHAPATNAM",
-"vitara":false
+"village":"VISAKHAPATNAM"
 },
 {
 "n":265,
@@ -2383,8 +2119,7 @@ window.ROSTER = [
 "sno":55,
 "dealer":"SRI SATYANARAYANA TRADERS",
 "name":"Varanasi Tirumala Rao",
-"village":"NARASANNAPETA",
-"vitara":false
+"village":"NARASANNAPETA"
 },
 {
 "n":266,
@@ -2392,8 +2127,7 @@ window.ROSTER = [
 "sno":56,
 "dealer":"SAI HARSHA ENTERPRISES",
 "name":"Pabbati Sreekanth",
-"village":"VISAKHAPATNAM",
-"vitara":false
+"village":"VISAKHAPATNAM"
 },
 {
 "n":267,
@@ -2401,8 +2135,7 @@ window.ROSTER = [
 "sno":57,
 "dealer":"NATIONAL ELECTRICALPLUMBING&SANITAR",
 "name":"Khumaram Choudhry",
-"village":"VISAKHAPATNAM",
-"vitara":false
+"village":"VISAKHAPATNAM"
 },
 {
 "n":268,
@@ -2410,8 +2143,7 @@ window.ROSTER = [
 "sno":58,
 "dealer":"MARUTHI AGENCIES",
 "name":"Soparam Choudhary",
-"village":"MADDILAPALEM",
-"vitara":false
+"village":"MADDILAPALEM"
 },
 {
 "n":269,
@@ -2419,8 +2151,7 @@ window.ROSTER = [
 "sno":59,
 "dealer":"SRI NAVADURGA IRON SUPPLIERS",
 "name":"Penta Raj Kumar",
-"village":"PALASA",
-"vitara":false
+"village":"PALASA"
 },
 {
 "n":270,
@@ -2428,8 +2159,7 @@ window.ROSTER = [
 "sno":60,
 "dealer":"SRI NAVADURGA IRON SUPPLIERS",
 "name":"Penta Tirumala Rao",
-"village":"PALASA",
-"vitara":false
+"village":"PALASA"
 },
 {
 "n":271,
@@ -2437,8 +2167,7 @@ window.ROSTER = [
 "sno":61,
 "dealer":"SURAJ ELECTRICALS",
 "name":"Mangilial Choudhary",
-"village":"VISAKHAPATNAM",
-"vitara":false
+"village":"VISAKHAPATNAM"
 },
 {
 "n":272,
@@ -2446,8 +2175,7 @@ window.ROSTER = [
 "sno":62,
 "dealer":"AASHAPURA ENTERPRISES",
 "name":"Mali Heeralal",
-"village":"VISAKHAPATNAM",
-"vitara":false
+"village":"VISAKHAPATNAM"
 },
 {
 "n":273,
@@ -2455,8 +2183,7 @@ window.ROSTER = [
 "sno":63,
 "dealer":"KASINATH RAJU HARDWARES",
 "name":"Vysyaraju Kedar Nath Raju",
-"village":"PARLAKHEMUNDI",
-"vitara":false
+"village":"PARLAKHEMUNDI"
 },
 {
 "n":274,
@@ -2464,8 +2191,7 @@ window.ROSTER = [
 "sno":64,
 "dealer":"SRI VENKATESWARA TILES & ACCES",
 "name":"Sasanapuri Vasudeva Rao",
-"village":"PARLAKHEMUNDI",
-"vitara":false
+"village":"PARLAKHEMUNDI"
 },
 {
 "n":275,
@@ -2473,8 +2199,7 @@ window.ROSTER = [
 "sno":65,
 "dealer":"SHREE BALAJI ENTERPRISES",
 "name":"G.KRISHNA",
-"village":"BENGALURU",
-"vitara":false
+"village":"BENGALURU"
 },
 {
 "n":276,
@@ -2482,8 +2207,7 @@ window.ROSTER = [
 "sno":66,
 "dealer":"PRITHVI ENTERPRISES",
 "name":"PUKHRAJ",
-"village":"Mysore",
-"vitara":false
+"village":"Mysore"
 },
 {
 "n":277,
@@ -2491,8 +2215,7 @@ window.ROSTER = [
 "sno":67,
 "dealer":"DURGA ENTERPRISES",
 "name":"Amirishetty Rajesh",
-"village":"WARANGAL",
-"vitara":false
+"village":"WARANGAL"
 },
 {
 "n":278,
@@ -2500,8 +2223,7 @@ window.ROSTER = [
 "sno":68,
 "dealer":"SREE LAXMI TRADERS & BOREWELLS",
 "name":"N.SRINIVAS",
-"village":"HYDERABAD",
-"vitara":false
+"village":"HYDERABAD"
 },
 {
 "n":279,
@@ -2509,8 +2231,7 @@ window.ROSTER = [
 "sno":69,
 "dealer":"SRRI SAI GANESH ROCK TOOLS",
 "name":"K. SRINIVASA RAO",
-"village":"GAJULARAMARAM",
-"vitara":false
+"village":"GAJULARAMARAM"
 },
 {
 "n":280,
@@ -2518,8 +2239,7 @@ window.ROSTER = [
 "sno":70,
 "dealer":"SHALIMAR SALES CORPORATION",
 "name":"PRASHANTH",
-"village":"SECUNDERABAD",
-"vitara":false
+"village":"SECUNDERABAD"
 },
 {
 "n":281,
@@ -2527,8 +2247,7 @@ window.ROSTER = [
 "sno":71,
 "dealer":"SRI BALAJI ENTERPRISES",
 "name":"R. JANARDHAN REDDY",
-"village":"VANASTHALIPURAM",
-"vitara":false
+"village":"VANASTHALIPURAM"
 },
 {
 "n":282,
@@ -2536,8 +2255,7 @@ window.ROSTER = [
 "sno":72,
 "dealer":"SAI VENKAT ELECTRICAL WORKS",
 "name":"UDAY REDDY",
-"village":"KOTHAKOTA",
-"vitara":false
+"village":"KOTHAKOTA"
 },
 {
 "n":283,
@@ -2545,8 +2263,7 @@ window.ROSTER = [
 "sno":73,
 "dealer":"Lakshmi Enterprises",
 "name":"ULTIMA HANUMANTHA REDDY",
-"village":"Ballari",
-"vitara":false
+"village":"Ballari"
 },
 {
 "n":284,
@@ -2554,8 +2271,7 @@ window.ROSTER = [
 "sno":74,
 "dealer":"MATAJI HARDWARE & ELECTRICAL",
 "name":"DHEERAJ CHOWDARY",
-"village":"KOSGI",
-"vitara":false
+"village":"KOSGI"
 },
 {
 "n":285,
@@ -2563,8 +2279,7 @@ window.ROSTER = [
 "sno":75,
 "dealer":"AQUA SYSTEM",
 "name":"CHAMAN PATEL",
-"village":"JEEDIMETLA",
-"vitara":false
+"village":"JEEDIMETLA"
 },
 {
 "n":286,
@@ -2572,8 +2287,7 @@ window.ROSTER = [
 "sno":76,
 "dealer":"AQUA SYSTEM",
 "name":"RAJDEEP PATEL",
-"village":"JEEDIMETLA",
-"vitara":false
+"village":"JEEDIMETLA"
 },
 {
 "n":287,
@@ -2581,8 +2295,7 @@ window.ROSTER = [
 "sno":77,
 "dealer":"JAI HANUMAN ENTERPRISES",
 "name":"HARJIRAM CHOUDHARY",
-"village":"GAJULARAMARAM",
-"vitara":false
+"village":"GAJULARAMARAM"
 },
 {
 "n":288,
@@ -2590,8 +2303,7 @@ window.ROSTER = [
 "sno":78,
 "dealer":"JAI HANUMAN ENTERPRISES",
 "name":"MANGILAL SEERVI",
-"village":"GAJULARAMARAM",
-"vitara":false
+"village":"GAJULARAMARAM"
 },
 {
 "n":289,
@@ -2599,8 +2311,7 @@ window.ROSTER = [
 "sno":79,
 "dealer":"RUPA MARKETING",
 "name":"ROSHAN KUMAR SOLANKI",
-"village":"HYDERABAD",
-"vitara":false
+"village":"HYDERABAD"
 },
 {
 "n":290,
@@ -2608,8 +2319,7 @@ window.ROSTER = [
 "sno":80,
 "dealer":"RUPA MARKETING",
 "name":"KAILSH CHOUDHARY",
-"village":"HYDERABAD",
-"vitara":false
+"village":"HYDERABAD"
 },
 {
 "n":291,
@@ -2617,8 +2327,7 @@ window.ROSTER = [
 "sno":81,
 "dealer":"GANAPATI MARKETING & POLYMERS",
 "name":"VINOD KUMAR CHOUDHARY",
-"village":"PATANCHERU",
-"vitara":false
+"village":"PATANCHERU"
 },
 {
 "n":292,
@@ -2626,8 +2335,7 @@ window.ROSTER = [
 "sno":82,
 "dealer":"GANAPATI MARKETING & POLYMERS",
 "name":"GANESH CHHOUDHARY",
-"village":"PATANCHERU",
-"vitara":false
+"village":"PATANCHERU"
 },
 {
 "n":293,
@@ -2635,8 +2343,7 @@ window.ROSTER = [
 "sno":83,
 "dealer":"MAHAVEER ENTERPRISES",
 "name":"MAHENDRA KUMAR SHIRVI",
-"village":"BOLLARAM ROAD,",
-"vitara":false
+"village":"BOLLARAM ROAD,"
 },
 {
 "n":294,
@@ -2644,8 +2351,7 @@ window.ROSTER = [
 "sno":84,
 "dealer":"MAHAVEER ENTERPRISES",
 "name":"NALIN NATHU BHAI",
-"village":"BOLLARAM ROAD,",
-"vitara":false
+"village":"BOLLARAM ROAD,"
 },
 {
 "n":295,
@@ -2653,8 +2359,7 @@ window.ROSTER = [
 "sno":85,
 "dealer":"R K TRADING",
 "name":"SURESH KUMAR CHOUDHARY",
-"village":"DEVAR YAMJAL VILLAGE",
-"vitara":false
+"village":"DEVAR YAMJAL VILLAGE"
 },
 {
 "n":296,
@@ -2662,8 +2367,7 @@ window.ROSTER = [
 "sno":86,
 "dealer":"MAHALAXMI ELECTRICALS",
 "name":"CHAMPALA CHOUDHARY",
-"village":"CHINTAL",
-"vitara":false
+"village":"CHINTAL"
 },
 {
 "n":297,
@@ -2671,8 +2375,7 @@ window.ROSTER = [
 "sno":87,
 "dealer":"SAI RAM ROCK DRILLS OILS AND AUTOMO",
 "name":"NAMPALLY MANIDEEP",
-"village":"VANASTHALIPURAM",
-"vitara":false
+"village":"VANASTHALIPURAM"
 },
 {
 "n":298,
@@ -2680,8 +2383,7 @@ window.ROSTER = [
 "sno":88,
 "dealer":"VAISHNAVI ENGINEERING",
 "name":"BUKKA SRINIVAS",
-"village":"SIDDIPET",
-"vitara":false
+"village":"SIDDIPET"
 },
 {
 "n":299,
@@ -2689,8 +2391,7 @@ window.ROSTER = [
 "sno":89,
 "dealer":"PARAMESHWARA AGENCIES",
 "name":"G.ASHOK",
-"village":"KARIMNAGAR",
-"vitara":false
+"village":"KARIMNAGAR"
 },
 {
 "n":300,
@@ -2698,8 +2399,7 @@ window.ROSTER = [
 "sno":90,
 "dealer":"HARISH ENTERPRISES",
 "name":"HARISH KUMAR.V",
-"village":"MANDAMARRI",
-"vitara":false
+"village":"MANDAMARRI"
 },
 {
 "n":301,
@@ -2707,8 +2407,7 @@ window.ROSTER = [
 "sno":91,
 "dealer":"VISHWA DISTRIBUTORS",
 "name":"T.DIGAMBER",
-"village":"KAMAREDDY",
-"vitara":false
+"village":"KAMAREDDY"
 },
 {
 "n":302,
@@ -2716,8 +2415,7 @@ window.ROSTER = [
 "sno":92,
 "dealer":"VISHWA DISTRIBUTORS",
 "name":"ARUN KUMAR",
-"village":"KAMAREDDY",
-"vitara":false
+"village":"KAMAREDDY"
 },
 {
 "n":303,
@@ -2725,8 +2423,7 @@ window.ROSTER = [
 "sno":93,
 "dealer":"VISHWA DISTRIBUTORS",
 "name":"NIKHIL VAMSHI",
-"village":"KAMAREDDY",
-"vitara":false
+"village":"KAMAREDDY"
 },
 {
 "n":304,
@@ -2734,8 +2431,7 @@ window.ROSTER = [
 "sno":94,
 "dealer":"SUDHAKAR DISTRIBUTORS",
 "name":"GANGAMALLU BHAGVANTH",
-"village":"NIZAMABAD",
-"vitara":false
+"village":"NIZAMABAD"
 },
 {
 "n":305,
@@ -2743,8 +2439,7 @@ window.ROSTER = [
 "sno":95,
 "dealer":"MITHRA ENTERPRISES",
 "name":"SRI HARI YALAMANCHILI",
-"village":"SECUNDERABAD",
-"vitara":false
+"village":"SECUNDERABAD"
 },
 {
 "n":306,
@@ -2752,8 +2447,7 @@ window.ROSTER = [
 "sno":96,
 "dealer":"SRI PARAMESHWARA ENGINEERING",
 "name":"PARAMESHWARLU",
-"village":"KOMPALLI",
-"vitara":false
+"village":"KOMPALLI"
 },
 {
 "n":307,
@@ -2761,8 +2455,7 @@ window.ROSTER = [
 "sno":97,
 "dealer":"K.V.P TRADING COMPANY",
 "name":"PRASAD JILLA",
-"village":"SECUNDERABAD",
-"vitara":true
+"village":"SECUNDERABAD"
 },
 {
 "n":308,
@@ -2770,8 +2463,7 @@ window.ROSTER = [
 "sno":98,
 "dealer":"K.V.P TRADING COMPANY",
 "name":"VISHNU JILLA",
-"village":"SECUNDERABAD",
-"vitara":true
+"village":"SECUNDERABAD"
 },
 {
 "n":309,
@@ -2779,8 +2471,7 @@ window.ROSTER = [
 "sno":99,
 "dealer":"SRI CHOWDESHWARI ENTERPRISES",
 "name":"M.SRINIVASA",
-"village":"BANGARPET",
-"vitara":false
+"village":"BANGARPET"
 },
 {
 "n":310,
@@ -2788,8 +2479,7 @@ window.ROSTER = [
 "sno":100,
 "dealer":"KAMLESH SWITCHGEAR",
 "name":"KAMLESH KUMAR R",
-"village":"BENGALURU",
-"vitara":false
+"village":"BENGALURU"
 },
 {
 "n":311,
@@ -2797,8 +2487,7 @@ window.ROSTER = [
 "sno":101,
 "dealer":"SUDHAKAR ENTERPRISES",
 "name":"D. JAYANTH",
-"village":"ANANTHAPUR",
-"vitara":false
+"village":"ANANTHAPUR"
 },
 {
 "n":312,
@@ -2806,7 +2495,6 @@ window.ROSTER = [
 "sno":102,
 "dealer":"B.K.SANITATION",
 "name":"VIKAS KUMAR AGARWAL",
-"village":"TROOP BAZAR",
-"vitara":false
+"village":"TROOP BAZAR"
 }
 ];

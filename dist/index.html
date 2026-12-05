@@ -860,13 +860,6 @@
     return Math.floor(Math.random() * n);
   }
 
-  function isVitara(n) { var p = ROSTER[n - 1]; return !!(p && p.vitara); }
-
-  function vitaraHasWon() {
-    for (var i = 0; i < drawn.length; i++) if (isVitara(drawn[i])) return true;
-    return false;
-  }
-
   /* ================= rendering ================= */
 
   function pad(n) { return n < 10 ? "0" + n : String(n); }
@@ -1148,15 +1141,7 @@
     if (!remaining.length) return;
 
     Sound.unlock();
-    // company rule: the VITARA tier wins at least one of the five draws.
-    // keep the roll looking normal (it spins through everyone), but land on a
-    // VITARA dealer when the last draw is the only chance left to honour it.
-    var winnerPool = remaining;
-    if (!vitaraHasWon() && drawn.length === BUMPER_ROUND - 1) {
-      var vitaraRemaining = remaining.filter(isVitara);
-      if (vitaraRemaining.length) winnerPool = vitaraRemaining;
-    }
-    var winner = winnerPool[randomIndex(winnerPool.length)];
+    var winner = remaining[randomIndex(remaining.length)];
 
     rolling = true;
     render();
