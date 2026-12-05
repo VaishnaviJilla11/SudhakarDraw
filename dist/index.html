@@ -449,9 +449,19 @@
     box-shadow:0 18px 46px rgba(0,0,0,.62), 0 0 46px rgba(255,176,88,.4);
   }
   .bubble.won{
-    border-color:rgba(232,200,135,.6); background:rgba(58,8,10,.72); color:#fff6dc;
+    border-color:rgba(255,236,186,.95); color:#241002;
+    background:linear-gradient(160deg,#fff2c4 0%,#f8cf6b 34%,#e0aa42 68%,#bd8020 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 6px rgba(120,70,0,.35),
+               0 10px 26px rgba(0,0,0,.45), 0 0 24px rgba(255,198,92,.45);
+    text-shadow:0 1px 0 rgba(255,255,255,.5);
   }
-  .bubble.won:hover{background:linear-gradient(178deg,#5d1013,#33070a)}
+  .bubble.won .bubble-name{font-weight:700}
+  .bubble.won:hover{
+    color:#170900;
+    background:linear-gradient(160deg,#fff8dc 0%,#ffdd82 34%,#eebc52 68%,#cf9327 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85), inset 0 -2px 6px rgba(120,70,0,.35),
+               0 18px 46px rgba(0,0,0,.55), 0 0 58px rgba(255,204,100,.7);
+  }
   .bubble .trophy{
     position:absolute; top:-.5em; right:-.1em; font-size:.92em; line-height:1;
     filter:drop-shadow(0 0 8px rgba(255,190,110,.9));
