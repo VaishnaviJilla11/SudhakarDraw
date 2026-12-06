@@ -637,6 +637,7 @@
   var lockUntil = 0;
   var rafRoll = null;
   var landTimer = null;
+  var spinTimer = null;
 
   /* ================= sound ================= */
 
@@ -649,27 +650,30 @@
     function engine() {
       if (!on) return null;
       if (!ctx) {
-        var Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return null;
-        ctx = new Ctx();
-        master = ctx.createGain();
-        master.gain.value = 0.85;
-        // a gentle limiter so the fanfare stays clean when it peaks
-        var comp = ctx.createDynamicsCompressor();
-        comp.threshold.value = -14;
-        comp.knee.value = 20;
-        comp.ratio.value = 4;
-        comp.attack.value = 0.004;
-        comp.release.value = 0.22;
-        master.connect(comp);
-        comp.connect(ctx.destination);
+        // a machine with a broken or blocked audio device must never stop the draw
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) { on = false; return null; }
+          ctx = new Ctx();
+          master = ctx.createGain();
+          master.gain.value = 0.85;
+          // a gentle limiter so the fanfare stays clean when it peaks
+          var comp = ctx.createDynamicsCompressor();
+          comp.threshold.value = -14;
+          comp.knee.value = 20;
+          comp.ratio.value = 4;
+          comp.attack.value = 0.004;
+          comp.release.value = 0.22;
+          master.connect(comp);
+          comp.connect(ctx.destination);
 
-        var len = Math.floor(ctx.sampleRate * 2);
-        noise = ctx.createBuffer(1, len, ctx.sampleRate);
-        var data = noise.getChannelData(0);
-        for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+          var len = Math.floor(ctx.sampleRate * 2);
+          noise = ctx.createBuffer(1, len, ctx.sampleRate);
+          var data = noise.getChannelData(0);
+          for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        } catch (e) { on = false; ctx = null; master = null; noise = null; return null; }
       }
-      if (ctx.state === "suspended" && ctx.resume) ctx.resume();
+      try { if (ctx.state === "suspended" && ctx.resume) ctx.resume(); } catch (e) {}
       return ctx;
     }
 
@@ -1168,7 +1172,7 @@
     if (!remaining.length) return;
     var flashing = rollPool();
 
-    Sound.unlock();
+    try { Sound.unlock(); } catch (e) {}
     var winner = remaining[randomIndex(remaining.length)];
 
     rolling = true;
@@ -1177,21 +1181,36 @@
     var started = performance.now();
     var lastTick = 0;
 
-    function tick(now) {
-      if (!rolling) return;
+    function elapsed() { return performance.now() - started; }
+
+    /* one step of the wheel: nothing in here may throw, or the names stop */
+    function flash(now) {
       var p = Math.min(1, (now - started) / ROLL_MS);
       var gap = 42 + 300 * Math.pow(p, 3.2);   // the wheel slows as it settles
+      if (now - lastTick < gap) return;
+      lastTick = now;
+      try { showPerson(flashing[randomIndex(flashing.length)]); } catch (e) {}
+      try { Sound.tick(p); } catch (e) {}
+    }
 
-      if (now - lastTick >= gap) {
-        lastTick = now;
-        showPerson(flashing[randomIndex(flashing.length)]);
-        Sound.tick(p);
-      }
-
-      if (p < 1) rafRoll = requestAnimationFrame(tick);
-      else reveal(winner);
+    function tick(now) {
+      if (!rolling) return;
+      // take the next frame first, so a failing paint or sound can never
+      // leave the wheel frozen until it lands
+      if (elapsed() < ROLL_MS) rafRoll = requestAnimationFrame(tick);
+      flash(now);
+      if (elapsed() >= ROLL_MS) reveal(winner);
     }
     rafRoll = requestAnimationFrame(tick);
+
+    // browsers pause animation frames when the window is hidden, minimised or
+    // covered by another window — this keeps the names turning regardless
+    if (spinTimer) { clearInterval(spinTimer); spinTimer = null; }
+    spinTimer = setInterval(function () {
+      if (!rolling) { clearInterval(spinTimer); spinTimer = null; return; }
+      var now = performance.now();
+      if (now - lastTick > 240) flash(now);
+    }, 90);
 
     // safety net: animation frames can be throttled (a background tab, a busy
     // machine), so make sure the roll always lands
@@ -1203,6 +1222,7 @@
   function reveal(winner) {
     rolling = false;
     if (landTimer) { clearTimeout(landTimer); landTimer = null; }
+    if (spinTimer) { clearInterval(spinTimer); spinTimer = null; }
     pending = winner;          // drawn, but not claimed yet — stays in the pool
     showPerson(winner);
     render();
