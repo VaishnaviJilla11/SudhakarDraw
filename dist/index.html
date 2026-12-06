@@ -580,6 +580,13 @@
 
   var ROSTER = window.ROSTER || [];
   var TOTAL = ROSTER.length || 320;
+  /* dealers who appear on the board like everyone else but are never
+     put into the draw */
+  var NOT_IN_DRAW = ["PRASAD JILLA"];
+  function excluded(n) {
+    var p = ROSTER[n - 1];
+    return !!p && NOT_IN_DRAW.indexOf(String(p.name).toUpperCase()) !== -1;
+  }
   var STORE_KEY = "sudhakar-parivar-milan-2026-lucky-dip-v3";
   var SOUND_KEY = "sudhakar-parivar-milan-2026-sound";
   var ROLL_MS = 25000;   // the name rolls for 25 seconds before it lands
@@ -841,7 +848,7 @@
       if (!data || !Array.isArray(data.drawn)) return;
       var seen = {};
       drawn = data.drawn.filter(function (n) {
-        if (!Number.isInteger(n) || n < 1 || n > TOTAL || seen[n]) return false;
+        if (!Number.isInteger(n) || n < 1 || n > TOTAL || seen[n] || excluded(n)) return false;
         seen[n] = true; return true;
       });
     } catch (e) { drawn = []; }
@@ -854,6 +861,16 @@
   /* ================= the pool ================= */
 
   function pool() {
+    var out = [];
+    for (var i = 1; i <= TOTAL; i++) {
+      if (drawn.indexOf(i) === -1 && !excluded(i)) out.push(i);
+    }
+    return out;
+  }
+
+  /* everyone still on the board — used only for the names flashing past
+     while a draw rolls, so the whole room is seen in the spin */
+  function rollPool() {
     var out = [];
     for (var i = 1; i <= TOTAL; i++) if (drawn.indexOf(i) === -1) out.push(i);
     return out;
@@ -1149,6 +1166,7 @@
     if (drawn.length >= BUMPER_ROUND) return;   // the draw ends with the bumper round
     var remaining = pool();
     if (!remaining.length) return;
+    var flashing = rollPool();
 
     Sound.unlock();
     var winner = remaining[randomIndex(remaining.length)];
@@ -1166,7 +1184,7 @@
 
       if (now - lastTick >= gap) {
         lastTick = now;
-        showPerson(remaining[randomIndex(remaining.length)]);
+        showPerson(flashing[randomIndex(flashing.length)]);
         Sound.tick(p);
       }
 
